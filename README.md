@@ -402,3 +402,45 @@ npm run start   # serve the production build locally
 - Semantic headings, labelled form fields, skip-to-content link.
 - Static generation for all project pages; no client-side data fetching
   on first paint.
+
+<!-- BEGIN: как вернуться к проекту -->
+## Как вернуться к проекту
+
+**Что это:** личное портфолио 3D-генералиста (кейсы, блог, страница ссылок `/links`) с редактором Decap CMS
+на `/admin`. Контент хранится в `content/` как MDX/JSON.
+
+**Склонировать:**
+
+```bash
+git clone https://github.com/GuardianWisp/Wisplink.git
+```
+
+**Запустить:** двойной клик по `start.command` на Mac или `start.bat` на Windows. Лаунчер сделает `git pull`,
+при необходимости `npm install`, запустит `npm run dev` и откроет http://localhost:3000.
+Вручную:
+
+```bash
+npm install
+npm run dev
+```
+
+**Переменные окружения** (только имена, шаблон — `.env.example`): `NEXT_PUBLIC_SITE_URL`,
+`OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`. Значения лежат в Vercel → Project → Settings →
+Environment Variables. Для локального запуска их можно не задавать: без них не работает только вход в `/admin`.
+
+**Деплой:** Vercel, автоматически при каждом `git push` в `main` (https://wisplink.vercel.app;
+TODO: уточнить у Никиты, подключён ли свой домен). Каждый pull request получает свой preview-адрес.
+Учтите: правки через `/admin` коммитятся прямо в `main`, поэтому перед работой обязательно делайте `git pull`.
+
+**Откатить:** Vercel → Deployments → выберите прошлый рабочий деплой → ⋯ → **Promote to Production**
+(мгновенно). Чтобы откат остался и в коде, сделайте `git revert <коммит>` и `git push`.
+
+**Работа между Mac и Windows:**
+
+```bash
+git pull                      # перед работой (лаунчер делает сам)
+git add -A
+git commit -m "что сделано"
+git push                      # после работы = деплой
+```
+<!-- END: как вернуться к проекту -->
