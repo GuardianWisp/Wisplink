@@ -1,0 +1,73 @@
+import type { Locale } from "@/lib/i18n";
+
+const ru = {
+  menu: "Меню",
+  close: "Закрыть",
+  nav: { works: "Работы", experiments: "Эксперименты", assets: "Ассеты", about: "Обо мне", blog: "Журнал", contact: "Контакты" },
+  star: "Стеклянная 3D-звезда поверх слова Wisplink. Стрелки вращают её, Enter запускает оборот.",
+  starHint: "Потяните звезду",
+  label: "Никита Исаев · 3D, motion, UI/UX",
+  leadStrong: "Личная творческая вселенная.",
+  leadSoft: "Интерфейсы, 3D, motion и эксперименты в одном месте.",
+  seeWorks: "Смотреть работы",
+  tiles: [
+    { tag: "Кейсы", title: "Работы", note: "Проекты и разборы", href: "#work" },
+    { tag: "3D и motion", title: "Эксперименты", note: "Рендеры и пробы", href: "#experiments" },
+    { tag: "В сборке", title: "Ассеты", note: "Объекты для скачивания", href: "#assets" },
+    { tag: "Автор", title: "Обо мне", note: "Никита Исаев, Wisplink", href: "/about" },
+  ],
+  featured: [
+    { name: "Biotech", note: "Artlife Biotech · 3D · 2023" },
+    { name: "KozhinDev", note: "Презентация кейсов · 3D и motion · 2024" },
+  ],
+  universeLabel: "Вселенная Wisplink",
+  universeStrong: "Всё связано.",
+  universeSoft: "Работы, эксперименты и будущие объекты растут из одного места.",
+  scroll: "Листайте",
+  reel: "Визуал и 3D",
+  assetTag: "Кандидат в первый ассет",
+  assetKind: "рендер, не модель",
+  assetCollection: "Нити",
+  assetTitle: "Латунная катушка",
+  assetText: "Библиотека ещё собирается. Скачивание появится вместе с файлом модели и лицензией.",
+  assetImageAlt: "Латунные катушки из проекта «Нити Судьбы»",
+  contact: "Контакты",
+  top: "Наверх",
+};
+
+const en: typeof ru = {
+  menu: "Menu",
+  close: "Close",
+  nav: { works: "Work", experiments: "Experiments", assets: "Assets", about: "About", blog: "Journal", contact: "Contact" },
+  star: "Glass 3D star over the word Wisplink. Arrow keys rotate it, Enter spins it.",
+  starHint: "Drag the star",
+  label: "Nikita Isaev · 3D, motion, UI/UX",
+  leadStrong: "A personal creative universe.",
+  leadSoft: "Interfaces, 3D, motion and experiments in one place.",
+  seeWorks: "See the work",
+  tiles: [
+    { tag: "Cases", title: "Work", note: "Projects and breakdowns", href: "#work" },
+    { tag: "3D and motion", title: "Experiments", note: "Renders and tests", href: "#experiments" },
+    { tag: "In progress", title: "Assets", note: "Objects to download", href: "#assets" },
+    { tag: "Author", title: "About", note: "Nikita Isaev, Wisplink", href: "/about" },
+  ],
+  featured: [
+    { name: "Biotech", note: "Artlife Biotech · 3D · 2023" },
+    { name: "KozhinDev", note: "Case presentation · 3D and motion · 2024" },
+  ],
+  universeLabel: "The Wisplink universe",
+  universeStrong: "It is all linked.",
+  universeSoft: "Work, experiments and future objects grow from one place.",
+  scroll: "Scroll",
+  reel: "Visuals and 3D",
+  assetTag: "First asset candidate",
+  assetKind: "a render, not a model",
+  assetCollection: "Threads",
+  assetTitle: "Brass spool",
+  assetText: "The library is still being built. Downloads will appear together with the model file and a licence.",
+  assetImageAlt: "Brass spools from Threads of Fate",
+  contact: "Contact",
+  top: "Back to top",
+};
+
+export const homeCopy: Record<Locale, typeof ru> = { ru, en };

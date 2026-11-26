@@ -12,7 +12,8 @@ export const siteUrl =
  * Routes that render entirely on their own — no Nav/Footer, and none of
  * the atmosphere components (cursor, grain, scroll rail).
  */
-const CHROME_FREE_PATHS = ["/links"];
+/* "/" brings its own header and footer (components/home). */
+const CHROME_FREE_PATHS = ["/", "/links"];
 
 export function isChromeFreePath(pathname: string | null): boolean {
   if (!pathname) return false;
