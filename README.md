@@ -34,8 +34,6 @@ app/
   work/[slug]/page.tsx   Project detail — carousel, description, gallery
   blog/page.tsx          Blog archive
   blog/[slug]/page.tsx    Blog post
-  admin/page.tsx          Decap CMS editor — see "Decap CMS" below
-  api/auth, api/callback   GitHub OAuth for the admin editor
   sitemap.ts / robots.ts SEO
 components/
   Nav.tsx, Footer.tsx
@@ -83,10 +81,8 @@ automatically at `/work/<slug>`, including static params for the build.
 No central list to edit, no risk of breaking a different project's
 object while editing one.
 
-Naming the file *is* what sets the URL — a `slug` field in frontmatter
-is optional and only there for the Decap CMS editor's convenience (see
-"Decap CMS" below); the site itself always reads the slug from the
-filename.
+Naming the file *is* what sets the URL — the site always reads the slug from
+the filename. Slugs are Latin letters without spaces and must be unique.
 
 ```mdx
 ---
@@ -296,74 +292,6 @@ Typography: Inter (grotesque, weight-driven hierarchy) for display and
 body copy, IBM Plex Mono for labels, indices and metadata — a deliberate
 nod to technical/production data (`SOFTWARE USED`, `01`, `2025`).
 
-## Decap CMS (`/admin`)
-
-A git-based editor that talks **only to GitHub and this site itself** —
-no third-party CMS cloud service in the loop, so nothing to be blocked
-or need a VPN for. The schema lives in a real, standard
-**`public/admin/config.yml`** — the canonical Decap setup, nothing
-generated or dynamic about it. `app/admin/page.tsx` points Decap at it
-by appending a `<link rel="cms-config-url" href="/admin/config.yml">`
-straight into `document.head` via the DOM (not JSX — a non-standard
-`rel` value isn't reliably hoisted into `<head>` by React, so this is
-the one approach that's actually guaranteed to land there before
-Decap's script runs and looks for it). The two API routes login needs
-(`app/api/auth`, `app/api/callback`) are already written too. What's
-left is creating your own GitHub OAuth App — this part needs your
-GitHub login, can't be done for you:
-
-1. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth
-   App**.
-2. Fill in:
-   - **Homepage URL**: your site's URL (e.g. `https://wisplink.vercel.app`)
-   - **Redirect URI** (GitHub renamed "Authorization callback URL" to
-     this): the same URL + `/api/callback`
-     (e.g. `https://wisplink.vercel.app/api/callback`)
-3. Register the app, then click **Generate a new client secret**.
-4. Copy the **Client ID** and the **Client secret** — exactly, no extra
-   spaces, and don't mix them up: the Client ID is short; the Client
-   secret is a 40-character hex string. Swapping them is the single
-   most common cause of a github.com 404 during login.
-5. Add both as environment variables in **Vercel** (Project → Settings
-   → Environment Variables):
-   - `OAUTH_GITHUB_CLIENT_ID`
-   - `OAUTH_GITHUB_CLIENT_SECRET`
-   **Redeploy after adding them** — Vercel does not apply new env vars
-   to a deployment that already exists.
-6. For local editing, copy `.env.example` to `.env.local` and fill in
-   the same two values (you'll need a second OAuth App with a
-   `localhost:3000` callback URL if you want to log in locally too —
-   optional, editing via the deployed `/admin` is enough on its own).
-
-**If GitHub itself shows a 404 when you try to log in** (not this
-site — an actual github.com 404, after you've already been redirected
-there): that specific error means the `client_id` GitHub received
-doesn't match any of your OAuth Apps. Visit `<your-site>/api/auth`
-directly in the browser and check the `client_id=` value in the
-resulting github.com URL against the Client ID on your OAuth App's
-settings page — a mismatch here almost always means either the Client
-ID/secret got swapped in step 4, or step 5 wasn't saved/redeployed.
-
-`public/admin/config.yml` hardcodes `base_url` to your production
-domain (`https://wisplink.vercel.app`) — that's expected and standard
-for Decap, not something to make "dynamic". If you move to a custom
-domain later, update that one line.
-
-Once deployed, the editor is at **`/admin`** — log in with your GitHub
-account (the one with access to this repo), and every save commits an
-updated `.mdx` file straight to `main`. No database, nothing else to
-host, and the login flow never leaves GitHub + your own Vercel domain.
-
-The site keeps reading content exactly the same way it already does
-(`lib/projects.ts` / `lib/posts.ts`, plain `fs` reads at build time) —
-Decap only ever touches the files, nothing about how pages render
-changes. New entries need a unique `slug` field (Latin letters, no
-spaces) — that becomes the filename, and therefore the URL.
-
-To add or change a field in the editor (e.g. a new frontmatter field on
-projects), edit `public/admin/config.yml` directly — it's the single
-source of truth for the schema.
-
 ## Deploying to Vercel
 
 No static export, no basePath, no manual workflow file — Vercel builds
@@ -406,8 +334,8 @@ npm run start   # serve the production build locally
 <!-- BEGIN: как вернуться к проекту -->
 ## Как вернуться к проекту
 
-**Что это:** личное портфолио 3D-генералиста (кейсы, блог, страница ссылок `/links`) с редактором Decap CMS
-на `/admin`. Контент хранится в `content/` как MDX/JSON.
+**Что это:** личное портфолио 3D-генералиста (кейсы, блог, страница ссылок `/links`).
+Контент хранится в `content/` как MDX/JSON и редактируется прямо в файлах. Админки нет.
 
 **Склонировать:**
 
@@ -424,13 +352,11 @@ npm install
 npm run dev
 ```
 
-**Переменные окружения** (только имена, шаблон — `.env.example`): `NEXT_PUBLIC_SITE_URL`,
-`OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`. Значения лежат в Vercel → Project → Settings →
-Environment Variables. Для локального запуска их можно не задавать: без них не работает только вход в `/admin`.
+**Переменные окружения** (только имена, шаблон — `.env.example`): `NEXT_PUBLIC_SITE_URL`. Значение лежит в
+Vercel → Project → Settings → Environment Variables. Для локального запуска его можно не задавать.
 
 **Деплой:** Vercel, автоматически при каждом `git push` в `main` (https://wisplink.vercel.app;
 TODO: уточнить у Никиты, подключён ли свой домен). Каждый pull request получает свой preview-адрес.
-Учтите: правки через `/admin` коммитятся прямо в `main`, поэтому перед работой обязательно делайте `git pull`.
 
 **Откатить:** Vercel → Deployments → выберите прошлый рабочий деплой → ⋯ → **Promote to Production**
 (мгновенно). Чтобы откат остался и в коде, сделайте `git revert <коммит>` и `git push`.

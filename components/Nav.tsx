@@ -32,7 +32,7 @@ export default function Nav() {
     };
   }, [open]);
 
-  // /links and /admin render entirely on their own — no site chrome.
+  // /links renders entirely on its own — no site chrome.
   if (isChromeFreePath(pathname)) return null;
 
   return (

@@ -1,19 +1,17 @@
 # Wisplink — контекст для Claude Code
 
-**Начни с `git pull` и прочитай README перед работой.** Правки через Decap CMS на `/admin` коммитятся прямо
-в `main`, поэтому локальная копия часто отстаёт.
+**Начни с `git pull` и прочитай README перед работой.**
 
 ## Стек
 Next.js 14.2 (App Router), TypeScript, Tailwind CSS v3, Framer Motion, Embla Carousel, next-mdx-remote + gray-matter,
-Decap CMS, `@vercel/analytics` и `@vercel/speed-insights`. Менеджер пакетов — npm.
+`@vercel/analytics` и `@vercel/speed-insights`. Менеджер пакетов — npm.
 
 ## Структура
-- `app/` — страницы: главная, `about`, `contact`, `work/[slug]`, `blog`, `links`, `admin` (Decap),
-  `api/auth` и `api/callback` (GitHub OAuth для Decap), `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`.
+- `app/` — страницы: главная, `about`, `contact`, `work/[slug]`, `blog`, `links`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`.
 - `components/` — UI: Hero, ProjectGallery (masonry), ProjectCarousel, Nav, ThemeToggle, LanguageSwitcher, StarField и др.
-- `content/` — контент: `projects/*.mdx`, `posts/*.mdx`, `home.json`. Это источник данных и для Decap.
+- `content/` — контент: `projects/*.mdx`, `posts/*.mdx`, `home.json`. Редактируется прямо в файлах.
 - `lib/` — чтение контента (`projects.ts`, `posts.ts`, `home.ts`), i18n RU/EN, `site.ts` (siteUrl), OG и JSON-LD.
-- `public/admin/config.yml` — схема полей Decap CMS (единственный источник правды); `public/images/uploads` — загрузки из CMS.
+- `public/images/uploads` — ранее загруженные медиа, не удалять.
 - `data/social.ts` — ссылки на соцсети.
 
 ## Что сделано (по git log)
@@ -27,7 +25,7 @@ TODO: уточнить у Никиты. README отмечает, что част
 ## Договорённости
 - Сообщения коммитов на английском, в повелительном наклонении («Add …», «Fix …»).
 - Проверки: `npm run lint`, `npm run build` (сборка включает проверку типов).
-- Нельзя ломать: формат frontmatter в `content/` (его пишет Decap), `public/admin/config.yml`,
-  маршруты `api/auth` и `api/callback`, уникальность `slug`.
+- Нельзя ломать: формат frontmatter в `content/`, уникальность `slug`.
+- Админка (Decap CMS и GitHub OAuth) убрана 27.11.2026 по решению Никиты.
 - Деплой: Vercel, автоматически при push в `main`.
 - Значения из `.env*` не читать и не выводить.
