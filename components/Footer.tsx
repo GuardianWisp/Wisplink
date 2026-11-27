@@ -12,7 +12,7 @@ export default function Footer() {
   if (isChromeFreePath(pathname)) return null;
 
   return (
-    <footer className="border-t border-line">
+    <footer className="mt-16 border-t border-line-strong bg-paper">
       <div className="container-studio flex flex-col gap-10 py-12 md:flex-row md:items-end md:justify-between md:py-14">
         <div className="flex flex-col gap-1">
           <span className="font-mono text-sm tracking-label text-ink">

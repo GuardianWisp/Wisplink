@@ -35,7 +35,7 @@ export default function BlogPostContent({
 
       <Reveal delay={0.05} className="mt-8 md:mt-12">
         <span className="label">{formatDate(post.meta.date)}</span>
-        <h1 className="mt-4 max-w-3xl text-[clamp(2.25rem,5.5vw,4.5rem)] font-medium leading-[0.98] tracking-tightest">
+        <h1 className="heading mt-4 max-w-3xl">
           {post.meta.title}
         </h1>
         {post.meta.tags && post.meta.tags.length > 0 && (
@@ -56,7 +56,7 @@ export default function BlogPostContent({
       <Reveal delay={0.15} className="mt-16 border-t border-line pt-10 md:mt-24">
         <Link
           href="/blog"
-          className="label inline-flex items-center gap-3 border border-ink px-6 py-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
+          className="btn"
         >
           {t.blog.allPosts}
         </Link>

@@ -279,7 +279,7 @@ export default function ProjectGallery({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease }}
-            className="fixed inset-0 z-[100] flex flex-col bg-paper"
+            className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-paper"
             role="dialog"
             aria-modal="true"
             aria-label={`${title} — ${t.gallery.imagesView}`}
@@ -295,7 +295,7 @@ export default function ProjectGallery({
                 type="button"
                 onClick={close}
                 aria-label={t.gallery.closeView}
-                className="label border border-ink px-4 py-2 transition-colors duration-300 hover:bg-ink hover:text-paper"
+                className="chip"
               >
                 {t.gallery.close}
               </button>
@@ -355,7 +355,7 @@ export default function ProjectGallery({
                 type="button"
                 onClick={prev}
                 aria-label={t.gallery.prevImage}
-                className="label border border-ink px-4 py-2"
+                className="chip"
               >
                 {t.gallery.back}
               </button>
@@ -363,7 +363,7 @@ export default function ProjectGallery({
                 type="button"
                 onClick={next}
                 aria-label={t.gallery.nextImage}
-                className="label border border-ink px-4 py-2"
+                className="chip"
               >
                 {t.gallery.forward}
               </button>

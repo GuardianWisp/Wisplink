@@ -16,24 +16,26 @@ export default function AboutContent() {
     <div className="container-studio py-16 md:py-24">
       <Reveal>
         <span className="label">{about.eyebrow}</span>
-        <h1 className="mt-4 max-w-3xl text-[clamp(2.5rem,6vw,5rem)] font-medium leading-[0.98] tracking-tightest">
+        <h1 className="heading mt-4 max-w-3xl">
           {about.heading}
         </h1>
       </Reveal>
 
       <div className="mt-10 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-12 md:gap-12">
         <Reveal className="md:col-span-5">
-          <RenderPlaceholder
-            src="/images/portrait.webp"
-            alt={about.portraitAlt}
-            aspect="portrait"
-            priority
-          />
+          <div className="duotone relative overflow-hidden rounded-tl-[34px]">
+            <RenderPlaceholder
+              src="/images/portrait.webp"
+              alt={about.portraitAlt}
+              aspect="portrait"
+              priority
+            />
+          </div>
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <a
               href={cvHref}
               download
-              className="label inline-flex items-center gap-3 border border-ink px-6 py-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
+              className="btn"
             >
               {about.downloadCv}
             </a>
@@ -113,14 +115,14 @@ export default function AboutContent() {
         <Reveal>
           <span className="label">{about.servicesLabel}</span>
         </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-10 md:mt-10 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-2.5 md:mt-10 md:grid-cols-2">
           {about.services.map((service, i) => (
             <Reveal
               key={service.title}
               delay={i * 0.05}
-              className="border-t border-line pt-6"
+              className="pane p-5"
             >
-              <h3 className="text-2xl font-medium tracking-tighter">
+              <h3 className="font-display text-base font-semibold text-bone">
                 {service.title}
               </h3>
               <p className="mt-3 max-w-md text-base leading-relaxed text-muted">

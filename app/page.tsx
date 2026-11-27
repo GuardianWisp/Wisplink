@@ -1,4 +1,5 @@
-import Hero from "@/components/Hero";
+import WispHero from "@/components/WispHero";
+import AssetVault from "@/components/AssetVault";
 import WorkList from "@/components/WorkList";
 import Process from "@/components/Process";
 import { WorkSectionHeading, HomeCta } from "@/components/HomeSections";
@@ -15,13 +16,15 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero image={home.image} imageAlt={home.alt} />
+      <WispHero image={home.image} imageAlt={home.alt} />
 
-      <section id="work" className="container-studio scroll-mt-24">
+      <section id="work" className="container-studio scroll-mt-24 pt-16">
         <WorkSectionHeading count={projects.length} yearRange={yearRange} />
 
         <WorkList projects={projects} />
       </section>
+
+      <AssetVault />
 
       <Process />
 

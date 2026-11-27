@@ -1,32 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import "@fontsource/unbounded/600.css";
+import "@fontsource/unbounded/700.css";
+import "@fontsource/unbounded/800.css";
+import "@fontsource/tiny5/400.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
+import Ticker from "@/components/Ticker";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import GrainOverlay from "@/components/GrainOverlay";
-import ScrollProgress from "@/components/ScrollProgress";
-import StarField from "@/components/StarField";
 import { LocaleProvider } from "@/components/LocaleProvider";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import SkipLink from "@/components/SkipLink";
 import { siteUrl } from "@/lib/site";
 import { personJsonLd, websiteJsonLd } from "@/lib/structured-data";
-
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -68,7 +56,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#040605",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -77,34 +66,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru" className={`${inter.variable} ${mono.variable}`}>
-      <body className="flex min-h-screen flex-col bg-paper text-ink antialiased font-sans">
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var t=localStorage.getItem('wisplink-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}})();",
-          }}
-        />
+    <html lang="ru">
+      <body className="flex min-h-screen flex-col bg-paper text-ink antialiased font-mono">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify([personJsonLd(), websiteJsonLd()]),
           }}
         />
-        <ThemeProvider>
           <LocaleProvider>
-            <StarField />
             <SkipLink />
+            <Ticker />
             <Nav />
             <main id="main" className="flex-1">
               {children}
             </main>
             <Footer />
-            <ScrollProgress />
-            <GrainOverlay />
-            <CustomCursor />
+            <Ticker />
           </LocaleProvider>
-        </ThemeProvider>
         <Analytics />
         <SpeedInsights />
       </body>

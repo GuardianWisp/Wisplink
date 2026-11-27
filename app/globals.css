@@ -4,24 +4,16 @@
 
 @layer base {
   :root {
-    --color-paper: 255 255 255;
-    --color-ink: 17 17 17;
-    --color-muted: 119 119 119;
-    --color-faint: 163 163 161;
-    --color-line: 230 230 228;
-    --color-line-strong: 214 214 211;
-    --color-panel: 241 241 239;
-  }
-
-  /* monochrome "star" theme — no hue, just black, white and gray */
-  html[data-theme="dark"] {
-    --color-paper: 10 10 10;
-    --color-ink: 240 240 238;
-    --color-muted: 158 158 155;
-    --color-faint: 108 108 105;
-    --color-line: 34 34 34;
-    --color-line-strong: 60 60 60;
-    --color-panel: 20 20 20;
+    --color-paper: 4 6 5;
+    --color-ink: 236 230 221;
+    --color-muted: 156 166 159;
+    --color-faint: 122 133 126;
+    --color-line: 42 44 38;
+    --color-line-strong: 88 82 72;
+    --color-panel: 8 13 11;
+    --color-wisp: 31 224 140;
+    --color-bone: 201 183 167;
+    color-scheme: dark;
   }
 
   * {
@@ -33,30 +25,24 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* native cursor is hidden only once JS confirms a real mouse is present
-     (see CustomCursor.tsx) — touch devices never get this class, so this
-     rule never affects them */
-  html.custom-cursor-active,
-  html.custom-cursor-active * {
-    cursor: none !important;
-  }
-
   body {
-    @apply bg-paper text-ink antialiased font-sans;
-    font-feature-settings: "ss01" 1, "cv01" 1;
-    text-rendering: optimizeLegibility;
-    transition: background-color 0.5s ease, color 0.5s ease;
+    @apply bg-paper text-ink antialiased;
+    overflow-x: clip;
+    background-image:
+      linear-gradient(rgb(var(--color-bone) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--color-bone) / 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 
   ::selection {
-    background: rgb(var(--color-ink));
-    color: rgb(var(--color-paper));
+    background: rgb(var(--color-wisp));
+    color: #02140c;
   }
 
   /* visible, deliberate focus state — never removed */
   :focus-visible {
-    outline: 1.5px solid rgb(var(--color-ink));
-    outline-offset: 4px;
+    outline: 2px solid rgb(var(--color-wisp));
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -74,16 +60,356 @@
   }
 }
 
-@layer utilities {
+@layer components {
   .container-studio {
-    @apply mx-auto w-full max-w-studio px-6 md:px-12 lg:px-20 xl:px-28;
+    @apply mx-auto w-full px-4 md:px-8;
+    max-width: 1304px;
   }
 
   .label {
-    @apply font-mono text-[11px] uppercase tracking-label text-muted;
+    @apply font-pixel text-[15px] text-muted;
+  }
+
+  .heading {
+    @apply font-display font-bold uppercase leading-[1.05];
+    font-size: clamp(1.5rem, 4vw, 2.75rem);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .hairline {
     @apply border-t border-line;
+  }
+
+  /* ---------- кнопки ---------- */
+  .btn {
+    @apply inline-block border border-bone px-4 py-2 text-center font-pixel text-[17px] text-ink;
+    background: rgb(var(--color-paper) / 0.7);
+  }
+  .btn:hover {
+    box-shadow: 4px 4px 0 rgb(var(--color-wisp));
+  }
+  .btn-go {
+    @apply border-wisp bg-wisp;
+    color: #02140c;
+  }
+  .btn-go:hover {
+    box-shadow: 4px 4px 0 rgb(var(--color-bone));
+  }
+  .btn-dark {
+    background: #07110d;
+    border-color: #07110d;
+  }
+  .chip {
+    @apply border border-line-strong bg-paper px-3 py-1 font-pixel text-[15px];
+  }
+  .chip:hover:not(:disabled) {
+    @apply border-wisp;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-wisp bg-wisp;
+    color: #02140c;
+  }
+  .chip:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  /* ---------- панели и окна ---------- */
+  .pane {
+    @apply relative min-w-0 overflow-hidden border border-line-strong bg-panel;
+  }
+  .grad {
+    background: linear-gradient(160deg, #1fe08c 0%, #6cc7a2 30%, #c9b7a7 85%);
+    color: #07110d;
+  }
+  .win {
+    @apply min-w-0 border border-bone bg-paper;
+  }
+  .bar {
+    @apply flex select-none items-center gap-2 bg-bone px-1.5 py-0.5 font-pixel text-[15px];
+    color: #0b0f0d;
+  }
+  .bar::before,
+  .bar::after {
+    content: "";
+    flex: 1;
+    min-width: 10px;
+    height: 10px;
+    background: repeating-linear-gradient(#0b0f0d 0 1px, transparent 1px 3px);
+  }
+  .bar span {
+    @apply truncate;
+  }
+}
+
+/* ---------- бегущая строка ---------- */
+.ticker {
+  @apply overflow-hidden whitespace-nowrap py-1 font-pixel text-[13px] text-muted;
+  letter-spacing: 0.2em;
+}
+.ticker > div {
+  display: flex;
+  width: max-content;
+  animation: ticker 90s linear infinite;
+}
+.ticker span {
+  padding-right: 0.75em;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- первый экран ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 290px;
+  gap: 10px;
+  padding-block: 14px;
+}
+.marble > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.marble {
+  border-bottom-right-radius: 34px;
+}
+.marble > p {
+  position: absolute;
+  inset: auto 18px 16px;
+  font-size: 12px;
+  text-shadow: 0 0 8px #000, 0 0 3px #000;
+}
+.orbit {
+  position: relative;
+  display: block;
+  width: 170px;
+  margin: 34px auto;
+  animation: spin 28s linear infinite;
+}
+.orbit text {
+  font: 600 11px Unbounded, sans-serif;
+  letter-spacing: 0.2em;
+  fill: rgb(var(--color-bone));
+}
+.spark {
+  position: absolute;
+  left: 50%;
+  top: 119px;
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  background: rgb(var(--color-bone));
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.stage {
+  min-height: 600px;
+  border-top-left-radius: 34px;
+  touch-action: pan-y;
+}
+.stage-static {
+  background: radial-gradient(circle at 65% 40%, rgb(var(--color-wisp) / 0.33), transparent 55%);
+}
+.stage > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lens {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 600px;
+  padding: 30px 28px 24px;
+}
+.lens .who {
+  @apply font-pixel text-[18px] text-bone;
+}
+.lens h1 {
+  @apply mt-1.5 font-display font-extrabold uppercase;
+  font-size: clamp(30px, 5.6vw, 66px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.lens h1 i {
+  @apply block not-italic text-wisp;
+}
+.lens .role {
+  @apply mt-2.5 font-pixel;
+  font-size: clamp(20px, 2.2vw, 27px);
+  min-height: 1.6em;
+}
+.lens .role::after {
+  content: "█";
+  margin-left: 3px;
+  font-size: 0.8em;
+  color: rgb(var(--color-wisp));
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.lens .intro {
+  max-width: 48ch;
+  margin-bottom: 18px;
+  font-size: 14px;
+  text-shadow: 0 0 12px #000, 0 0 4px #000;
+}
+.side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  margin: 2px 0;
+  cursor: ew-resize;
+  border: 1px solid rgb(var(--color-ink));
+  border-radius: 9px;
+  background: linear-gradient(90deg, rgb(var(--color-wisp)) var(--p, 50%), transparent var(--p, 50%));
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px;
+  height: 18px;
+  border: 1px solid #000;
+  background: rgb(var(--color-ink));
+}
+.slider::-moz-range-thumb {
+  width: 8px;
+  height: 18px;
+  border-radius: 0;
+  background: rgb(var(--color-ink));
+}
+
+/* ---------- окна проектов ---------- */
+.desk {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+.proj {
+  position: relative;
+  grid-column: span 7;
+}
+.proj:nth-child(4n + 2),
+.proj:nth-child(4n + 3) {
+  grid-column: span 5;
+}
+.proj:nth-child(4n + 2) {
+  margin-top: 56px;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .bar-drag {
+    cursor: grab;
+    touch-action: none;
+  }
+  .bar-drag:active {
+    cursor: grabbing;
+  }
+}
+.shot {
+  position: relative;
+  padding: 8px;
+  background: conic-gradient(#2a302d 25%, #111513 0 50%, #2a302d 0 75%, #111513 0) 0 0 / 16px 16px;
+}
+.shot em {
+  @apply absolute bottom-4 right-4 bg-wisp px-2.5 py-0.5 font-pixel text-[15px] not-italic;
+  color: #02140c;
+}
+/* зелёный дуотон; настоящий цвет работы виден при наведении */
+@media (hover: hover) {
+  .shot img {
+    filter: grayscale(1) sepia(0.5) hue-rotate(95deg) brightness(0.8) contrast(1.15);
+    transition: filter 0.35s;
+  }
+  .proj a:hover img,
+  .proj a:focus-visible img {
+    filter: none;
+  }
+}
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgb(var(--color-wisp));
+  mix-blend-mode: color;
+  opacity: 0.75;
+  transition: opacity 0.4s;
+}
+.duotone:hover::after {
+  opacity: 0;
+}
+
+/* ---------- ассеты и этапы ---------- */
+.slot {
+  @apply flex min-h-[100px] flex-col justify-between gap-2 border border-line-strong bg-panel p-3.5 text-left;
+}
+.slot small {
+  @apply font-pixel text-[14px] text-muted;
+}
+.slot b {
+  @apply font-display text-[13px] font-semibold;
+}
+.slot[aria-pressed="true"] {
+  @apply border-wisp;
+  background: #0a3a29;
+}
+.slot[aria-pressed="true"] small {
+  @apply text-wisp;
+}
+.step {
+  @apply min-w-0 px-1 py-3 font-pixel text-[17px];
+}
+.step[aria-pressed="true"] {
+  @apply bg-wisp;
+  color: #02140c;
+}
+
+@media (max-width: 1100px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .marble {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage,
+  .lens {
+    min-height: 540px;
+  }
+  .lens {
+    padding: 24px 18px 18px;
+  }
+  .proj,
+  .proj:nth-child(n) {
+    grid-column: 1 / -1;
+    margin-top: 0;
   }
 }

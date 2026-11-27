@@ -48,11 +48,8 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
           <button
             type="button"
             onClick={() => setActive(null)}
-            className={`label border px-4 py-2 transition-colors duration-300 ${
-              active === null
-                ? "border-ink bg-ink text-paper"
-                : "border-line-strong text-muted hover:border-ink hover:text-ink"
-            }`}
+            className="chip"
+            aria-pressed={active === null}
           >
             {t.blog.all}
           </button>
@@ -61,11 +58,8 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
               key={tag}
               type="button"
               onClick={() => setActive(tag)}
-              className={`label border px-4 py-2 transition-colors duration-300 ${
-                active === tag
-                  ? "border-ink bg-ink text-paper"
-                  : "border-line-strong text-muted hover:border-ink hover:text-ink"
-              }`}
+              className="chip"
+            aria-pressed={active === tag}
             >
               #{tag}
             </button>
@@ -78,18 +72,17 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
           <Reveal
             key={post.slug}
             delay={i * 0.05}
-            className="border-t border-line py-10 first:border-t-0 md:py-12"
+            className="pane mb-2.5 rounded-tr-[34px] p-5 hover:border-wisp md:p-7"
           >
             <Link
               href={`/blog/${post.slug}`}
-              data-cursor-label={t.blog.readCursor}
               className="group grid grid-cols-1 gap-3 md:grid-cols-12 md:items-baseline md:gap-8"
             >
               <span className="label md:col-span-2">
                 {formatDate(post.date)}
               </span>
               <div className="md:col-span-8">
-                <h2 className="text-2xl font-medium tracking-tighter transition-colors duration-300 group-hover:text-muted md:text-3xl">
+                <h2 className="font-display text-lg font-semibold leading-snug group-hover:text-wisp md:text-xl">
                   {post.title}
                 </h2>
                 <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">

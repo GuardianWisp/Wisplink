@@ -26,8 +26,8 @@ export async function loadOgFonts(text: string) {
 }
 
 /**
- * Shared OG card layout — mirrors the site's own hairline-grey, label +
- * big-type language (see RenderPlaceholder / the `label` utility class)
+ * Shared OG card layout — dark background, green wisp glow and big
+ * type, like the site itself,
  * so shared links look like they came from the site itself.
  */
 export function OgCard({
@@ -47,7 +47,8 @@ export function OgCard({
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#FFFFFF",
+        backgroundColor: "#040605",
+        backgroundImage: "radial-gradient(circle at 85% 20%, #0f6b45 0%, #040605 55%)",
         padding: "76px",
         fontFamily: "Inter",
       }}
@@ -59,7 +60,7 @@ export function OgCard({
           fontWeight: 500,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#111111",
+          color: "#1fe08c",
         }}
       >
         Wisplink
@@ -72,7 +73,7 @@ export function OgCard({
             fontWeight: 500,
             letterSpacing: 4,
             textTransform: "uppercase",
-            color: "#777777",
+            color: "#c9b7a7",
           }}
         >
           {eyebrow}
@@ -84,7 +85,7 @@ export function OgCard({
             fontWeight: 700,
             letterSpacing: -2,
             lineHeight: 1.05,
-            color: "#111111",
+            color: "#ece6dd",
             maxWidth: 1000,
           }}
         >
@@ -96,7 +97,7 @@ export function OgCard({
               display: "flex",
               fontSize: 24,
               fontWeight: 500,
-              color: "#777777",
+              color: "#c9b7a7",
             }}
           >
             {meta}

@@ -16,10 +16,14 @@ const config: Config = {
         line: "rgb(var(--color-line) / <alpha-value>)",
         "line-strong": "rgb(var(--color-line-strong) / <alpha-value>)",
         panel: "rgb(var(--color-panel) / <alpha-value>)",
+        wisp: "rgb(var(--color-wisp) / <alpha-value>)",
+        bone: "rgb(var(--color-bone) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+        display: ["Unbounded", "system-ui", "sans-serif"],
+        pixel: ["Tiny5", "monospace"],
       },
       letterSpacing: {
         tightest: "-0.045em",

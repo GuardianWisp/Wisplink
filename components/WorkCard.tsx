@@ -1,65 +1,66 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { useRef, type PointerEvent } from "react";
 import type { Project } from "@/lib/projects";
-import RenderPlaceholder from "./RenderPlaceholder";
-import Reveal from "./Reveal";
 import { useLocale } from "./LocaleProvider";
 
-export default function WorkCard({
-  project,
-  reverse = false,
-}: {
-  project: Project;
-  reverse?: boolean;
-}) {
+/** Карточка проекта в виде окна. Мышью на широком экране её можно таскать за заголовок. */
+export default function WorkCard({ project }: { project: Project }) {
   const { t } = useLocale();
+  const ref = useRef<HTMLElement>(null);
+  const offset = useRef({ x: 0, y: 0 });
+  const start = useRef<{ x: number; y: number; minX: number; maxX: number } | null>(null);
+
+  const down = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || window.innerWidth <= 760) return;
+    const rect = ref.current!.getBoundingClientRect();
+    const { x, y } = offset.current;
+    start.current = {
+      x: e.clientX - x,
+      y: e.clientY - y,
+      // не даём окну уехать за боковые края страницы
+      minX: x - rect.left,
+      maxX: x + document.documentElement.clientWidth - rect.right,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    document.querySelectorAll<HTMLElement>(".proj").forEach((el) => (el.style.zIndex = "0"));
+    ref.current!.style.zIndex = "5";
+  };
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    const s = start.current;
+    if (!s) return;
+    offset.current = {
+      x: Math.min(s.maxX, Math.max(s.minX, e.clientX - s.x)),
+      y: e.clientY - s.y,
+    };
+    ref.current!.style.transform = `translate(${offset.current.x}px, ${offset.current.y}px)`;
+  };
+  const up = () => { start.current = null; };
 
   return (
-    <Reveal className="group border-t border-line py-16 first:border-t-0 md:py-24">
-      <Link
-        href={`/work/${project.slug}`}
-        data-cursor-label={t.work.viewCursor}
-        className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12"
-      >
-        <div
-          className={`md:col-span-7 ${
-            reverse ? "md:order-2" : "md:order-1"
-          }`}
-        >
-          <RenderPlaceholder
-            src={project.cover}
-            alt={`${project.title} — ${t.work.coverAlt}`}
-            label={`${project.title} — ${t.work.renderLabel}`}
-            index={project.index}
-            aspect={project.aspect === "square" ? "square" : "landscape"}
-          />
+    <article className="win proj" ref={ref}>
+      <div className="bar bar-drag" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+        <span>{project.slug}.wisp</span>
+      </div>
+      <Link href={`/work/${project.slug}`} className="block">
+        <div className="shot">
+          <div className="relative aspect-video overflow-hidden bg-panel">
+            {project.cover ? (
+              <Image src={project.cover} alt={`${project.title} — ${t.work.coverAlt}`} fill sizes="(max-width: 760px) 100vw, 700px" className="object-cover" />
+            ) : (
+              <span className="label absolute inset-0 flex items-center justify-center">{t.renderPlaceholder.comingSoon}</span>
+            )}
+          </div>
+          <em>{t.work.viewCursor}</em>
         </div>
-
-        <div
-          className={`flex flex-col justify-between md:col-span-5 ${
-            reverse ? "md:order-1" : "md:order-2"
-          }`}
-        >
-          <div>
-            <span className="label">{project.index}</span>
-            <h3 className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[0.95] tracking-tighter">
-              {project.title}
-            </h3>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-              {project.summary}
-            </p>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-0">
-            <span className="label">{project.category}</span>
-            <span className="label">{project.year}</span>
-            <span className="label text-ink underline decoration-line-strong underline-offset-4 transition-colors duration-300 group-hover:decoration-ink">
-              {t.work.viewProject}
-            </span>
-          </div>
+        <div className="px-3.5 pb-4 pt-2.5">
+          <span className="font-pixel text-[15px] text-wisp">{project.year} · {project.services.join(" / ")}</span>
+          <h3 className="font-display text-[17px] font-semibold leading-snug">{project.title}</h3>
+          <p className="mt-1.5 text-[13px] text-muted">{project.summary}</p>
         </div>
       </Link>
-    </Reveal>
+    </article>
   );
 }

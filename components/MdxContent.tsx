@@ -5,7 +5,7 @@ import RenderPlaceholder from "./RenderPlaceholder";
 const components = {
   h2: (props: ComponentProps<"h2">) => (
     <h2
-      className="mt-14 text-2xl font-medium tracking-tighter first:mt-0 md:text-3xl"
+      className="mt-12 font-display text-lg font-semibold first:mt-0 md:text-xl"
       {...props}
     />
   ),
@@ -13,7 +13,7 @@ const components = {
     <h3 className="mt-10 text-xl font-medium tracking-tight" {...props} />
   ),
   p: (props: ComponentProps<"p">) => (
-    <p className="mt-6 text-lg leading-relaxed text-muted first:mt-0" {...props} />
+    <p className="mt-5 text-[15px] leading-[1.75] text-muted first:mt-0" {...props} />
   ),
   a: (props: ComponentProps<"a">) => (
     <a
@@ -29,7 +29,7 @@ const components = {
   ),
   ul: (props: ComponentProps<"ul">) => (
     <ul
-      className="mt-6 flex list-none flex-col gap-3 text-lg leading-relaxed text-muted"
+      className="mt-5 flex list-none flex-col gap-3 text-[15px] leading-[1.75] text-muted"
       {...props}
     />
   ),

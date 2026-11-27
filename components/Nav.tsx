@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { isChromeFreePath } from "@/lib/site";
 import { useLocale } from "./LocaleProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
-import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -16,6 +15,7 @@ export default function Nav() {
 
   const links = [
     { href: "/#work", label: t.nav.work },
+    { href: "/assets", label: t.nav.assets },
     { href: "/blog", label: t.nav.blog },
     { href: "/about", label: t.nav.about },
     { href: "/contact", label: t.nav.contact },
@@ -36,32 +36,31 @@ export default function Nav() {
   if (isChromeFreePath(pathname)) return null;
 
   return (
-    <header className="sticky top-0 z-50 isolate border-b border-line bg-paper">
-      <div className="container-studio flex h-20 items-center justify-between md:h-24">
+    <header className="sticky top-0 z-50 isolate border-b border-line-strong bg-paper/95">
+      <div className="container-studio flex h-16 items-center justify-between">
         <Link
           href="/"
-          className="font-mono text-sm font-medium tracking-label text-ink"
+          className="font-display text-[15px] font-bold text-ink"
+          aria-label="Wisplink"
         >
-          {t.nav.brand}
+          WISP<span className="text-wisp">LINK</span>
         </Link>
 
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="label text-ink transition-colors duration-300 hover:text-muted"
+              className="font-pixel text-[17px] text-ink hover:text-wisp"
             >
               {link.label}
             </Link>
           ))}
           <LanguageSwitcher />
-          <ThemeToggle />
         </nav>
 
         <div className="flex items-center gap-5 md:hidden">
           <LanguageSwitcher />
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -88,7 +87,7 @@ export default function Nav() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-3xl tracking-tighter"
+                  className="font-display text-2xl font-semibold"
                 >
                   {link.label}
                 </Link>

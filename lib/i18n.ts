@@ -13,6 +13,7 @@ export type Dictionary = {
   nav: {
     brand: string;
     work: string;
+    assets: string;
     blog: string;
     about: string;
     contact: string;
@@ -129,9 +130,37 @@ export type Dictionary = {
   languageSwitcher: {
     label: string;
   };
-  themeSwitcher: {
-    toDark: string;
-    toLight: string;
+  wisp: {
+    ring: string;
+    since: string;
+    hint: string;
+    viewWork: string;
+    discuss: string;
+    sliders: { turb: string; glow: string; speed: string; warp: string };
+    on: string;
+    off: string;
+    unsupported: string;
+    failed: string;
+    noWebgl: string;
+    toggleOn: string;
+    toggleOff: string;
+    dragHint: string;
+    resetWindows: string;
+    copyEmail: string;
+    copied: string;
+    copyFailed: string;
+  };
+  assets: {
+    heading: string;
+    note: string;
+    previewLabel: string;
+    placeholder: string;
+    slot: string;
+    faces: string;
+    modes: string[];
+    shapes: { knot: string; spool: string; cell: string; crystal: string };
+    soonTitle: string;
+    soonText: string;
   };
 };
 
@@ -141,6 +170,7 @@ const ru: Dictionary = {
   nav: {
     brand: "Wisp",
     work: "Проекты",
+    assets: "Ассеты",
     blog: "Журнал",
     about: "Обо мне",
     contact: "Контакты",
@@ -332,9 +362,37 @@ const ru: Dictionary = {
   languageSwitcher: {
     label: "Язык",
   },
-  themeSwitcher: {
-    toDark: "Тёмная тема",
-    toLight: "Светлая тема",
+  wisp: {
+    ring: "СВЕТ · ФОРМА · МАТЕРИАЛ · ДВИЖЕНИЕ ·",
+    since: "С 2018 года в 3D и дизайне. Россия, работаю удалённо.",
+    hint: "веди курсором по огню · кликни",
+    viewWork: "Смотреть проекты",
+    discuss: "Обсудить проект",
+    sliders: { turb: "турбулентность", glow: "свечение", speed: "скорость", warp: "преломление" },
+    on: "работает",
+    off: "выключен",
+    unsupported: "нужен Chrome 157+",
+    failed: "ошибка, обычный HTML",
+    noWebgl: "нет WebGL",
+    toggleOn: "вкл",
+    toggleOff: "выкл",
+    dragHint: "На компьютере окна можно таскать за заголовок.",
+    resetWindows: "расставить окна",
+    copyEmail: "Скопировать почту",
+    copied: "Почта скопирована",
+    copyFailed: "Не вышло, скопируйте вручную",
+  },
+  assets: {
+    heading: "Хранилище ассетов",
+    note: "Здесь появится библиотека бесплатных 3D-моделей. Пока в ней простые формы-заглушки, чтобы показать, как будет работать просмотр.",
+    previewLabel: "Вращаемое превью 3D-формы",
+    placeholder: "заглушка",
+    slot: "слот",
+    faces: "граней",
+    modes: ["сетка", "точки", "заливка"],
+    shapes: { knot: "Узел", spool: "Катушка", cell: "Клетка", crystal: "Кристалл" },
+    soonTitle: "Скоро",
+    soonText: "Первые бесплатные ассеты ещё готовятся. Формат файлов и условия использования появятся вместе с ними.",
   },
 };
 
@@ -344,6 +402,7 @@ const en: Dictionary = {
   nav: {
     brand: "Wisp",
     work: "Work",
+    assets: "Assets",
     blog: "Journal",
     about: "About",
     contact: "Contact",
@@ -535,9 +594,37 @@ const en: Dictionary = {
   languageSwitcher: {
     label: "Language",
   },
-  themeSwitcher: {
-    toDark: "Dark theme",
-    toLight: "Light theme",
+  wisp: {
+    ring: "LIGHT · FORM · MATERIAL · MOTION ·",
+    since: "In 3D and design since 2018. Based in Russia, working remotely.",
+    hint: "move over the flame · click",
+    viewWork: "View work",
+    discuss: "Let's talk",
+    sliders: { turb: "turbulence", glow: "glow", speed: "speed", warp: "refraction" },
+    on: "running",
+    off: "off",
+    unsupported: "needs Chrome 157+",
+    failed: "error, plain HTML",
+    noWebgl: "no WebGL",
+    toggleOn: "on",
+    toggleOff: "off",
+    dragHint: "On desktop you can drag windows by their title bar.",
+    resetWindows: "reset windows",
+    copyEmail: "Copy email",
+    copied: "Email copied",
+    copyFailed: "Couldn't copy, select it manually",
+  },
+  assets: {
+    heading: "Asset vault",
+    note: "A library of free 3D models will live here. For now it holds simple placeholder shapes that show how previews will work.",
+    previewLabel: "Rotatable 3D shape preview",
+    placeholder: "placeholder",
+    slot: "slot",
+    faces: "faces",
+    modes: ["wireframe", "points", "solid"],
+    shapes: { knot: "Knot", spool: "Spool", cell: "Cell", crystal: "Crystal" },
+    soonTitle: "Coming soon",
+    soonText: "The first free assets are still in the works. File formats and terms of use will arrive with them.",
   },
 };
 

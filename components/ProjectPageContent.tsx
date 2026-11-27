@@ -29,7 +29,7 @@ export default function ProjectPageContent({
         </Link>
 
         <div className="mt-8 grid grid-cols-1 gap-10 md:mt-12 md:grid-cols-12 md:items-end">
-          <h1 className="text-[clamp(2.75rem,7vw,6rem)] font-medium leading-[0.95] tracking-tightest md:col-span-8">
+          <h1 className="heading md:col-span-8">
             {project.title}
           </h1>
           <dl className="grid grid-cols-2 gap-6 md:col-span-4 md:justify-items-end md:text-right">
@@ -101,13 +101,13 @@ export default function ProjectPageContent({
           <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <span className="label">{t.work.nextProject}</span>
-              <h2 className="mt-4 text-[clamp(2rem,5vw,4rem)] font-medium leading-none tracking-tighter">
+              <h2 className="heading mt-4">
                 {next.title}
               </h2>
             </div>
             <Link
               href={`/work/${next.slug}`}
-              className="label inline-flex items-center gap-3 border border-ink px-6 py-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
+              className="btn"
             >
               {t.work.viewProject}
             </Link>

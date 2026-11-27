@@ -1,35 +1,31 @@
 "use client";
 
-import Reveal from "./Reveal";
+import { useState } from "react";
 import { useLocale } from "./LocaleProvider";
 
 export default function Process() {
   const { t } = useLocale();
+  const [active, setActive] = useState(0);
+  const step = t.process.steps[active] ?? t.process.steps[0]!;
 
   return (
-    <section className="container-studio">
-      <div className="border-t border-line py-24 md:py-32">
-        <Reveal>
-          <span className="label">{t.process.eyebrow}</span>
-        </Reveal>
-
-        <div className="mt-10 grid grid-cols-1 gap-10 md:mt-14 md:grid-cols-4 md:gap-8">
-          {t.process.steps.map((step, i) => (
-            <Reveal
-              key={step.index}
-              delay={i * 0.08}
-              className="border-t border-line pt-6"
+    <section className="container-studio pt-20">
+      <div className="win">
+        <div className="bar"><span>{t.process.eyebrow}</span></div>
+        <div className="grid grid-cols-2 border-b border-line-strong sm:grid-cols-4">
+          {t.process.steps.map((item, i) => (
+            <button
+              key={item.index}
+              type="button"
+              aria-pressed={i === active}
+              onClick={() => setActive(i)}
+              className="step"
             >
-              <span className="label">{step.index}</span>
-              <h3 className="mt-4 text-2xl font-medium tracking-tighter">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-muted">
-                {step.description}
-              </p>
-            </Reveal>
+              {item.index} {item.title}
+            </button>
           ))}
         </div>
+        <p className="min-h-[96px] p-5" aria-live="polite">{step.description}</p>
       </div>
     </section>
   );

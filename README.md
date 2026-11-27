@@ -3,10 +3,8 @@
 A premium, minimalist portfolio for a freelance 3D generalist. Built with
 Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion.
 
-The UI is intentionally quiet — large type, generous whitespace and a
-single hairline-grey palette — so that the 3D artwork itself is the only
-thing carrying colour. Every render slot in the site is currently a
-placeholder ready to be swapped for real work.
+Тёмный дизайн с зелёным акцентом: окна в духе старой ОС, бенто-панели и
+интерактивный огонёк на первом экране.
 
 ## Getting started
 
@@ -45,7 +43,7 @@ components/
   ProjectGallery.tsx     Interleaved render/process grid + fullscreen lightbox
   RenderPlaceholder.tsx  Placeholder for every future 3D render
   MdxContent.tsx         Styled MDX renderer for blog posts
-  Doodle.tsx, CustomCursor.tsx, GrainOverlay.tsx, ScrollProgress.tsx  Atmosphere
+  WispHero.tsx, MarblePanel.tsx, Ticker.tsx, AssetVault.tsx  Новый дизайн
   Reveal.tsx             Shared scroll-fade animation wrapper
 data/
   social.ts               Social links + email — shared by Footer, Contact, /links
@@ -243,58 +241,39 @@ The About page has a "Скачать CV →" button linking to `public/cv.pdf`.
 default — replace `public/cv.pdf` with your real resume, same filename,
 nothing else to change.
 
-## Atmosphere components
+## Первый экран: огонёк и HTML-in-Canvas
 
-Three small, purely decorative components mounted once in `app/layout.tsx`,
-each with a built-in safety rail so they can't hurt responsiveness or a11y:
+`components/WispHero.tsx` + `lib/wisp/` — WebGL-шейдер огонька. В браузерах с
+HTML-in-Canvas (Chrome 157+) текст и кнопки первого экрана рисуются внутрь
+canvas и преломляются в пламени. Это улучшающий слой: без поддержки API или
+при ошибке загрузки текстуры остаётся обычный HTML поверх огня, а без WebGL —
+статичный градиент. API новый и менялся между версиями Chrome, поэтому после
+крупных обновлений браузера первый экран стоит проверять.
 
-- **`CustomCursor.tsx`** — dot + trailing ring cursor, grows and shows a
-  label over `<a>`/`<button>`/`[data-cursor]` elements. Only activates
-  after confirming a real mouse via `matchMedia("(hover: hover) and
-  (pointer: fine)")` — never touches touch/mobile devices, and renders
-  nothing until that check passes. Add `data-cursor-label="..."` to any
-  element for a custom label (already on project cards and every
-  clickable gallery image).
-- **`GrainOverlay.tsx`** — static SVG noise, ~4.5% opacity, `mix-blend-
-  multiply`. No animation, no JS cost after first paint — just texture.
-- **`ScrollProgress.tsx`** — hairline vertical rail on the right edge
-  that fills as you scroll the page. `hidden md:block` — skipped on
-  mobile where there's no margin for it.
+Где лежит блок с текстом (внутри `<canvas>` или рядом), решает React через
+состояние. Не переносите его вручную через `appendChild`.
 
-**`Doodle.tsx`** — thin monoline SVG marks (underline, circle, arrow,
-spark) as "margin note" style accents. Used sparingly on purpose — right
-now just the `spark` beside the email on the Contact page. Other variants
-exist in the component if you want to add an accent elsewhere:
+Картинка из CMS «Главная страница» показывается в правой колонке первого экрана.
 
-```tsx
-<div className="relative">
-  <Doodle
-    variant="spark" // "underline" | "circle" | "arrow" | "spark"
-    className="absolute right-0 top-8 w-6" // position + size it here
-  />
-  Your content
-</div>
-```
+## Хранилище ассетов
 
-Always wrap in a `relative` parent — the doodle is `absolute`, so it sits
-outside the document flow and can never affect layout. Hidden below the
-`md` breakpoint automatically.
+`/assets` и блок на главной (`components/AssetVault.tsx`). Сейчас там
+процедурные формы-заглушки из `lib/wisp/shapes.ts`, а не настоящие ассеты.
 
 ## Design tokens
 
-Defined in `tailwind.config.ts`:
+Цвета заданы в `app/globals.css`, шрифты — в `tailwind.config.ts`. Тема одна, тёмная.
 
-| Token   | Value      | Use                          |
-| ------- | ---------- | ----------------------------- |
-| paper   | `#FFFFFF`  | Background                    |
-| ink     | `#111111`  | Primary text                  |
-| muted   | `#777777`  | Secondary text                |
-| line    | `#E6E6E4`  | Hairline dividers              |
-| panel   | `#F1F1EF`  | Placeholder render fill        |
+| Token | Value     | Use                    |
+| ----- | --------- | ---------------------- |
+| paper | `#040605` | Фон                    |
+| ink   | `#ECE6DD` | Основной текст         |
+| wisp  | `#1FE08C` | Акцент                 |
+| bone  | `#C9B7A7` | Рамки и заголовки окон |
+| panel | `#080D0B` | Панели                 |
 
-Typography: Inter (grotesque, weight-driven hierarchy) for display and
-body copy, IBM Plex Mono for labels, indices and metadata — a deliberate
-nod to technical/production data (`SOFTWARE USED`, `01`, `2025`).
+Шрифты: Unbounded (заголовки), Tiny5 (пиксельные подписи), JetBrains Mono (текст).
+Подключены локально через пакеты `@fontsource`.
 
 ## Decap CMS (`/admin`)
 

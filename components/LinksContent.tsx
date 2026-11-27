@@ -5,8 +5,7 @@ import RenderPlaceholder from "@/components/RenderPlaceholder";
 import { social, email } from "@/data/social";
 import { useLocale } from "./LocaleProvider";
 
-const buttonClass =
-  "label block w-full border border-ink px-6 py-4 text-center text-ink transition-colors duration-300 hover:bg-ink hover:text-paper";
+const buttonClass = "btn block w-full py-3";
 
 export default function LinksContent() {
   const { t, locale } = useLocale();
@@ -20,7 +19,7 @@ export default function LinksContent() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm">
-        <div className="mx-auto w-24">
+        <div className="duotone relative mx-auto w-24 overflow-hidden rounded-tl-[24px]">
           <RenderPlaceholder
             src="/images/portrait.webp"
             alt={t.about.portraitAlt}
@@ -30,7 +29,7 @@ export default function LinksContent() {
         </div>
 
         <div className="mt-6 text-center">
-          <span className="font-mono text-sm tracking-label text-ink">
+          <span className="font-display text-sm font-semibold">
             {t.personName}
           </span>
           <p className="label mt-1">{t.links.tagline}</p>

@@ -132,7 +132,6 @@ export default function RenderPlaceholder({
       {...revealProps}
       transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
       onClick={onClick}
-      {...(onClick ? { "data-cursor-label": t.renderPlaceholder.open } : {})}
       className={`group relative w-full overflow-hidden bg-panel ${natural ? "" : aspectMap[aspect]} ${className}`}
       style={natural ? { aspectRatio: ratio ?? aspectRatioMap[aspect] } : undefined}
     >
