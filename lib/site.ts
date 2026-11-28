@@ -23,3 +23,10 @@ export function isChromeFreePath(pathname: string | null): boolean {
     (path) => pathname === path || pathname.startsWith(`${path}/`)
   );
 }
+
+/**
+ * Журнал временно скрыт: нет пункта в меню и в /links, страницы /blog отдают 404
+ * и не попадают в sitemap. Статьи в content/posts и раздел в /admin сохранены.
+ * Чтобы вернуть журнал, поставьте true.
+ */
+export const showJournal: boolean = false;

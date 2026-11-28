@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { isChromeFreePath } from "@/lib/site";
+import { isChromeFreePath, showJournal } from "@/lib/site";
 import { useLocale } from "./LocaleProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
 
@@ -16,7 +16,7 @@ export default function Nav() {
   const links = [
     { href: "/#work", label: t.nav.work },
     { href: "/assets", label: t.nav.assets },
-    { href: "/blog", label: t.nav.blog },
+    ...(showJournal ? [{ href: "/blog", label: t.nav.blog }] : []),
     { href: "/about", label: t.nav.about },
     { href: "/contact", label: t.nav.contact },
   ];
@@ -40,7 +40,7 @@ export default function Nav() {
       <div className="container-studio flex h-16 items-center justify-between">
         <Link
           href="/"
-          className="font-display text-[15px] font-bold text-ink"
+          className="font-display text-xl font-bold text-ink"
           aria-label="Wisplink"
         >
           WISP<span className="text-wisp">LINK</span>
@@ -51,7 +51,7 @@ export default function Nav() {
             <Link
               key={link.href}
               href={link.href}
-              className="font-pixel text-[17px] text-ink hover:text-wisp"
+              className="text-[15px] font-medium text-ink hover:text-wisp"
             >
               {link.label}
             </Link>

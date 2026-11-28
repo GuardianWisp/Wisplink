@@ -23,7 +23,7 @@ export default function AboutContent() {
 
       <div className="mt-10 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-12 md:gap-12">
         <Reveal className="md:col-span-5">
-          <div className="duotone relative overflow-hidden rounded-tl-[34px]">
+          <div className="duotone relative overflow-hidden">
             <RenderPlaceholder
               src="/images/portrait.webp"
               alt={about.portraitAlt}
@@ -122,7 +122,7 @@ export default function AboutContent() {
               delay={i * 0.05}
               className="pane p-5"
             >
-              <h3 className="font-display text-base font-semibold text-bone">
+              <h3 className="font-display text-lg font-semibold text-chrome">
                 {service.title}
               </h3>
               <p className="mt-3 max-w-md text-base leading-relaxed text-muted">

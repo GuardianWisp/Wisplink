@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getAllProjects } from "@/lib/projects";
 import { getAllPosts } from "@/lib/posts";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, showJournal } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/assets", "/about", "/contact", "/blog", "/links"].map(
+  const staticRoutes = ["", "/assets", "/about", "/contact", ...(showJournal ? ["/blog"] : []), "/links"].map(
     (route) => ({
       url: `${siteUrl}${route}`,
       lastModified: new Date(),
@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const postRoutes = getAllPosts().map((post) => ({
+  const postRoutes = (showJournal ? getAllPosts() : []).map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
     lastModified: post.date || new Date(),
   }));

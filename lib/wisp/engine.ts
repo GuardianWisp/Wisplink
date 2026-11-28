@@ -127,6 +127,8 @@ export function createWisp(
         texHeight = height;
         gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA8, width, height, 0, gl!.RGBA, gl!.UNSIGNED_BYTE, null);
       }
+      // шейдер смешивает как premultiplied alpha, иначе края букв получаются рваными
+      gl!.pixelStorei(gl!.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl!.texElementSubImage2D!(gl!.TEXTURE_2D, 0, 0, 0, lens);
       const error = gl!.getError();
       if (error) throw new Error(`GL ${error}`);

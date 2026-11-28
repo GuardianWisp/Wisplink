@@ -56,9 +56,9 @@ export default function WorkCard({ project }: { project: Project }) {
           <em>{t.work.viewCursor}</em>
         </div>
         <div className="px-3.5 pb-4 pt-2.5">
-          <span className="font-pixel text-[15px] text-wisp">{project.year} · {project.services.join(" / ")}</span>
-          <h3 className="font-display text-[17px] font-semibold leading-snug">{project.title}</h3>
-          <p className="mt-1.5 text-[13px] text-muted">{project.summary}</p>
+          <span className="text-[13px] font-medium text-wisp">{project.year} · {project.services.join(" / ")}</span>
+          <h3 className="font-display text-xl font-semibold leading-snug">{project.title}</h3>
+          <p className="mt-1.5 text-sm text-muted">{project.summary}</p>
         </div>
       </Link>
     </article>

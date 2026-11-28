@@ -131,8 +131,6 @@ export type Dictionary = {
     label: string;
   };
   wisp: {
-    ring: string;
-    since: string;
     hint: string;
     viewWork: string;
     discuss: string;
@@ -363,8 +361,6 @@ const ru: Dictionary = {
     label: "Язык",
   },
   wisp: {
-    ring: "СВЕТ · ФОРМА · МАТЕРИАЛ · ДВИЖЕНИЕ ·",
-    since: "С 2018 года в 3D и дизайне. Россия, работаю удалённо.",
     hint: "веди курсором по огню · кликни",
     viewWork: "Смотреть проекты",
     discuss: "Обсудить проект",
@@ -595,8 +591,6 @@ const en: Dictionary = {
     label: "Language",
   },
   wisp: {
-    ring: "LIGHT · FORM · MATERIAL · MOTION ·",
-    since: "In 3D and design since 2018. Based in Russia, working remotely.",
     hint: "move over the flame · click",
     viewWork: "View work",
     discuss: "Let's talk",

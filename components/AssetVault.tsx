@@ -77,7 +77,7 @@ export default function AssetVault({ as = "h2" }: { as?: "h1" | "h2" }) {
             onPointerUp={() => { drag.current = null; }}
             onPointerCancel={() => { drag.current = null; }}
           />
-          <span className="pointer-events-none absolute left-3.5 top-3 font-pixel text-[15px] text-bone">
+          <span className="pointer-events-none absolute left-3.5 top-3 text-[13px] font-medium text-chrome">
             {a.placeholder} · {a.shapes[id]} · {mesh.F.length} {a.faces}
           </span>
           <div className="absolute bottom-3 left-3 flex flex-wrap gap-2">
@@ -95,9 +95,9 @@ export default function AssetVault({ as = "h2" }: { as?: "h1" | "h2" }) {
               <b>{a.shapes[shapeId]}</b>
             </button>
           ))}
-          <div className="pane grad col-span-2 rounded-br-[34px] p-5">
-            <b className="block font-display text-lg">{a.soonTitle}</b>
-            <p className="mt-1.5 text-[13px]">{a.soonText}</p>
+          <div className="win col-span-2">
+            <div className="bar"><span>{a.soonTitle}</span></div>
+            <p className="p-4 text-sm text-muted">{a.soonText}</p>
           </div>
         </div>
       </div>

@@ -23,7 +23,7 @@ void main(){
  float halo=exp(-length(p)*3.2)*.45;
  float veins=pow(max(0.,1.-abs(fbm(uv*3.+q*1.6+t*.04)-.5)*9.),3.)*.13;
  vec3 g=vec3(.12,.88,.55);
- vec3 c=vec3(.012,.03,.022)+g*veins;
+ vec3 c=vec3(.039,.039,.043)+g*veins;
  float tongue=smoothstep(.28,.72,lick);
  c+=g*(body*(.2+tongue*1.15)+rim*tongue*1.1+halo*.8)*(.35+glow);
  c+=vec3(.8,1.,.78)*(core*.85+pow(body*lick,4.)*.6)*(.4+glow);
@@ -31,15 +31,16 @@ void main(){
  float wave=exp(-pow((rl-age*.9)*16.,2.))*exp(-age*2.2);
  c+=g*wave*.55;
  c=mix(c,1.-exp(-c*1.25),smoothstep(.35,1.1,max(c.r,max(c.g,c.b))));
+ c*=1.-.35*pow(length(uv-.5),2.);
+ c+=(h(gl_FragCoord.xy+fract(t))-.5)*.035;
+ // текст кладём после затемнения и зерна, чтобы они не портили буквы
  if(useDom>.5){
   float near=exp(-dot(p,p)*14.);
   vec2 off=(q-.5)*near*.045*warp+normalize(cd+1e-4)*wave*.05*warp;
   off*=m/res;
-  float ab=(near*.0022+wave*.007)*warp;
+  float ab=(near*.0006+wave*.006)*warp;
   vec4 a=texture(dom,uv+off+vec2(ab,0)),b=texture(dom,uv+off),z=texture(dom,uv+off-vec2(ab,0));
   vec3 tx=vec3(a.r,b.g,z.b);float al=max(max(a.a,b.a),z.a);
   c=c*(1.-al)+tx;
  }
- c*=1.-.35*pow(length(uv-.5),2.);
- c+=(h(gl_FragCoord.xy+fract(t))-.5)*.035;
  o=vec4(c,1);}`;

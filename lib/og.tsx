@@ -26,7 +26,7 @@ export async function loadOgFonts(text: string) {
 }
 
 /**
- * Shared OG card layout — dark background, green wisp glow and big
+ * Shared OG card layout — flat dark background, green accent and big
  * type, like the site itself,
  * so shared links look like they came from the site itself.
  */
@@ -47,8 +47,7 @@ export function OgCard({
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#040605",
-        backgroundImage: "radial-gradient(circle at 85% 20%, #0f6b45 0%, #040605 55%)",
+        backgroundColor: "#0a0a0b",
         padding: "76px",
         fontFamily: "Inter",
       }}
@@ -73,7 +72,7 @@ export function OgCard({
             fontWeight: 500,
             letterSpacing: 4,
             textTransform: "uppercase",
-            color: "#c9b7a7",
+            color: "#a5a6aa",
           }}
         >
           {eyebrow}
@@ -85,7 +84,7 @@ export function OgCard({
             fontWeight: 700,
             letterSpacing: -2,
             lineHeight: 1.05,
-            color: "#ece6dd",
+            color: "#ededee",
             maxWidth: 1000,
           }}
         >
@@ -97,7 +96,7 @@ export function OgCard({
               display: "flex",
               fontSize: 24,
               fontWeight: 500,
-              color: "#c9b7a7",
+              color: "#a5a6aa",
             }}
           >
             {meta}

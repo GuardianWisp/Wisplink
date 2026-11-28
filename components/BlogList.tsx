@@ -72,7 +72,7 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
           <Reveal
             key={post.slug}
             delay={i * 0.05}
-            className="pane mb-2.5 rounded-tr-[34px] p-5 hover:border-wisp md:p-7"
+            className="pane mb-2.5 p-5 hover:border-wisp md:p-7"
           >
             <Link
               href={`/blog/${post.slug}`}

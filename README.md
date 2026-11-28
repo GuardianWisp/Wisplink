@@ -3,7 +3,7 @@
 A premium, minimalist portfolio for a freelance 3D generalist. Built with
 Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion.
 
-Тёмный дизайн с зелёным акцентом: окна в духе старой ОС, бенто-панели и
+Тёмный дизайн с зелёным акцентом: окна в духе старой ОС, нейтрально-серая палитра и
 интерактивный огонёк на первом экране.
 
 ## Getting started
@@ -43,7 +43,7 @@ components/
   ProjectGallery.tsx     Interleaved render/process grid + fullscreen lightbox
   RenderPlaceholder.tsx  Placeholder for every future 3D render
   MdxContent.tsx         Styled MDX renderer for blog posts
-  WispHero.tsx, MarblePanel.tsx, Ticker.tsx, AssetVault.tsx  Новый дизайн
+  WispHero.tsx, AssetVault.tsx  Новый дизайн
   Reveal.tsx             Shared scroll-fade animation wrapper
 data/
   social.ts               Social links + email — shared by Footer, Contact, /links
@@ -266,13 +266,13 @@ canvas и преломляются в пламени. Это улучшающи�
 
 | Token | Value     | Use                    |
 | ----- | --------- | ---------------------- |
-| paper | `#040605` | Фон                    |
-| ink   | `#ECE6DD` | Основной текст         |
+| paper | `#0A0A0B` | Фон                    |
+| ink   | `#EDEDEE` | Основной текст         |
 | wisp  | `#1FE08C` | Акцент                 |
-| bone  | `#C9B7A7` | Рамки и заголовки окон |
-| panel | `#080D0B` | Панели                 |
+| chrome | `#CDCFD2` | Рамки и заголовки окон |
+| panel | `#111113` | Панели                 |
 
-Шрифты: Unbounded (заголовки), Tiny5 (пиксельные подписи), JetBrains Mono (текст).
+Шрифты: Tektur (логотип, заголовки, названия окон), Inter (всё остальное).
 Подключены локально через пакеты `@fontsource`.
 
 ## Decap CMS (`/admin`)

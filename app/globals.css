@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --color-paper: 4 6 5;
-    --color-ink: 236 230 221;
-    --color-muted: 156 166 159;
-    --color-faint: 122 133 126;
-    --color-line: 42 44 38;
-    --color-line-strong: 88 82 72;
-    --color-panel: 8 13 11;
+    --color-paper: 10 10 11;
+    --color-ink: 237 237 238;
+    --color-muted: 165 166 170;
+    --color-faint: 130 131 136;
+    --color-line: 40 41 44;
+    --color-line-strong: 76 78 83;
+    --color-panel: 17 17 19;
     --color-wisp: 31 224 140;
-    --color-bone: 201 183 167;
+    --color-chrome: 205 207 210;
     color-scheme: dark;
   }
 
@@ -29,8 +29,8 @@
     @apply bg-paper text-ink antialiased;
     overflow-x: clip;
     background-image:
-      linear-gradient(rgb(var(--color-bone) / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--color-bone) / 0.07) 1px, transparent 1px);
+      linear-gradient(rgb(var(--color-chrome) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--color-chrome) / 0.07) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
@@ -67,7 +67,7 @@
   }
 
   .label {
-    @apply font-pixel text-[15px] text-muted;
+    @apply text-[13px] font-medium text-muted;
   }
 
   .heading {
@@ -84,7 +84,7 @@
 
   /* ---------- кнопки ---------- */
   .btn {
-    @apply inline-block border border-bone px-4 py-2 text-center font-pixel text-[17px] text-ink;
+    @apply inline-block border border-chrome px-4 py-2.5 text-center text-[15px] font-medium text-ink;
     background: rgb(var(--color-paper) / 0.7);
   }
   .btn:hover {
@@ -95,14 +95,10 @@
     color: #02140c;
   }
   .btn-go:hover {
-    box-shadow: 4px 4px 0 rgb(var(--color-bone));
-  }
-  .btn-dark {
-    background: #07110d;
-    border-color: #07110d;
+    box-shadow: 4px 4px 0 rgb(var(--color-chrome));
   }
   .chip {
-    @apply border border-line-strong bg-paper px-3 py-1 font-pixel text-[15px];
+    @apply border border-line-strong bg-paper px-3 py-1 text-[13px] font-medium;
   }
   .chip:hover:not(:disabled) {
     @apply border-wisp;
@@ -120,15 +116,11 @@
   .pane {
     @apply relative min-w-0 overflow-hidden border border-line-strong bg-panel;
   }
-  .grad {
-    background: linear-gradient(160deg, #1fe08c 0%, #6cc7a2 30%, #c9b7a7 85%);
-    color: #07110d;
-  }
   .win {
-    @apply min-w-0 border border-bone bg-paper;
+    @apply min-w-0 border border-chrome bg-paper;
   }
   .bar {
-    @apply flex select-none items-center gap-2 bg-bone px-1.5 py-0.5 font-pixel text-[15px];
+    @apply flex select-none items-center gap-2 bg-chrome px-1.5 py-1 font-display text-[13px] font-medium;
     color: #0b0f0d;
   }
   .bar::before,
@@ -144,77 +136,18 @@
   }
 }
 
-/* ---------- бегущая строка ---------- */
-.ticker {
-  @apply overflow-hidden whitespace-nowrap py-1 font-pixel text-[13px] text-muted;
-  letter-spacing: 0.2em;
-}
-.ticker > div {
-  display: flex;
-  width: max-content;
-  animation: ticker 90s linear infinite;
-}
-.ticker span {
-  padding-right: 0.75em;
-}
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---------- первый экран ---------- */
 .bento {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) 290px;
+  grid-template-columns: minmax(0, 1fr) 290px;
   gap: 10px;
   padding-block: 14px;
 }
-.marble > canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.marble {
-  border-bottom-right-radius: 34px;
-}
-.marble > p {
-  position: absolute;
-  inset: auto 18px 16px;
-  font-size: 12px;
-  text-shadow: 0 0 8px #000, 0 0 3px #000;
-}
-.orbit {
-  position: relative;
-  display: block;
-  width: 170px;
-  margin: 34px auto;
-  animation: spin 28s linear infinite;
-}
-.orbit text {
-  font: 600 11px Unbounded, sans-serif;
-  letter-spacing: 0.2em;
-  fill: rgb(var(--color-bone));
-}
-.spark {
-  position: absolute;
-  left: 50%;
-  top: 119px;
-  width: 64px;
-  height: 64px;
-  margin: -32px;
-  background: rgb(var(--color-bone));
-  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 .stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
   min-height: 600px;
-  border-top-left-radius: 34px;
   touch-action: pan-y;
 }
 .stage-static {
@@ -238,20 +171,20 @@
   padding: 30px 28px 24px;
 }
 .lens .who {
-  @apply font-pixel text-[18px] text-bone;
+  @apply text-[15px] font-medium text-chrome;
 }
 .lens h1 {
-  @apply mt-1.5 font-display font-extrabold uppercase;
-  font-size: clamp(30px, 5.6vw, 66px);
+  @apply mt-1.5 font-display font-bold uppercase;
+  font-size: clamp(40px, 7vw, 86px);
   line-height: 0.92;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
 }
 .lens h1 i {
   @apply block not-italic text-wisp;
 }
 .lens .role {
-  @apply mt-2.5 font-pixel;
-  font-size: clamp(20px, 2.2vw, 27px);
+  @apply mt-3 font-display font-medium;
+  font-size: clamp(19px, 2vw, 25px);
   min-height: 1.6em;
 }
 .lens .role::after {
@@ -269,7 +202,7 @@
 .lens .intro {
   max-width: 48ch;
   margin-bottom: 18px;
-  font-size: 14px;
+  font-size: 15px;
   text-shadow: 0 0 12px #000, 0 0 4px #000;
 }
 .side {
@@ -332,10 +265,10 @@
 .shot {
   position: relative;
   padding: 8px;
-  background: conic-gradient(#2a302d 25%, #111513 0 50%, #2a302d 0 75%, #111513 0) 0 0 / 16px 16px;
+  background: conic-gradient(#2c2d30 25%, #141416 0 50%, #2c2d30 0 75%, #141416 0) 0 0 / 16px 16px;
 }
 .shot em {
-  @apply absolute bottom-4 right-4 bg-wisp px-2.5 py-0.5 font-pixel text-[15px] not-italic;
+  @apply absolute bottom-4 right-4 bg-wisp px-2.5 py-1 text-[13px] font-semibold not-italic;
   color: #02140c;
 }
 /* зелёный дуотон; настоящий цвет работы виден при наведении */
@@ -368,20 +301,20 @@
   @apply flex min-h-[100px] flex-col justify-between gap-2 border border-line-strong bg-panel p-3.5 text-left;
 }
 .slot small {
-  @apply font-pixel text-[14px] text-muted;
+  @apply text-xs font-medium text-muted;
 }
 .slot b {
-  @apply font-display text-[13px] font-semibold;
+  @apply font-display text-base font-semibold;
 }
 .slot[aria-pressed="true"] {
   @apply border-wisp;
-  background: #0a3a29;
+  background: rgb(var(--color-line));
 }
 .slot[aria-pressed="true"] small {
   @apply text-wisp;
 }
 .step {
-  @apply min-w-0 px-1 py-3 font-pixel text-[17px];
+  @apply min-w-0 px-1 py-3 text-sm font-medium;
 }
 .step[aria-pressed="true"] {
   @apply bg-wisp;
@@ -391,9 +324,6 @@
 @media (max-width: 1100px) {
   .bento {
     grid-template-columns: minmax(0, 1fr) 270px;
-  }
-  .marble {
-    display: none;
   }
 }
 @media (max-width: 760px) {

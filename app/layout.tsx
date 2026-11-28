@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import "@fontsource/unbounded/600.css";
-import "@fontsource/unbounded/700.css";
-import "@fontsource/unbounded/800.css";
-import "@fontsource/tiny5/400.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/tektur/500.css";
+import "@fontsource/tektur/600.css";
+import "@fontsource/tektur/700.css";
 import "./globals.css";
-import Ticker from "@/components/Ticker";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { LocaleProvider } from "@/components/LocaleProvider";
@@ -56,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#040605",
+  themeColor: "#0a0a0b",
   colorScheme: "dark",
 };
 
@@ -67,7 +66,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru">
-      <body className="flex min-h-screen flex-col bg-paper text-ink antialiased font-mono">
+      <body className="flex min-h-screen flex-col bg-paper text-ink antialiased font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -76,13 +75,11 @@ export default function RootLayout({
         />
           <LocaleProvider>
             <SkipLink />
-            <Ticker />
             <Nav />
             <main id="main" className="flex-1">
               {children}
             </main>
             <Footer />
-            <Ticker />
           </LocaleProvider>
         <Analytics />
         <SpeedInsights />

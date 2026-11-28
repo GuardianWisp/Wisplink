@@ -12,7 +12,7 @@ export default function CopyEmail() {
   return (
     <button
       type="button"
-      className="btn btn-dark mt-5"
+      className="btn btn-go mt-6"
       aria-live="polite"
       onClick={async () => {
         try {

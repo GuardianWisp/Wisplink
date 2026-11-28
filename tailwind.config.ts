@@ -17,13 +17,12 @@ const config: Config = {
         "line-strong": "rgb(var(--color-line-strong) / <alpha-value>)",
         panel: "rgb(var(--color-panel) / <alpha-value>)",
         wisp: "rgb(var(--color-wisp) / <alpha-value>)",
-        bone: "rgb(var(--color-bone) / <alpha-value>)",
+        chrome: "rgb(var(--color-chrome) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["'JetBrains Mono'", "ui-monospace", "monospace"],
-        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
-        display: ["Unbounded", "system-ui", "sans-serif"],
-        pixel: ["Tiny5", "monospace"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        mono: ["Inter", "system-ui", "sans-serif"],
+        display: ["Tektur", "Inter", "system-ui", "sans-serif"],
       },
       letterSpacing: {
         tightest: "-0.045em",

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createWisp, supportsHtmlInCanvas, type Wisp, type WispParams } from "@/lib/wisp/engine";
 import { useLocale } from "./LocaleProvider";
-import MarblePanel from "./MarblePanel";
 
 const SLIDERS = ["turb", "glow", "speed", "warp"] as const;
 
@@ -101,13 +100,14 @@ export default function WispHero({ image, imageAlt }: { image?: string; imageAlt
   return (
     <div className="container-studio">
       <div className="bento">
-        <MarblePanel />
-
-        <div className={`pane stage ${noWebgl ? "stage-static" : ""}`} ref={stageRef}>
-          <canvas ref={canvasRef} aria-hidden={inCanvas ? undefined : true}>
-            {inCanvas ? lens : null}
-          </canvas>
-          {inCanvas ? null : lens}
+        <div className="win flex flex-col">
+          <div className="bar"><span>Wisp Viewer</span></div>
+          <div className={`stage ${noWebgl ? "stage-static" : ""}`} ref={stageRef}>
+            <canvas ref={canvasRef} aria-hidden={inCanvas ? undefined : true}>
+              {inCanvas ? lens : null}
+            </canvas>
+            {inCanvas ? null : lens}
+          </div>
         </div>
 
         <div className="side">
@@ -116,7 +116,7 @@ export default function WispHero({ image, imageAlt }: { image?: string; imageAlt
             <div className="grid gap-2 p-3.5">
               {SLIDERS.map((key) => (
                 <div key={key}>
-                  <label htmlFor={`wisp-${key}`} className="block text-center font-pixel text-[15px]">
+                  <label htmlFor={`wisp-${key}`} className="block text-center text-[13px] font-medium">
                     ☆*” {h.sliders[key]} ”*☆
                   </label>
                   <input
@@ -148,11 +148,11 @@ export default function WispHero({ image, imageAlt }: { image?: string; imageAlt
 
           {/* картинка из CMS «Главная страница»; без неё — градиентная панель */}
           {image ? (
-            <div className="pane duotone min-h-[220px] flex-1 rounded-tr-[34px]">
+            <div className="pane duotone min-h-[220px] flex-1">
               <Image src={image} alt={imageAlt || t.about.portraitAlt} fill priority sizes="(max-width: 760px) 100vw, 290px" className="object-cover" />
             </div>
           ) : (
-            <div className="pane grad flex min-h-[200px] flex-1 items-center justify-center rounded-tr-[34px] p-4 text-center font-pixel text-lg">
+            <div className="pane flex min-h-[200px] flex-1 items-center justify-center p-4 text-center text-sm text-muted">
               {h.hint}
             </div>
           )}

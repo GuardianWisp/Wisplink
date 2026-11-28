@@ -4,6 +4,7 @@ import Link from "next/link";
 import RenderPlaceholder from "@/components/RenderPlaceholder";
 import { social, email } from "@/data/social";
 import { useLocale } from "./LocaleProvider";
+import { showJournal } from "@/lib/site";
 
 const buttonClass = "btn block w-full py-3";
 
@@ -13,13 +14,13 @@ export default function LinksContent() {
   const links = [
     { label: t.links.portfolio, href: "/" },
     { label: t.links.projects, href: "/#work" },
-    { label: t.links.blog, href: "/blog" },
+    ...(showJournal ? [{ label: t.links.blog, href: "/blog" }] : []),
   ];
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm">
-        <div className="duotone relative mx-auto w-24 overflow-hidden rounded-tl-[24px]">
+        <div className="duotone relative mx-auto w-24 overflow-hidden">
           <RenderPlaceholder
             src="/images/portrait.webp"
             alt={t.about.portraitAlt}
