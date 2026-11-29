@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProject, getAllProjects } from "@/lib/projects";
+import { getProject, getAllProjects, splitSections } from "@/lib/projects";
 import ProjectPageContent from "@/components/ProjectPageContent";
 import MdxContent from "@/components/MdxContent";
 import { projectJsonLd } from "@/lib/structured-data";
@@ -32,18 +32,10 @@ export default function ProjectPage({ params }: Props) {
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(currentIndex + 1) % projects.length] ?? projects[0]!;
 
-  // Hero image plus the first few renders — a curated highlight reel,
-  // separate from the full render+process set browsable in the Gallery below.
-  // Most projects have enough visual variety for the default of 4; a
-  // project can override with `heroCount` if its early renders read as
-  // too repetitive next to each other in the carousel.
-  const heroImages = [
-    project.hero,
-    ...project.renders
-      .slice(0, project.heroCount ?? 4)
-      .map((r) => (typeof r === "string" ? r : r.src)),
-  ].filter((src): src is string => Boolean(src));
-
+  const sections = splitSections(project.content).map((section) => ({
+    title: section.title,
+    body: <MdxContent source={section.body} large />,
+  }));
   return (
     <>
       <script
@@ -53,8 +45,9 @@ export default function ProjectPage({ params }: Props) {
       <ProjectPageContent
         project={project}
         next={next}
-        heroImages={heroImages}
-        mdxContent={<MdxContent source={project.content} />}
+        position={currentIndex + 1}
+        total={projects.length}
+        sections={sections}
       />
     </>
   );

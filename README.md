@@ -29,7 +29,8 @@ app/
   page.tsx             Home — Hero + Selected Work + Process + CTA
   about/page.tsx        About — bio, skills, software, services, CV download
   contact/page.tsx      Contact — email + details
-  work/[slug]/page.tsx   Project detail — carousel, description, gallery
+  work/page.tsx          All work — filter, list / grid
+  work/[slug]/page.tsx   Case study — see "Case page" below
   blog/page.tsx          Blog archive
   blog/[slug]/page.tsx    Blog post
   admin/page.tsx          Decap CMS editor — see "Decap CMS" below
@@ -39,8 +40,8 @@ components/
   Nav.tsx, Footer.tsx
   Hero.tsx, Process.tsx
   WorkCard.tsx           Large project card used in the work grid
-  ProjectCarousel.tsx    Embla carousel — hero highlight reel on the project page
-  ProjectGallery.tsx     Interleaved render/process grid + fullscreen lightbox
+  PageBlocks.tsx         Shared page structure: hero, half sections, rows, CTA, next link
+  ProjectGallery.tsx     Uncropped justified rows + fullscreen lightbox
   RenderPlaceholder.tsx  Placeholder for every future 3D render
   MdxContent.tsx         Styled MDX renderer for blog posts
   WispHero.tsx, AssetVault.tsx  Новый дизайн
@@ -130,32 +131,17 @@ code changes needed.
 
 ### Controlling how much space an image gets
 
-A `GalleryImage` in `renders`/`process` is either just a path, or a map
-when you want to control its size in the grid — in frontmatter (YAML),
-that looks like:
+By default images are placed in rows without cropping (see "Case page"
+below). To give one a full row, use the object form with `size: "xl"`:
 
 ```yaml
 renders:
-  - "/images/projects/silt/render-01.webp"          # automatic size
-  - src: "/images/projects/silt/render-02.webp"
-    size: xl                                         # full-width feature
-  - src: "/images/projects/silt/render-03.webp"
-    size: sm                                          # small accent tile
-  - src: "/images/projects/silt/render-04.webp"
-    size: lg
-    aspect: portrait                                    # size + aspect override
+  - src: "/images/projects/silt/render-01.webp"
+    size: xl
+  - "/images/projects/silt/render-02.webp"
 ```
 
-`size` is `"sm" | "md" | "lg" | "xl"`. Leave it off and the image falls
-back to an automatic rhythm (`components/ProjectGallery.tsx` →
-`defaultSizeCycle`) so a plain list of paths still looks considered with
-zero curation. `aspect` is optional too — each size already has a
-sensible default aspect ratio; only set it if you want e.g. a tall
-portrait crop on a large tile.
-
-The grid uses `grid-flow-row-dense`, so any mix of sizes in any order
-packs cleanly with no leftover gaps — put your best shot at `xl` wherever
-it falls in the sequence, no need to reorder anything around it.
+Other `size` values and `aspect` are still accepted but have no effect.
 
 ## How images render
 
@@ -167,24 +153,20 @@ border already applied); omit `src` and it shows a "Render pending"
 placeholder box instead. This means a project can mix real and
 not-yet-shot images with zero extra markup.
 
-## Hero carousel vs. gallery grid
+## Case page
 
-The project page has two ways to browse images, deliberately not
-overlapping:
+`/work/[slug]` is assembled from the project file, top to bottom: back bar
+with the case number, category + title + `summary`, a meta row (client,
+services, software, year), the `hero` image, the text sections, `renders`
+("Кадры"), `process` ("Процесс"), a call to action and the next case.
 
-- **`ProjectCarousel.tsx`** (top of the page) — an Embla carousel showing
-  a curated highlight reel: `project.hero` plus the first four items in
-  `project.renders`. One large slide at a time, thin hairline arrows,
-  and a progress line instead of dots (keeps the editorial tone). This
-  is the first impression — a handful of the best shots.
-- **`ProjectGallery.tsx`** (further down) — the full, interleaved
-  render + process set in an asymmetric grid with a fullscreen lightbox.
-  This is the complete archive for anyone who wants to go deeper.
+Text sections come from `## Heading` lines in the project body (the
+"Описание проекта" field in `/admin`). The first two sections are shown
+before the renders, the rest after them. Without headings the whole text
+is one section. `heroCount` is no longer used.
 
-Showing the same images in both would be redundant, so the carousel
-intentionally only pulls from the front of `renders` — adjust the slice
-in `app/work/[slug]/page.tsx` (`project.renders.slice(0, 4)`) if you
-want more or fewer highlight slides.
+Gallery images keep their own proportions and are laid out in rows
+(`components/ProjectGallery.tsx`); `size: "xl"` gives an image a full row.
 
 ## Link-in-bio page (`/links`)
 

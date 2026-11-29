@@ -4,7 +4,7 @@ import { getAllPosts } from "@/lib/posts";
 import { siteUrl, showJournal } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/assets", "/about", "/contact", ...(showJournal ? ["/blog"] : []), "/links"].map(
+  const staticRoutes = ["", "/work", "/assets", "/about", "/contact", ...(showJournal ? ["/blog"] : []), "/links"].map(
     (route) => ({
       url: `${siteUrl}${route}`,
       lastModified: new Date(),

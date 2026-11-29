@@ -46,7 +46,7 @@ export default function WorkCard({ project }: { project: Project }) {
       </div>
       <Link href={`/work/${project.slug}`} className="block">
         <div className="shot">
-          <div className="relative aspect-video overflow-hidden bg-panel">
+          <div className="relative aspect-[4/3] overflow-hidden bg-panel">
             {project.cover ? (
               <Image src={project.cover} alt={`${project.title} — ${t.work.coverAlt}`} fill sizes="(max-width: 760px) 100vw, 700px" className="object-cover" />
             ) : (
@@ -55,10 +55,13 @@ export default function WorkCard({ project }: { project: Project }) {
           </div>
           <em>{t.work.viewCursor}</em>
         </div>
-        <div className="px-3.5 pb-4 pt-2.5">
-          <span className="text-[13px] font-medium text-wisp">{project.year} · {project.services.join(" / ")}</span>
-          <h3 className="font-display text-xl font-semibold leading-snug">{project.title}</h3>
-          <p className="mt-1.5 text-sm text-muted">{project.summary}</p>
+        <div className="px-3.5 pb-4 pt-3">
+          <h3 className="flex items-baseline justify-between gap-3 font-display text-2xl font-semibold leading-snug">
+            {project.title}
+            <i aria-hidden="true" className="not-italic text-wisp">→</i>
+          </h3>
+          <p className="mt-1.5 text-[15px] text-muted">{project.summary}</p>
+          <span className="mt-2 block text-[13px] font-medium text-wisp">{project.year} · {project.services.join(" / ")}</span>
         </div>
       </Link>
     </article>

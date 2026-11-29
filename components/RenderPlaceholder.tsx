@@ -26,6 +26,8 @@ type RenderPlaceholderProps = {
    */
   natural?: boolean;
   onClick?: MouseEventHandler<HTMLDivElement>;
+  /** Сообщает настоящие пропорции файла, когда они стали известны. */
+  onRatio?: (ratio: number) => void;
 };
 
 const aspectMap: Record<string, string> = {
@@ -64,6 +66,7 @@ export default function RenderPlaceholder({
   static: isStatic = false,
   natural = false,
   onClick,
+  onRatio,
 }: RenderPlaceholderProps) {
   const { t } = useLocale();
   const resolvedLabel = label ?? t.renderPlaceholder.comingSoon;
@@ -104,6 +107,12 @@ export default function RenderPlaceholder({
       }
     }
   }, [src, isVideo]);
+
+  const report = useRef(onRatio);
+  report.current = onRatio;
+  useEffect(() => {
+    if (ratio) report.current?.(ratio);
+  }, [ratio]);
 
   const showImage = Boolean(src) && !isVideo && !failed;
   const showVideo = Boolean(src) && isVideo && !failed;

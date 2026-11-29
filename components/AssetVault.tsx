@@ -5,7 +5,8 @@ import { renderMesh, shapes } from "@/lib/wisp/shapes";
 import { useLocale } from "./LocaleProvider";
 import SectionHead from "./SectionHead";
 
-export default function AssetVault({ as = "h2" }: { as?: "h1" | "h2" }) {
+/** На главной — раздел с номером; на /assets (num не задан) заголовком служит PageHero. */
+export default function AssetVault({ num }: { num?: number }) {
   const { t } = useLocale();
   const a = t.assets;
   const [current, setCurrent] = useState(0);
@@ -54,8 +55,8 @@ export default function AssetVault({ as = "h2" }: { as?: "h1" | "h2" }) {
   const [id, mesh] = shapes[current]!;
 
   return (
-    <section id="assets" className="container-studio scroll-mt-24 pt-20">
-      <SectionHead as={as} title={a.heading} note={a.note} />
+    <section id="assets" className={`container-studio scroll-mt-24 ${num ? "sec" : "pt-10"}`}>
+      {num && <SectionHead num={num} title={a.heading} note={a.note} />}
       <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="pane relative min-h-[420px]">
           <canvas

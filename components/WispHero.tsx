@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createWisp, supportsHtmlInCanvas, type Wisp, type WispParams } from "@/lib/wisp/engine";
@@ -36,7 +35,7 @@ function Roles({ roles }: { roles: string[] }) {
   );
 }
 
-export default function WispHero({ image, imageAlt }: { image?: string; imageAlt?: string }) {
+export default function WispHero() {
   const { t } = useLocale();
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -82,80 +81,64 @@ export default function WispHero({ image, imageAlt }: { image?: string; imageAlt
 
   const lens = (
     <div className="lens" ref={lensRef}>
-      <div>
-        <p className="who">{t.about.heading}</p>
-        <h1>Wisp<i>link</i></h1>
-        <Roles roles={t.hero.roles} />
-      </div>
-      <div>
-        <p className="intro">{t.hero.paragraph1} {t.hero.paragraph2}</p>
+      <h1>Wisp<i>link</i></h1>
+      <div className="lens-bottom">
+        <div>
+          <p className="who">({t.about.heading})</p>
+          <Roles roles={t.hero.roles} />
+          <p className="intro">
+            {t.hero.paragraph1} <span>{t.hero.paragraph2}</span>
+          </p>
+        </div>
         <div className="flex flex-wrap gap-3">
-          <Link href="/#work" className="btn btn-go">{h.viewWork}</Link>
-          <Link href="/contact" className="btn">{h.discuss}</Link>
+          <Link href="/contact" className="btn btn-go">{h.discuss}</Link>
+          <Link href="/work" className="btn">{h.viewWork}</Link>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="container-studio">
-      <div className="bento">
-        <div className="win flex flex-col">
-          <div className="bar"><span>Wisp Viewer</span></div>
-          <div className={`stage ${noWebgl ? "stage-static" : ""}`} ref={stageRef}>
-            <canvas ref={canvasRef} aria-hidden={inCanvas ? undefined : true}>
-              {inCanvas ? lens : null}
-            </canvas>
-            {inCanvas ? null : lens}
-          </div>
+    <div className="container-studio pb-2.5">
+      <div className="win flex flex-col">
+        <div className="bar"><span>Wisp Viewer</span></div>
+        <div className={`stage ${noWebgl ? "stage-static" : ""}`} ref={stageRef}>
+          <canvas ref={canvasRef} aria-hidden={inCanvas ? undefined : true}>
+            {inCanvas ? lens : null}
+          </canvas>
+          {inCanvas ? null : lens}
         </div>
 
-        <div className="side">
-          <div className="win">
-            <div className="bar"><span>Wisp Simulator</span></div>
-            <div className="grid gap-2 p-3.5">
-              {SLIDERS.map((key) => (
-                <div key={key}>
-                  <label htmlFor={`wisp-${key}`} className="block text-center text-[13px] font-medium">
-                    ☆*” {h.sliders[key]} ”*☆
-                  </label>
-                  <input
-                    id={`wisp-${key}`}
-                    className="slider"
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={values[key]}
-                    style={{ "--p": `${values[key]}%` } as React.CSSProperties}
-                    onChange={(e) => update(key, Number(e.target.value))}
-                  />
-                </div>
-              ))}
-              <div className="flex items-center justify-between gap-2 border-t border-dashed border-line-strong pt-2.5 text-[11px] text-muted">
-                <span aria-live="polite">HTML-in-Canvas: {status}</span>
-                <button
-                  type="button"
-                  className="chip"
-                  disabled={!supported || failed}
-                  aria-pressed={inCanvas}
-                  onClick={() => setInCanvas((v) => !v)}
-                >
-                  {inCanvas ? h.toggleOn : h.toggleOff}
-                </button>
-              </div>
+        <div className="sim" role="group" aria-label="Wisp Simulator">
+          {SLIDERS.map((key) => (
+            <div key={key}>
+              <label htmlFor={`wisp-${key}`} className="block whitespace-nowrap text-center text-[12px] font-medium sm:text-[13px]">
+                ☆*” {h.sliders[key]} ”*☆
+              </label>
+              <input
+                id={`wisp-${key}`}
+                className="slider"
+                type="range"
+                min={0}
+                max={100}
+                value={values[key]}
+                style={{ "--p": `${values[key]}%` } as React.CSSProperties}
+                onChange={(e) => update(key, Number(e.target.value))}
+              />
             </div>
+          ))}
+          <div className="sim-status">
+            <span aria-live="polite">HTML-in-Canvas: {status}</span>
+            <button
+              type="button"
+              className="chip"
+              disabled={!supported || failed}
+              aria-pressed={inCanvas}
+              onClick={() => setInCanvas((v) => !v)}
+            >
+              {inCanvas ? h.toggleOn : h.toggleOff}
+            </button>
           </div>
-
-          {/* картинка из CMS «Главная страница»; без неё — градиентная панель */}
-          {image ? (
-            <div className="pane duotone min-h-[220px] flex-1">
-              <Image src={image} alt={imageAlt || t.about.portraitAlt} fill priority sizes="(max-width: 760px) 100vw, 290px" className="object-cover" />
-            </div>
-          ) : (
-            <div className="pane flex min-h-[200px] flex-1 items-center justify-center p-4 text-center text-sm text-muted">
-              {h.hint}
-            </div>
-          )}
         </div>
       </div>
     </div>

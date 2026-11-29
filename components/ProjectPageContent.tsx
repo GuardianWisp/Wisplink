@@ -1,119 +1,119 @@
 "use client";
 
-import type { ReactNode } from "react";
 import Link from "next/link";
-import ProjectCarousel from "@/components/ProjectCarousel";
-import ProjectGallery from "@/components/ProjectGallery";
-import Reveal from "@/components/Reveal";
+import type { ReactNode } from "react";
+import ProjectGallery from "./ProjectGallery";
+import RenderPlaceholder from "./RenderPlaceholder";
+import Reveal from "./Reveal";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { CtaBlock, HalfSection, NextLink, PageHero } from "./PageBlocks";
 import type { Project, ProjectWithContent } from "@/lib/projects";
 import { useLocale } from "./LocaleProvider";
+
+export type CaseSection = { title: string; body: ReactNode };
 
 export default function ProjectPageContent({
   project,
   next,
-  heroImages,
-  mdxContent,
+  position,
+  total,
+  sections,
 }: {
   project: ProjectWithContent;
   next: Project;
-  heroImages: string[];
-  mdxContent: ReactNode;
+  position: number;
+  total: number;
+  sections: CaseSection[];
 }) {
   const { t } = useLocale();
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  const meta = [
+    { label: t.work.client, value: project.client },
+    { label: t.work.services, value: project.services.join(", ") },
+    { label: t.work.software, value: project.software.join(", ") },
+    { label: t.work.year, value: project.year },
+  ].filter((item) => item.value);
+
+  // Порядок как в кейсе: две текстовые секции, кадры, остальной текст, процесс.
+  const text = (section: CaseSection, key: string) => ({
+    key,
+    label: section.title || t.work.aboutCase,
+    body: section.body,
+    media: null as ReactNode,
+  });
+  const media = (key: "render" | "process", label: string, images: Project["renders"]) =>
+    images.length
+      ? [{ key, label, body: null as ReactNode, media: <ProjectGallery title={project.title} images={images} kind={key} /> }]
+      : [];
+  const blocks = [
+    ...sections.slice(0, 2).map((s, i) => text(s, `a${i}`)),
+    ...media("render", t.work.renders, project.renders),
+    ...sections.slice(2).map((s, i) => text(s, `b${i}`)),
+    ...media("process", t.work.processHeading, project.process),
+  ];
 
   return (
     <article>
-      <header className="container-studio pb-14 pt-14 md:pb-20 md:pt-20">
-        <Link href="/#work" className="label text-muted hover:text-ink">
-          {t.work.backToProjects}
-        </Link>
-
-        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-12 md:grid-cols-12 md:items-end">
-          <h1 className="heading md:col-span-8">
-            {project.title}
-          </h1>
-          <dl className="grid grid-cols-2 gap-6 md:col-span-4 md:justify-items-end md:text-right">
-            <div>
-              <dt className="label">{t.work.category}</dt>
-              <dd className="mt-1 text-sm">{project.category}</dd>
-            </div>
-            <div>
-              <dt className="label">{t.work.year}</dt>
-              <dd className="mt-1 text-sm">{project.year}</dd>
-            </div>
-            <div>
-              <dt className="label">{t.work.client}</dt>
-              <dd className="mt-1 text-sm">{project.client}</dd>
-            </div>
-            <div>
-              <dt className="label">{t.work.services}</dt>
-              <dd className="mt-1 text-sm">{project.services.join(", ")}</dd>
-            </div>
-          </dl>
+      <div className="case-bar">
+        <div className="container-studio flex items-center justify-between gap-3 py-3">
+          <Link href="/work" className="pill pill-solid">{t.work.allWork}</Link>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="pill">
+              <span className="mr-1 max-[400px]:hidden">{t.work.caseLabel}</span> {pad(position)} / {pad(total)}
+            </span>
+            <span className="pill"><LanguageSwitcher /></span>
+          </div>
         </div>
-      </header>
+      </div>
 
-      <Reveal className="px-0" y={28}>
-        <ProjectCarousel title={project.title} images={heroImages} />
+      <PageHero
+        label={`(${t.work.caseLabel} · ${project.category})`}
+        title={project.title}
+        lead={project.summary}
+      />
+
+      <div className="container-studio mt-10 md:mt-14">
+        <dl className="meta-grid">
+          {meta.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <Reveal className="container-studio mt-8 md:mt-10" y={28}>
+        <div className="case-cover">
+          {project.hero ? (
+            <RenderPlaceholder
+              src={project.hero}
+              alt={`${project.title} — ${t.gallery.renderAlt}`}
+              aspect="landscape"
+              natural
+            />
+          ) : (
+            <RenderPlaceholder label={`${project.title} — ${t.gallery.fullscreenRender}`} aspect="wide" />
+          )}
+        </div>
       </Reveal>
 
-      <section className="container-studio py-16 md:py-24">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <Reveal>{mdxContent}</Reveal>
-          </div>
-
-          <div className="md:col-span-4 md:col-start-9">
-            <Reveal>
-              <span className="label">{t.work.software}</span>
-              <ul className="mt-4 flex flex-col gap-2">
-                {project.software.map((tool) => (
-                  <li key={tool} className="text-sm text-ink">
-                    {tool}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {(project.renders.length > 0 || project.process.length > 0) && (
-        <section className="container-studio">
-          <div className="border-t border-line py-16 md:py-24">
-            <Reveal className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-              <span className="label">{t.work.gallery}</span>
-              <span className="label text-faint">{t.work.galleryHint}</span>
-            </Reveal>
-            <div className="mt-8 md:mt-10">
-              <ProjectGallery
-                title={project.title}
-                renders={project.renders}
-                process={project.process}
-              />
-            </div>
-          </div>
-        </section>
+      {blocks.map((block, i) =>
+        block.media ? (
+          <section key={block.key} className="container-studio sec">
+            <h2 className="paren mb-5">({pad(i + 1)}) {block.label}</h2>
+            {block.media}
+          </section>
+        ) : (
+          <HalfSection key={block.key} num={i + 1} label={block.label}>
+            {block.body}
+          </HalfSection>
+        )
       )}
 
-      <section className="container-studio">
-        <div className="border-t border-line py-16 md:py-24">
-          <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <span className="label">{t.work.nextProject}</span>
-              <h2 className="heading mt-4">
-                {next.title}
-              </h2>
-            </div>
-            <Link
-              href={`/work/${next.slug}`}
-              className="btn"
-            >
-              {t.work.viewProject}
-            </Link>
-          </Reveal>
-        </div>
-      </section>
+      <CtaBlock question={t.work.ctaQuestion} />
+      <NextLink label={`(${t.work.nextProject})`} name={next.title} href={`/work/${next.slug}`} />
     </article>
   );
 }

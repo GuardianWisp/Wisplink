@@ -2,6 +2,7 @@
 
 import RenderPlaceholder from "@/components/RenderPlaceholder";
 import Reveal from "@/components/Reveal";
+import { CtaBlock, HalfSection, NextLink, NumberedRows, PageHero } from "./PageBlocks";
 import { useLocale } from "./LocaleProvider";
 import { email, social } from "@/data/social";
 
@@ -11,127 +12,74 @@ export default function AboutContent() {
   const { t, locale } = useLocale();
   const { about } = t;
   const cvHref = locale === "en" ? "/cv-en.pdf" : "/cv.pdf";
+  const [lead, ...bio] = about.bio;
 
   return (
-    <div className="container-studio py-16 md:py-24">
-      <Reveal>
-        <span className="label">{about.eyebrow}</span>
-        <h1 className="heading mt-4 max-w-3xl">
-          {about.heading}
-        </h1>
-      </Reveal>
+    <>
+      <PageHero label={`(${about.eyebrow})`} title={about.heading} lead={lead} />
 
-      <div className="mt-10 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-12 md:gap-12">
-        <Reveal className="md:col-span-5">
-          <div className="duotone relative overflow-hidden">
-            <RenderPlaceholder
-              src="/images/portrait.webp"
-              alt={about.portraitAlt}
-              aspect="portrait"
-              priority
-            />
-          </div>
-          <div className="mt-6 flex flex-wrap items-center gap-5">
-            <a
-              href={cvHref}
-              download
-              className="btn"
-            >
-              {about.downloadCv}
-            </a>
-            <a
-              href={`mailto:${email}`}
-              className="label text-ink transition-colors duration-300 hover:text-muted"
-            >
-              {t.contact.emailLabel}
-            </a>
-            {telegram && (
-              <a
-                href={telegram.href}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="label text-ink transition-colors duration-300 hover:text-muted"
-              >
-                {telegram.label}
-              </a>
-            )}
-          </div>
-        </Reveal>
+      <div className="container-studio sec">
+        <div className="half !border-t-0 !pt-0">
+          <Reveal>
+            <div className="duotone relative mx-auto max-w-[480px] overflow-hidden md:mx-0">
+              <RenderPlaceholder src="/images/portrait.webp" alt={about.portraitAlt} aspect="portrait" priority />
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="self-end">
+            <div className="big-text">
+              {bio.map((paragraph) => (
+                <p key={paragraph} className="mt-5 first:mt-0">{paragraph}</p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href={cvHref} download className="btn btn-go">{about.downloadCv}</a>
+              <a href={`mailto:${email}`} className="btn">{t.contact.emailLabel}</a>
+              {telegram && (
+                <a href={telegram.href} target="_blank" rel="noreferrer noopener" className="btn">
+                  {telegram.label} ↗
+                </a>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </div>
 
-        <Reveal delay={0.1} className="md:col-span-6 md:col-start-7">
-          {about.bio.map((paragraph, i) => (
-            <p
-              key={i}
-              className={`text-lg leading-relaxed text-muted ${i > 0 ? "mt-6" : ""}`}
-            >
-              {paragraph}
-            </p>
+      <HalfSection num={1} label={about.experienceLabel}>
+        <ul>
+          {about.experience.map((item) => (
+            <li key={item.role} className="line-item">
+              <span className="text-lg md:text-xl">{item.role}</span>
+              <span className="label">{item.years}</span>
+            </li>
           ))}
+        </ul>
+      </HalfSection>
 
-          <div className="mt-14">
-            <span className="label">{about.experienceLabel}</span>
-            <ul className="mt-5 flex flex-col gap-4">
-              {about.experience.map((item) => (
-                <li
-                  key={item.role}
-                  className="flex flex-col gap-1 border-t border-line pt-4 sm:flex-row sm:items-baseline sm:justify-between"
-                >
-                  <span className="text-sm">{item.role}</span>
-                  <span className="font-mono text-xs text-muted">
-                    {item.years}
-                  </span>
-                </li>
+      <section id="services" className="container-studio sec scroll-mt-20">
+        <h2 className="paren mb-4">(02) {about.servicesLabel}</h2>
+        <Reveal>
+          <NumberedRows rows={about.services.map((s) => ({ title: s.title, text: s.description }))} />
+        </Reveal>
+      </section>
+
+      <HalfSection num={3} label={t.page.experienceAndSkills}>
+        {[
+          { label: about.skillsLabel, items: about.skills },
+          { label: about.softwareLabel, items: about.software },
+        ].map((group) => (
+          <div key={group.label} className="mt-9 first:mt-0">
+            <h3 className="label">{group.label}</h3>
+            <ul className="mt-2 grid grid-cols-1 gap-x-5 sm:grid-cols-2">
+              {group.items.map((item) => (
+                <li key={item} className="line-item">{item}</li>
               ))}
             </ul>
           </div>
-        </Reveal>
-      </div>
+        ))}
+      </HalfSection>
 
-      <div className="mt-20 grid grid-cols-1 gap-10 border-t border-line pt-14 md:mt-28 md:grid-cols-2 md:gap-12 md:pt-20">
-        <Reveal>
-          <span className="label">{about.skillsLabel}</span>
-          <ul className="mt-5 flex flex-col gap-3">
-            {about.skills.map((skill) => (
-              <li key={skill} className="text-base">
-                {skill}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <span className="label">{about.softwareLabel}</span>
-          <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
-            {about.software.map((tool) => (
-              <li key={tool} className="text-base">
-                {tool}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-
-      <div className="mt-20 border-t border-line pt-14 md:mt-28 md:pt-20">
-        <Reveal>
-          <span className="label">{about.servicesLabel}</span>
-        </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-2.5 md:mt-10 md:grid-cols-2">
-          {about.services.map((service, i) => (
-            <Reveal
-              key={service.title}
-              delay={i * 0.05}
-              className="pane p-5"
-            >
-              <h3 className="font-display text-lg font-semibold text-chrome">
-                {service.title}
-              </h3>
-              <p className="mt-3 max-w-md text-base leading-relaxed text-muted">
-                {service.description}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </div>
+      <CtaBlock question={t.home.ctaHeading} />
+      <NextLink label={`(${t.page.next})`} name={t.nav.contact} href="/contact" />
+    </>
   );
 }

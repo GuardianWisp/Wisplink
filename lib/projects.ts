@@ -76,6 +76,16 @@ export function getAllProjects(): Project[] {
     .map(({ content, ...project }) => project);
 }
 
+/** Пропускает локальные пути, для которых в public/ нет файла, чтобы не было пустых рамок. */
+function existingOnly(images: GalleryImage[]): GalleryImage[] {
+  return images.filter((image) => {
+    const src = typeof image === "string" ? image : image.src;
+    if (!src) return false;
+    if (!src.startsWith("/")) return true;
+    return fs.existsSync(path.join(process.cwd(), "public", decodeURI(src)));
+  });
+}
+
 /** A single project by slug, including its MDX body — or null if it doesn't exist. */
 export function getProject(slug: string): ProjectWithContent | null {
   const filePath = path.join(projectsDirectory, `${slug}.mdx`);
@@ -98,8 +108,33 @@ export function getProject(slug: string): ProjectWithContent | null {
     cover: data.cover ?? "",
     hero: data.hero ?? "",
     heroCount: data.heroCount,
-    renders: data.renders ?? [],
-    process: data.process ?? [],
+    renders: existingOnly(data.renders ?? []),
+    process: existingOnly(data.process ?? []),
     content,
   };
+}
+
+/**
+ * Делит текст проекта на разделы кейса по заголовкам «## …».
+ * Текст до первого заголовка (или весь, если заголовков нет) идёт разделом без названия.
+ */
+export function splitSections(content: string): { title: string; body: string }[] {
+  return content
+    .split(/^(?=##[ \t])/m)
+    .map((chunk) => {
+      const heading = chunk.match(/^##[ \t]+(.+)/);
+      return heading
+        ? { title: heading[1]!.trim(), body: chunk.slice(heading[0].length).trim() }
+        : { title: "", body: chunk.trim() };
+    })
+    .filter((section) => section.body);
+}
+
+/** «2022–2026» по годам всех проектов. */
+export function getYearRange(projects: Project[]): string {
+  const years = projects.flatMap((p) => (String(p.year).match(/\d{4}/g) ?? []).map(Number));
+  if (!years.length) return "";
+  const min = Math.min(...years);
+  const max = Math.max(...years);
+  return min === max ? `${min}` : `${min}–${max}`;
 }

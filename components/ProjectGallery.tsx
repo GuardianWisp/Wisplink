@@ -6,194 +6,73 @@ import RenderPlaceholder from "./RenderPlaceholder";
 import type { GalleryImage } from "@/lib/projects";
 import { useLocale } from "./LocaleProvider";
 
-type Aspect = "portrait" | "landscape" | "square" | "wide";
-type Size = "sm" | "md" | "lg" | "xl";
-
-type GalleryItem = {
-  type: "render" | "process";
-  src: string;
-  size: Size;
-  aspect: Aspect;
-};
+type Item = { src: string; xl: boolean };
 
 const ease = [0.16, 1, 0.3, 1] as const;
+/** Пропорции, пока файл ещё не загрузился. */
+const FALLBACK_RATIO = 16 / 9;
 
 /**
- * Default aspect per size tier — only used as the placeholder's fallback
- * box (real photos/videos size themselves from their own intrinsic
- * ratio in the masonry below, so this never crops actual work).
- * `xl` additionally means "break out and span every column."
+ * Раскладывает кадры рядами без кадрирования: ширина каждого пропорциональна
+ * соотношению сторон, поэтому высоты в ряду совпадают. Первый горизонтальный
+ * кадр и кадры с size: "xl" занимают весь ряд.
  */
-const sizeMap: Record<Size, { aspect: Aspect }> = {
-  sm: { aspect: "square" },
-  md: { aspect: "landscape" },
-  lg: { aspect: "landscape" },
-  xl: { aspect: "wide" },
-};
-
-/** Numeric version of the same ratios, used only to estimate column
- *  heights while packing — how tall each item is guessed to render
- *  at a fixed column width, before its real size is known. */
-const aspectRatioMap: Record<Aspect, number> = {
-  portrait: 4 / 5,
-  landscape: 16 / 10,
-  square: 1,
-  wide: 21 / 9,
-};
-
-/**
- * Column count follows the same breakpoints the grid used to rely on
- * Tailwind's `columns-*` utilities for. Native CSS multi-column balance
- * isn't guaranteed identical across browsers — Chrome and Safari can
- * legitimately pick different break points for the same content — so
- * columns are packed by hand here instead, which is deterministic
- * everywhere.
- */
-function useColumnCount() {
-  const [count, setCount] = useState(3);
-
-  useEffect(() => {
-    const compute = () => {
-      const w = window.innerWidth;
-      if (w < 640) return 1;
-      if (w < 1024) return 2;
-      return 3;
-    };
-    const update = () => setCount(compute());
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  return count;
-}
-
-type IndexedItem = { item: GalleryItem; index: number };
-type GallerySegment =
-  | { type: "columns"; columns: IndexedItem[][] }
-  | { type: "full"; entry: IndexedItem };
-
-/**
- * Greedy shortest-column-first packing (the actual Pinterest algorithm):
- * each item goes into whichever column is currently shortest, using its
- * fallback aspect ratio as a height estimate. An `xl` item breaks out
- * to its own full-width segment instead of joining a column.
- */
-function distributeIntoColumns(
-  items: GalleryItem[],
-  columnCount: number
-): GallerySegment[] {
-  const segments: GallerySegment[] = [];
-  let pending: IndexedItem[] = [];
-
-  const flushColumns = () => {
-    if (pending.length === 0) return;
-    const heights = new Array(columnCount).fill(0);
-    const columns: IndexedItem[][] = Array.from({ length: columnCount }, () => []);
-    for (const entry of pending) {
-      let target = 0;
-      for (let c = 1; c < columnCount; c++) {
-        if (heights[c] < heights[target]) target = c;
-      }
-      columns[target]!.push(entry);
-      heights[target] += 1 / aspectRatioMap[entry.item.aspect];
-    }
-    segments.push({ type: "columns", columns });
-    pending = [];
+function layoutRows(items: Item[], ratios: Record<string, number>) {
+  const rows: number[][] = [];
+  let row: number[] = [];
+  let sum = 0;
+  const flush = () => {
+    if (row.length) rows.push(row);
+    row = [];
+    sum = 0;
   };
-
-  items.forEach((item, index) => {
-    if (item.size === "xl") {
-      flushColumns();
-      segments.push({ type: "full", entry: { item, index } });
-    } else {
-      pending.push({ item, index });
-    }
+  items.forEach((item, i) => {
+    const ratio = ratios[item.src] ?? FALLBACK_RATIO;
+    const solo = item.xl || (i === 0 && ratio >= 1.5);
+    if (solo) flush();
+    row.push(i);
+    sum += ratio;
+    if (solo || sum >= 2.2) flush();
   });
-  flushColumns();
+  flush();
 
-  return segments;
-}
-
-/**
- * Automatic rhythm used only for images that don't specify their own
- * size. In the masonry grid below, actual tile width comes from each
- * item's own intrinsic aspect ratio — `size` only still matters for
- * `xl` (breaks out to span every column), which is why it's excluded
- * here: auto-assigning a full-bleed span to whatever happens to land
- * on that beat would blow up a tall/portrait item to full width.
- * `xl` stays available as an explicit, intentional opt-in per image.
- */
-const defaultSizeCycle: Size[] = ["lg", "sm", "md", "sm", "md", "lg"];
-
-function resolveImage(
-  image: GalleryImage,
-  fallbackSize: Size
-): { src: string; size: Size; aspect: Aspect } {
-  if (typeof image === "string") {
-    return { src: image, size: fallbackSize, aspect: sizeMap[fallbackSize].aspect };
+  const cells: { width: string; ratio: number }[] = [];
+  for (const indexes of rows) {
+    const list = indexes.map((i) => ratios[items[i]!.src] ?? FALLBACK_RATIO);
+    const total = list.reduce((x, y) => x + y, 0);
+    indexes.forEach((i, n) => {
+      cells[i] = {
+        ratio: list[n]!,
+        width: `calc((100% - ${(indexes.length - 1) * 10}px) * ${(list[n]! / total).toFixed(5)} - 0.5px)`,
+      };
+    });
   }
-  const size = image.size ?? fallbackSize;
-  const aspect = image.aspect ?? sizeMap[size].aspect;
-  return { src: image.src, size, aspect };
-}
-
-/**
- * Builds the interleaved sequence — renders lead, then renders and
- * process stills alternate roughly 2:1 — then resolves each item's
- * size/aspect, respecting any manual override on that specific image.
- */
-function buildSequence(
-  renders: GalleryImage[],
-  process: GalleryImage[]
-): GalleryItem[] {
-  const raw: { type: "render" | "process"; image: GalleryImage }[] = [];
-  let r = 0;
-  let p = 0;
-
-  const lead = Math.min(2, renders.length);
-  for (let i = 0; i < lead; i++) {
-    raw.push({ type: "render", image: renders[r]! });
-    r++;
-  }
-
-  while (r < renders.length || p < process.length) {
-    for (let k = 0; k < 2 && r < renders.length; k++) {
-      raw.push({ type: "render", image: renders[r]! });
-      r++;
-    }
-    if (p < process.length) {
-      raw.push({ type: "process", image: process[p]! });
-      p++;
-    }
-  }
-
-  return raw.map((item, i) => {
-    const fallbackSize = defaultSizeCycle[i % defaultSizeCycle.length]!;
-    const resolved = resolveImage(item.image, fallbackSize);
-    return { type: item.type, ...resolved };
-  });
+  return cells;
 }
 
 export default function ProjectGallery({
   title,
-  renders,
-  process,
+  images,
+  kind,
 }: {
   title: string;
-  renders: GalleryImage[];
-  process: GalleryImage[];
+  images: GalleryImage[];
+  kind: "render" | "process";
 }) {
   const { t } = useLocale();
-  const items = useMemo(
-    () => buildSequence(renders, process),
-    [renders, process]
+  const items = useMemo<Item[]>(
+    () =>
+      images.map((image) =>
+        typeof image === "string"
+          ? { src: image, xl: false }
+          : { src: image.src, xl: image.size === "xl" }
+      ),
+    [images]
   );
-  const columnCount = useColumnCount();
-  const segments = useMemo(
-    () => distributeIntoColumns(items, columnCount),
-    [items, columnCount]
-  );
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const cells = layoutRows(items, ratios);
+  const kindLabel = kind === "render" ? t.gallery.render : t.gallery.process;
+  const kindAlt = kind === "render" ? t.gallery.renderAlt : t.gallery.processAlt;
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const close = useCallback(() => setOpenIndex(null), []);
@@ -227,49 +106,41 @@ export default function ProjectGallery({
 
   const current = openIndex !== null ? items[openIndex] : null;
 
-  const renderTile = ({ item, index }: IndexedItem) => (
-    <RenderPlaceholder
-      key={item.src}
-      src={item.src}
-      alt={
-        item.type === "render"
-          ? `${title} — ${t.gallery.renderAlt}`
-          : `${title} — ${t.gallery.processAlt}`
-      }
-      label={
-        item.type === "render"
-          ? `${title} — ${t.gallery.render}`
-          : `${title} — ${t.gallery.process}`
-      }
-      index={String(index + 1).padStart(2, "0")}
-      aspect={item.aspect}
-      natural
-      onClick={() => setOpenIndex(index)}
-      className="cursor-zoom-in transition-opacity duration-500 hover:opacity-90"
-    />
-  );
-
   return (
     <>
-      <div className="flex flex-col gap-6 md:gap-8">
-        {segments.map((segment, si) =>
-          segment.type === "full" ? (
-            <div key={`full-${segment.entry.index}`}>
-              {renderTile(segment.entry)}
-            </div>
-          ) : (
-            <div
-              key={`row-${si}`}
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3"
+      <div className="case-media">
+        {items.map((item, index) => {
+          const cell = cells[index]!;
+          return (
+            <button
+              key={`${item.src}-${index}`}
+              type="button"
+              className="case-cell"
+              onClick={() => setOpenIndex(index)}
+              style={
+                {
+                  "--w": cell.width,
+                  // вертикальные кадры не растягиваем выше экрана
+                  maxWidth: `calc(86vh * ${cell.ratio.toFixed(4)})`,
+                } as React.CSSProperties
+              }
             >
-              {segment.columns.map((column, ci) => (
-                <div key={ci} className="flex flex-col gap-6 md:gap-8">
-                  {column.map((entry) => renderTile(entry))}
-                </div>
-              ))}
-            </div>
-          )
-        )}
+              <RenderPlaceholder
+                src={item.src}
+                alt={`${title} — ${kindAlt} ${index + 1}`}
+                label={`${title} — ${kindLabel}`}
+                index={String(index + 1).padStart(2, "0")}
+                natural
+                onRatio={(ratio) =>
+                  setRatios((prev) =>
+                    prev[item.src] === ratio ? prev : { ...prev, [item.src]: ratio }
+                  )
+                }
+                className="cursor-zoom-in"
+              />
+            </button>
+          );
+        })}
       </div>
 
       <AnimatePresence>
@@ -289,7 +160,7 @@ export default function ProjectGallery({
               <span className="label">
                 {String(openIndex + 1).padStart(2, "0")} /{" "}
                 {String(items.length).padStart(2, "0")} —{" "}
-                {current.type === "render" ? t.gallery.render : t.gallery.process}
+                {kindLabel}
               </span>
               <button
                 type="button"
@@ -323,16 +194,8 @@ export default function ProjectGallery({
               >
                 <RenderPlaceholder
                   src={current.src}
-                  alt={
-                    current.type === "render"
-                      ? `${title} — ${t.gallery.renderAlt}`
-                      : `${title} — ${t.gallery.processAlt}`
-                  }
-                  label={
-                    current.type === "render"
-                      ? `${title} — ${t.gallery.render}`
-                      : `${title} — ${t.gallery.process}`
-                  }
+                  alt={`${title} — ${kindAlt} ${openIndex + 1}`}
+                  label={`${title} — ${kindLabel}`}
                   index={String(openIndex + 1).padStart(2, "0")}
                   aspect="wide"
                   static

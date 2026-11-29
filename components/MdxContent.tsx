@@ -48,9 +48,9 @@ const components = {
     ) : null,
 };
 
-export default function MdxContent({ source }: { source: string }) {
+export default function MdxContent({ source, large = false }: { source: string; large?: boolean }) {
   return (
-    <div className="max-w-2xl">
+    <div className={large ? "big-text" : "max-w-2xl"}>
       <MDXRemote source={source} components={components} />
     </div>
   );

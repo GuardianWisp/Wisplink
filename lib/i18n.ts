@@ -56,6 +56,21 @@ export type Dictionary = {
     gallery: string;
     galleryHint: string;
     nextProject: string;
+    caseLabel: string;
+    allWork: string;
+    aboutCase: string;
+    renders: string;
+    processHeading: string;
+    ctaQuestion: string;
+  };
+  page: {
+    next: string;
+    approach: string;
+    worksTitle: string;
+    worksLead: string;
+    viewGrid: string;
+    viewList: string;
+    experienceAndSkills: string;
   };
   gallery: {
     render: string;
@@ -237,6 +252,21 @@ const ru: Dictionary = {
     gallery: "Галерея",
     galleryHint: "Нажмите на фото для полноэкранного просмотра",
     nextProject: "Следующий проект",
+    caseLabel: "Кейс",
+    allWork: "← Все проекты",
+    aboutCase: "О проекте",
+    renders: "Кадры",
+    processHeading: "Процесс",
+    ctaQuestion: "Нужен похожий визуал?",
+  },
+  page: {
+    next: "Дальше",
+    approach: "Подход",
+    worksTitle: "Проекты",
+    worksLead: "Коммерческие и личные проекты.",
+    viewGrid: "сетка",
+    viewList: "список",
+    experienceAndSkills: "Навыки и софт",
   },
   gallery: {
     render: "Рендер",
@@ -467,6 +497,21 @@ const en: Dictionary = {
     gallery: "Gallery",
     galleryHint: "Click a photo for a fullscreen view",
     nextProject: "Next project",
+    caseLabel: "Case",
+    allWork: "← All projects",
+    aboutCase: "About the project",
+    renders: "Shots",
+    processHeading: "Process",
+    ctaQuestion: "Need visuals like these?",
+  },
+  page: {
+    next: "Next",
+    approach: "Approach",
+    worksTitle: "Projects",
+    worksLead: "Client and personal projects.",
+    viewGrid: "grid",
+    viewList: "list",
+    experienceAndSkills: "Skills & software",
   },
   gallery: {
     render: "Render",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AssetVault from "@/components/AssetVault";
+import AssetsContent from "@/components/AssetsContent";
 
 export const metadata: Metadata = {
   title: "Ассеты",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AssetsPage() {
-  return <AssetVault as="h1" />;
+  return <AssetsContent />;
 }
