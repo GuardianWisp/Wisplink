@@ -7,9 +7,9 @@ import { analytics, headTags } from "./page";
 /** Страница-визитка для ссылки в профиле. */
 export function linksPage() {
   const links: [string, string, string?][] = [
-    ["Портфолио", "/"],
-    ["Работы", "/work"],
-    ["Написать на почту", `mailto:${email}`],
+    ["Моё портфолио", "/"],
+    ["Мои работы", "/work"],
+    ["Написать мне на почту", `mailto:${email}`],
     ["Скачать CV (RU)", "/cv.pdf", "download"],
     ["Скачать CV (EN)", "/cv-en.pdf", "download"],
     ...social.map((s): [string, string, string] => [s.label, s.href, 'target="_blank" rel="noopener"']),
@@ -17,7 +17,7 @@ export function linksPage() {
   return `<!doctype html>
 <html lang="ru">
 <head>
-${headTags({ path: "/links", title: "Все ссылки — Wisplink", description: "Портфолио, CV и соцсети Никиты Исаева." })}
+${headTags({ path: "/links", title: "Все ссылки — Wisplink", description: "Моё портфолио, CV и соцсети." })}
 <style>
 :root{color-scheme:light}
 body{margin:0;background:#F5F5F5;color:#434343;font:400 16px/1.5 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;display:grid;place-items:center;padding:48px 16px}

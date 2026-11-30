@@ -21,8 +21,8 @@ const preloader = () => {
   const dots = ["01 UX/UI / ГОТОВ", "02 3D / ГОТОВ", "03 AI-ДИЗАЙН / ГОТОВ", "04 КОНЦЕПТ / ГОТОВ", "05 МОУШН / ГОТОВ", "06 КЕЙСЫ / ЗАГРУЖЕНЫ", "07 САЙТ / АКТИВЕН"];
   return `<div class="pre" id="pre" aria-hidden="true">
   <div class="pre-grid">
-    <div class="pb w2 hm"><div class="pc"><p data-s>НИКИТА ИСАЕВ<br>РОССИЯ / УДАЛЁННО</p><p data-s>UX/UI / 3D / AI-ДИЗАЙН<br>ИНТЕРФЕЙСЫ / РЕНДЕРЫ / КОНЦЕПТЫ</p></div><div class="pc m"><p>W I S P L I N K</p><p>Портфолио Никиты Исаева: интерфейсы, 3D и AI-дизайн.</p><p>WISP LINK WIS PLINK<br>Схема WISPLINK</p></div></div>
-    <div class="pb"><div class="pc"><p data-s>МОДУЛЬ 01 / ПОРТФОЛИО<br>ID: WISPLINK–01</p><p data-s>Интерфейсы,<br>3D и AI —<br>в одних руках.</p></div><div class="pst" id="preDots">${dots.map((d) => `<div><span data-s>${d}</span><i></i></div>`).join("")}</div></div>
+    <div class="pb w2 hm"><div class="pc"><p data-s>НИКИТА ИСАЕВ<br>РОССИЯ / УДАЛЁННО</p><p data-s>UX/UI / 3D / AI-ДИЗАЙН<br>ИНТЕРФЕЙСЫ / РЕНДЕРЫ / КОНЦЕПТЫ</p></div><div class="pc m"><p>W I S P L I N K</p><p>Привет! Это моё портфолио: интерфейсы, 3D и AI-дизайн.</p><p>WISP LINK WIS PLINK<br>Схема WISPLINK</p></div></div>
+    <div class="pb"><div class="pc"><p data-s>МОДУЛЬ 01 / ПОРТФОЛИО<br>ID: WISPLINK–01</p><p data-s>Интерфейсы,<br>3D и AI —<br>всё делаю сам.</p></div><div class="pst" id="preDots">${dots.map((d) => `<div><span data-s>${d}</span><i></i></div>`).join("")}</div></div>
     <div class="pb hm"><div class="pc"><p data-s>В ДИЗАЙНЕ<br>С ${person.since} ГОДА</p><p data-s>ФРИЛАНС<br>ПРОЕКТНАЯ ЗАНЯТОСТЬ</p></div><div class="pc"><p>ОТВЕЧАЮ<br>ЗА НЕСКОЛЬКО ЧАСОВ</p></div></div>
     <div class="pb w2"><div class="pc"><p data-s>(ЗАГРУЗКА)<br>WISP → LINK</p><p data-s>ПОРТФОЛИО<br>UX/UI, 3D И AI-ДИЗАЙН</p></div><b class="pn" id="preN">000</b></div>
   </div>
@@ -40,14 +40,14 @@ const chrome = () => `<header class="top">
 <aside class="menu" id="menu" aria-label="Меню" inert>
   <div class="m-top"><span>(Меню)</span><span>${person.location} · ${person.remote}</span></div>
   <nav class="m-nav" aria-label="Разделы">${menuItems.map(([href, label], i) => `<a class="mi" href="${href}"><span class="mi-n">0${i + 1}</span><span class="mi-t">${label}</span><span class="mi-a" aria-hidden="true">→</span></a>`).join("")}</nav>
-  <a class="pill m-cta" href="#contact"><span class="t">Обсудить проект</span><span class="a" aria-hidden="true">→</span><small>Короткая форма: что нужно и как с вами связаться</small></a>
+  <a class="pill m-cta" href="#contact"><span class="t">Написать мне</span><span class="a" aria-hidden="true">→</span><small>Расскажите, что нужно и куда вам ответить</small></a>
   <div class="m-foot"><a href="${esc(telegram)}" target="_blank" rel="noopener">${roll("Telegram ↗")}</a><span class="m-egg">WISP ↔ LINK</span></div>
 </aside>`;
 
 const chips = (items: string[]) => `<ul class="chips">${items.map((c) => `<li>${c}</li>`).join("")}</ul>`;
 const head = (n: number, label: string) => `<div class="num"><b>0${n}</b><span class="lab">(${label})</span></div>`;
-const ticker = (no: string, id: string, title: string, speed: number) =>
-  `<div class="chap"><span class="no">(${no})</span><div class="tick" data-speed="${speed}"><div><span id="${id}">${title}</span><small>(${no}) ${person.brand}</small>${`<span>${title}</span><small>(${no}) ${person.brand}</small>`.repeat(3)}</div></div></div>`;
+const chapter = (no: string, id: string, title: string) =>
+  `<div class="chap still"><span class="no">(${no})</span><h2 class="ttl" id="${id}">${title}</h2></div>`;
 
 /** Блоки услуг: слева текст, справа живой пример из портфолио. */
 function demos(all: Project[]) {
@@ -59,8 +59,8 @@ function demos(all: Project[]) {
   const first = `<article class="demo" id="d-visual" aria-labelledby="d1">
         <div class="info">${head(1, visual!.tag)}
           <div class="vis">
-          <div class="vi" data-v="3d"><h3 id="d1">${visual!.title}</h3><p>${visual!.description}</p>${chips(["Продуктовая визуализация", "3D-мокапы", "Key visual", "Анимация и ролики", "Секвенции для сайта"])}<div class="buy"><a class="pill" href="#contact">Обсудить 3D</a></div></div>
-          <div class="vi off" data-v="photo" inert><h3>Обычное фото → картинка для рекламы</h3><p>Свет, резкость, цвет и окружение: исходный кадр доводится до рекламного вида. Подвигайте разделитель, чтобы сравнить.</p>${chips(["Предметные фото", "Замена фона", "Свет и цвет", "Для сайта и соцсетей", "Для маркетплейсов"])}<div class="buy"><a class="pill" href="#contact">Обсудить визуал</a></div></div>
+          <div class="vi" data-v="3d"><h3 id="d1">${visual!.title}</h3><p>${visual!.description}</p>${chips(["Продуктовая визуализация", "3D-мокапы", "Key visual", "Анимация и ролики", "Секвенции для сайта"])}<div class="buy"><a class="pill" href="#contact">Написать мне</a></div></div>
+          <div class="vi off" data-v="photo" inert><h3>Обычное фото → картинка для рекламы</h3><p>Довожу исходный кадр до рекламного вида: свет, резкость, цвет и окружение. Подвигайте разделитель и сравните.</p>${chips(["Предметные фото", "Замена фона", "Свет и цвет", "Для сайта и соцсетей", "Для маркетплейсов"])}<div class="buy"><a class="pill" href="#contact">Написать мне</a></div></div>
           </div>
         </div>
         <div class="stage">
@@ -74,7 +74,7 @@ function demos(all: Project[]) {
   const second = `<article class="demo flip" id="d-site" aria-labelledby="d2">
         <div class="info">${head(2, ux!.tag)}<h3 id="d2">${ux!.title}</h3><p>${ux!.description}</p>${chips(["Вайрфреймы", "Логика экрана", "UI-дизайн", "Дизайн сайтов", "Мобильные приложения", "Мобильная версия"])}
           ${site?.was && site.now ? `<div class="ba2"><p><b>(Было)</b>${esc(site.was)}</p><p><b>(Стало)</b>${esc(site.now)}</p></div>` : ""}
-          <div class="buy"><a class="pill" href="#contact">Обсудить интерфейс</a></div>
+          <div class="buy"><a class="pill" href="#contact">Написать мне</a></div>
         </div>
         <div class="stage" id="siteStage">
           <span class="cap">(Кейс · Бурение 124)</span>
@@ -87,8 +87,8 @@ function demos(all: Project[]) {
 
   const third = `<article class="demo" id="d-ai" aria-labelledby="d3">
         <div class="info">${head(3, ai!.tag)}<h3 id="d3">${ai!.title}</h3><p>${ai!.description}</p>${chips(["Концепт-арт", "Референсы", "Нейро-видео", "Midjourney", "Прототипы", "Ускорение продакшна"])}
-          <div class="ba2"><p><b>(Отдаю AI)</b>Рутину: прототипы, референсы, ускорение продакшна.</p><p><b>(Делаю сам)</b>Всё, что требует вкуса и внимания к деталям.</p></div>
-          <div class="buy"><a class="pill" href="#contact">Обсудить AI-дизайн</a></div>
+          <div class="ba2"><p><b>(Отдаю AI)</b>Прототипы, референсы и прочую рутину.</p><p><b>(Делаю сам)</b>Всё, что требует вкуса и внимания к деталям.</p></div>
+          <div class="buy"><a class="pill" href="#contact">Написать мне</a></div>
         </div>
         <div class="stage" id="botStage">
           <div class="flow" aria-hidden="true"><span data-f="0">Бриф</span><em>→</em><span data-f="1">Референсы</span><em>→</em><span data-f="2">Эскизы</span><em>→</em><span data-f="3">Продакшн</span></div>
@@ -102,7 +102,7 @@ function demos(all: Project[]) {
   const fourth = `<article class="demo flip" id="d-concept" aria-labelledby="d4">
         <div class="info">${head(4, concept!.tag)}<h3 id="d4">${concept!.title}</h3><p>${concept!.description}</p>${chips(["Key visual", "Айдентика", "Форма и свет", "Фактура материалов", "Движение"])}
           ${brand?.was && brand.now ? `<div class="ba2"><p><b>(Было)</b>${esc(brand.was)}</p><p><b>(Стало)</b>${esc(brand.now)}</p></div>` : ""}
-          <div class="buy"><a class="pill" href="#contact">Обсудить концепцию</a></div>
+          <div class="buy"><a class="pill" href="#contact">Написать мне</a></div>
         </div>
         <div class="stage film-stage">${film}${brand ? `<span class="cap">(Кейс · ${esc(brand.title)})</span><a class="stage-link" href="/work/${brand.slug}">Смотреть кейс →</a>` : ""}</div>
       </article>`;
@@ -137,15 +137,10 @@ export function homeMain(all: Project[]) {
   const tiles = services
     .map(
       (s, i) =>
-        `<a class="tile" href="#${s.id}"><span class="tn"><span>0${i + 1}</span><span>(${s.tag})</span></span><span class="tt">${s.title}<small>${s.short}</small></span><span class="tp"><span>Подробнее</span><i>↘</i></span></a>`
+        `<a class="tile" href="#${s.id}"><span class="tn"><span>0${i + 1}</span><span>(${s.tag})</span></span><span class="tt">${s.title}<small>${s.short}</small></span><span class="tp"><span>Посмотреть</span><i>↘</i></span></a>`
     )
     .join("");
 
-  const packs: [string, string, string][] = [
-    ["Для брендов и промо", "3D и визуал", "Продуктовая визуализация, 3D-мокапы, key visual и анимация."],
-    ["Всё в одном стиле", "UX/UI + 3D", "Интерфейс и графика к нему: дизайн экранов и 3D-визуалы в одном стиле."],
-    ["Для идеи и направления", "AI-дизайн", "Концепт-арт, референсы и нейро-видео с помощью Midjourney и других AI-инструментов."],
-  ];
   const tools: [string, string][] = [
     ["Моделинг и сцены", "Cinema 4D · Houdini · ZBrush"],
     ["Материалы и рендер", "Substance 3D · Redshift"],
@@ -161,16 +156,16 @@ export function homeMain(all: Project[]) {
     <div class="mark" aria-hidden="true"><b id="markT">${person.brand}</b></div>
     <div class="half hero-say" id="heroSay">
       <div><span class="lab lab-b">(${person.name} · ${person.role})</span>
-      <h1 class="big-say" id="h1">UX/UI-интерфейсы, приложения, дизайн для сайтов и 3D-контент. <span>AI-инструменты помогают улучшать качество на всех этапах.</span></h1></div>
-      <div class="r cta"><a class="pill" href="#contact">Обсудить проект</a><a class="pill ghost" href="#works">Смотреть проекты</a></div>
+      <h1 class="big-say" id="h1">Привет, я Никита. Делаю интерфейсы, сайты и 3D. <span>А рутину отдаю AI, чтобы оставалось время на детали.</span></h1></div>
+      <div class="r cta"><a class="pill" href="#contact">Написать мне</a><a class="pill ghost" href="#works">Посмотреть работы</a></div>
     </div>
     <nav class="tiles" aria-label="Услуги коротко">${tiles}</nav>
   </section>
   <template id="objTpl">${object}<div class="adtag"><b>3D-визуал</b><span>Кейс «Фотоника»</span></div></template>
 
   <section class="stmt wrap" aria-label="Обо мне">
-    <span class="lab lab-b">(Обо мне)</span>
-    <p class="big-say">Путь в дизайне начался в ${person.since} году с трёхмерной графики, потом была школа дизайна по UX/UI. <span>${bio[1]}</span></p>
+    <span class="lab lab-b">(Немного обо мне)</span>
+    <p class="big-say">В ${person.since}-м я увлёкся трёхмерной графикой, потом пошёл учиться на UX/UI. <span>В студии Chipsa начинал с интерфейсов, а потом полностью ушёл в 3D: делал мокапы, key visual для брендов и графику для презентаций.</span></p>
     <div class="place">
       <div>${person.location}<small>(работаю удалённо)</small></div>
       <div>С ${person.since} года<small>(в дизайне и 3D)</small></div>
@@ -180,9 +175,9 @@ export function homeMain(all: Project[]) {
   <section class="sig" id="signal" aria-labelledby="sigT">
     <div class="sig-in">
       <div>
-        <span class="lab">(Как это работает)</span>
-        <h2 id="sigT">От брифа до готовых файлов. <span>До старта понятно, что получится на выходе.</span></h2>
-        <div class="sig-tabs" role="tablist" aria-label="Как это работает">
+        <span class="lab">(Как это бывает)</span>
+        <h2 id="sigT">От первого сообщения до готовых файлов. <span>Что получится, понятно ещё до старта.</span></h2>
+        <div class="sig-tabs" role="tablist" aria-label="Как это бывает">
           ${[
             ["Бриф", steps[0]!.text],
             ["Концепт и продакшн", `${steps[1]!.text} Дальше ${steps[2]!.text.charAt(0).toLowerCase()}${steps[2]!.text.slice(1)}`],
@@ -197,63 +192,57 @@ export function homeMain(all: Project[]) {
   </section>
 
   <section id="services" aria-labelledby="sT">
-    ${ticker("01", "sT", "Услуги", -1)}
+    ${chapter("01", "sT", "Что я делаю")}
     <div class="wrap">${demos(all)}</div>
   </section>
 
   <section id="works" aria-labelledby="wT">
-    ${ticker("02", "wT", "Работы", 1)}
+    ${chapter("02", "wT", "Мои работы")}
     ${worksList(all)}
   </section>
   <section class="reel" aria-label="Визуал и 3D">
-    <div class="reel-h wrap"><span>(Визуал и 3D · из портфолио)</span><span>(Листайте)</span></div>
+    <div class="reel-h wrap"><span>(Кое-что из моего 3D и визуала)</span><span>(Листайте)</span></div>
     <div class="reel-row t" id="reelT"></div>
     <div class="reel-row b" id="reelB"></div>
   </section>
 
-  <section id="formats" aria-labelledby="pT">
-    ${ticker("03", "pT", "Форматы", -1)}
-    <div class="prices wrap">
-      <div class="packs">${packs
-        .map(([lab, title, text], i) => `<div class="pk${i === 1 ? " hi" : ""}"><span class="lab">(${lab})</span><h3>${title}</h3><p>${text}</p><div class="pp"><span>по задаче</span><a class="pill" href="#contact">Обсудить</a></div></div>`)
-        .join("")}</div>
-      <div class="half plist"><span class="lab">(Инструменты)</span><div class="r">${tools.map(([a, b]) => `<div class="pl"><span>${a}</span><span>${b}</span></div>`).join("")}<p class="pnote">Сроки и бюджет обсуждаем на брифе, до старта работы.</p></div></div>
-    </div>
+  <section id="tools" class="wrap" aria-labelledby="tlT">
+    <div class="half plist"><span class="lab" id="tlT">(Чем я пользуюсь)</span><div class="r">${tools.map(([a, b]) => `<div class="pl"><span>${a}</span><span>${b}</span></div>`).join("")}</div></div>
   </section>
 
   <section id="process" class="stmt wrap" aria-labelledby="prT">
-    <span class="lab lab-b" id="prT">(Как я работаю)</span>
-    <p class="big-say">Как проходит работа: от брифа до сдачи.</p>
+    <span class="lab lab-b" id="prT">(По шагам)</span>
+    <p class="big-say">Так мы пройдём путь от брифа до сдачи.</p>
     <ol class="steps">${steps.map((s, i) => `<li><i>0${i + 1}</i><div><b>${s.title}</b><span>${s.text}</span></div></li>`).join("")}</ol>
   </section>
 
   <section id="faq" class="wrap" aria-labelledby="fqT">
-    <div class="half"><span class="lab" id="fqT">(Вопросы)</span><div class="r faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div>
+    <div class="half"><span class="lab" id="fqT">(Часто спрашивают)</span><div class="r faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div>
   </section>
 
   <section class="fin wrap" aria-label="${person.brand}">
-    <p id="fin">Wisplink — <span class="dim">${person.role}.</span></p>
+    <p id="fin">Есть идея? <span class="dim">Напишите мне.</span></p>
   </section>
 
   <section id="contact" class="contact wrap" aria-labelledby="cT">
     <div class="ct-cols">
-      <div id="cT">Контакт<small>(${year})</small></div>
+      <div id="cT">Связь<small>(${year})</small></div>
       <div><a href="${esc(telegram)}" target="_blank" rel="noopener">${roll(`${telegram.replace("https://", "")} ↗`)}</a><small>(Telegram)</small></div>
       <div><a href="mailto:${email}">${roll(email)}</a><small>(Почта)</small></div>
     </div>
     <div class="half">
-      <p class="big-say ct-say">Расскажите о задаче: что нужно сделать, есть ли референсы и сроки. Отвечаю ${terms.reply.toLowerCase()}.</p>
+      <p class="big-say ct-say">Расскажите, что хотите сделать. Если есть референсы и сроки, присылайте тоже. Отвечаю ${terms.reply.toLowerCase()}.</p>
       <form class="r form" id="form" data-email="${email}" novalidate>
-        <div class="f"><label for="fName">Имя</label><input id="fName" autocomplete="name"></div>
+        <div class="f"><label for="fName">Как вас зовут</label><input id="fName" autocomplete="name"></div>
         <div class="r2">
-          <div class="f"><label for="fVia">Как связаться</label><select id="fVia"><option>Telegram</option><option>Почта</option></select></div>
+          <div class="f"><label for="fVia">Куда вам ответить</label><select id="fVia"><option>Telegram</option><option>Почта</option></select></div>
           <div class="f"><label for="fContact">Ник или адрес</label><input id="fContact" placeholder="@username"></div>
         </div>
         <div class="f"><label for="fLink">Сайт или референсы, если есть</label><input id="fLink" placeholder="сайт · Behance · Figma"></div>
         <fieldset class="opts"><legend class="fl">Что нужно</legend>${["3D и визуал", "UX/UI", "AI-дизайн", "Концепция", "Пока не знаю"]
           .map((o, i) => `<label class="opt"><input type="checkbox" id="o${i + 1}"><span>${o}</span></label>`)
           .join("")}</fieldset>
-        <div class="f"><label for="fMsg">Коротко о задаче</label><textarea id="fMsg" rows="3"></textarea></div>
+        <div class="f"><label for="fMsg">Расскажите о задаче</label><textarea id="fMsg" rows="3"></textarea></div>
         <div class="sendrow"><button class="pill" type="submit">Отправить письмом</button><a class="pill ghost" href="${esc(telegram)}" target="_blank" rel="noopener">Telegram ↗</a></div>
         <p class="fst" id="fst" role="status"></p>
       </form>
@@ -265,4 +254,4 @@ export function homeMain(all: Project[]) {
 export const homeTop = () => `${preloader()}\n<div id="pv" aria-hidden="true"></div>\n\n${chrome()}`;
 
 export const homeFooter = () =>
-  `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${person.brand}</span><span class="sec">UX/UI, 3D и AI-дизайн · <a href="/links">Все ссылки</a></span><a href="#top">${roll("(Наверх)")}</a></footer>`;
+  `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${person.brand}</span><span class="sec">Сделано Никитой · <a href="/links">Все мои ссылки</a></span><a href="#top">${roll("(Наверх)")}</a></footer>`;

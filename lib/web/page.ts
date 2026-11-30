@@ -59,10 +59,10 @@ type Sheet = HeadOptions & { cnt: string; back: string; body: string; jsonLd?: u
 function sheets(all: Project[]): Sheet[] {
   const home = "← На главную";
   return [
-    { path: "/work", title: "Работы — Wisplink", description: "Коммерческие проекты, личные работы и концепты: 3D, визуал и сайты.", cnt: "Все работы", back: home, body: worksSheet(all) },
+    { path: "/work", title: "Работы — Wisplink", description: "Мои заказы, личные работы и концепты: 3D, визуал и сайты.", cnt: "Все работы", back: home, body: worksSheet(all) },
     { path: "/about", title: "Обо мне — Wisplink", description: meta.description, cnt: "Обо мне", back: home, body: aboutSheet(all) },
-    { path: "/contact", title: "Контакты — Wisplink", description: "Telegram, почта и соцсети Никиты Исаева. Россия, удалённо.", cnt: "Контакты", back: home, body: contactSheet() },
-    { path: "/assets", title: "Ассеты — Wisplink", description: "Будущая библиотека бесплатных 3D-ассетов Wisplink.", cnt: "Ассеты", back: home, body: assetsSheet() },
+    { path: "/contact", title: "Контакты — Wisplink", description: "Мой Telegram, почта и соцсети. Работаю удалённо из России.", cnt: "Контакты", back: home, body: contactSheet() },
+    { path: "/assets", title: "Ассеты — Wisplink", description: "Моя будущая библиотека бесплатных 3D-ассетов.", cnt: "Ассеты", back: home, body: assetsSheet() },
     ...all.map((p): Sheet => {
       const project = getProject(p.slug)!;
       return {
@@ -110,9 +110,9 @@ ${homeMain(all)}
 <script>${read("faq.js")}</script>
 <div class="dr-scrim" id="drScrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drT" inert>
-  <div class="dr-top"><span>(Заявка)</span><button class="dr-x" type="button" id="drX" aria-label="Закрыть">×</button></div>
-  <h2 class="dr-t" id="drT">Обсудить проект</h2>
-  <p class="dr-say">Расскажите о задаче: что нужно сделать, есть ли референсы и сроки.</p>
+  <div class="dr-top"><span>(Письмо мне)</span><button class="dr-x" type="button" id="drX" aria-label="Закрыть">×</button></div>
+  <h2 class="dr-t" id="drT">Напишите мне</h2>
+  <p class="dr-say">Расскажите, что хотите сделать. Если есть референсы и сроки, присылайте тоже.</p>
   <div id="drSlot"></div>
 </aside>
 <div class="case${current ? " open" : ""}" id="case" role="dialog" aria-modal="true" aria-labelledby="caseT"${current ? "" : " inert"}>

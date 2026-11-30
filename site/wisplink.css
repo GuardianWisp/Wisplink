@@ -43,3 +43,8 @@
 
 /* демо 03 на узком экране: четыре этапа в одну строку, чтобы не налезать на чат */
 @media (max-width:560px){.flow{left:8px;right:8px;gap:4px;font-size:11px;flex-wrap:nowrap}.flow span{padding:4px 7px}.flow em{display:none}}
+
+/* названия разделов стоят на месте */
+.chap.still .ttl{margin:0;padding:clamp(10px,1.4vw,18px) var(--gut);border-block:1px solid var(--line);font:400 clamp(2.4rem,5vw,4.6rem)/1 var(--f);letter-spacing:-.05em;color:var(--tx)}
+#tools{padding-top:var(--gap)}
+#tools .plist{margin-top:0}

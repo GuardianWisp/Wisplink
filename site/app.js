@@ -249,9 +249,8 @@ letters($('#fin'));
 (()=>{ const dr=$('#drawer'), slot=$('#drSlot'), form=$('#form'); if(!dr||!form) return;
   const home=document.createComment('form'); let opener=null, touched=false;
   form.addEventListener('change',e=>{ if(e.isTrusted) touched=true; });
-  const NEED={'d-visual':['o1'],'d-site':['o2'],'d-ai':['o3'],'d-concept':['o4'],'3D и визуал':['o1'],'UX/UI + 3D':['o1','o2'],'AI-дизайн':['o3']};
-  function open(a){ if(root.classList.contains('m-open')) $('#mbtn').click(); opener=a; const sec=a.closest('.demo'), pk=a.closest('.pk'), key=sec?sec.id:pk?pk.querySelector('h3').textContent:'';
-    const t=a.textContent.trim(); $('#drT').textContent=pk?key:/^Обсудить|^Обработать/.test(t)?t:'Обсудить проект';
+  const NEED={'d-visual':['o1'],'d-site':['o2'],'d-ai':['o3'],'d-concept':['o4']};
+  function open(a){ if(root.classList.contains('m-open')) $('#mbtn').click(); opener=a; const sec=a.closest('.demo'), key=sec?sec.id:'';
     if(!touched){ form.querySelectorAll('.opts input').forEach(i=>{ i.checked=(NEED[key]||[]).includes(i.id); }); }
     form.before(home); slot.append(form); dr.inert=false; root.classList.add('dr-open');
     if(matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(()=>$('#fName').focus({preventScroll:true}),350); }
@@ -388,10 +387,10 @@ if(still){ run=true; requestAnimationFrame(frame); tabs.forEach((t,i)=>t.addEven
 $('#fVia').addEventListener('change',e=>{ $('#fContact').placeholder=e.target.value==='Почта'?'name@mail.ru':'@username'; });
 $('#form').addEventListener('submit',e=>{ e.preventDefault(); const f=e.target, st=$('#fst');
   const name=$('#fName').value.trim(), contact=$('#fContact').value.trim();
-  if(!name||!contact){ st.className='fst err'; st.textContent='Укажите имя и контакт, чтобы я смог ответить.'; return; }
+  if(!name||!contact){ st.className='fst err'; st.textContent='Напишите, как вас зовут и куда ответить.'; return; }
   const needs=$$('.opts input:checked',f).map(i=>i.nextElementSibling.textContent).join(', '), link=$('#fLink').value.trim(), msg=$('#fMsg').value.trim();
   const body=['Имя: '+name,$('#fVia').value+': '+contact,needs&&'Нужно: '+needs,link&&'Ссылка: '+link,msg&&'\n'+msg].filter(Boolean).join('\n');
-  location.href='mailto:'+f.dataset.email+'?subject='+encodeURIComponent('Проект: '+(needs||'обсудить'))+'&body='+encodeURIComponent(body);
+  location.href='mailto:'+f.dataset.email+'?subject='+encodeURIComponent('Проект: '+(needs||'новая задача'))+'&body='+encodeURIComponent(body);
   st.className='fst'; st.textContent='Откроется ваша почта с готовым письмом. Если не открылась, напишите в Telegram.'; });
 
 /* reel: portfolio visuals, two rows drifting apart with the scroll */

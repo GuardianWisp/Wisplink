@@ -137,7 +137,7 @@ export function caseSheet(p: Project, content: string, all: Project[]) {
   const facts = (
     [
       ["Ниша", p.category],
-      ["Что сделали", p.work || p.services.join(", ")],
+      ["Что сделано", p.work || p.services.join(", ")],
       ["Город", p.city],
       ["Статус", p.status],
       ["Год", p.year],
@@ -186,7 +186,7 @@ export function caseSheet(p: Project, content: string, all: Project[]) {
       ? "Хотите такой же для своего проекта?"
       : tags(p).includes("site") ? "Нужен похожий сайт?" : "Нужен похожий визуал?";
   html +=
-    `<section class="cs-cta"><p class="big-say">${question}</p><div class="cta"><a class="pill" href="#contact">Обсудить проект</a>` +
+    `<section class="cs-cta"><p class="big-say">${question}</p><div class="cta"><a class="pill" href="#contact">Написать мне</a>` +
     (p.url ? `<a class="pill ghost" href="${esc(p.url)}" target="_blank" rel="noopener">Открыть сайт ↗</a>` : "") +
     `</div></section><a class="cs-next" href="/work/${esc(next.slug)}"><span class="lab">(Следующий кейс)</span><span class="nm">${esc(next.title)} →</span></a>`;
   return html;
