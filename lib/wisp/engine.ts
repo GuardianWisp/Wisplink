@@ -75,8 +75,8 @@ export function createWisp(
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = {
-    pos: [0.66, 0.4] as [number, number],
-    aim: [0.66, 0.4] as [number, number],
+    pos: [0.76, 0.67] as [number, number],
+    aim: [0.76, 0.67] as [number, number],
     vel: [0, 0] as [number, number],
     click: [0.5, 0.5] as [number, number],
     hit: -9,
@@ -188,8 +188,8 @@ export function createWisp(
       if (!hovering) {
         const wide = canvas.clientWidth > 520;
         state.aim = [
-          (wide ? 0.66 : 0.7) + Math.sin(ms / 2600) * 0.07,
-          (wide ? 0.42 : 0.3) + Math.cos(ms / 3400) * 0.05,
+          (wide ? 0.76 : 0.82) + Math.sin(ms / 2600) * 0.05,
+          (wide ? 0.67 : 0.37) + Math.cos(ms / 3400) * 0.05,
         ];
       }
       const [ox, oy] = state.pos;

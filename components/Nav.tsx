@@ -47,7 +47,7 @@ export default function Nav() {
         <div className="container-studio flex items-center justify-between py-3">
           <Link href="/" className="pill pill-solid pointer-events-auto font-display !text-base font-bold" aria-label="Wisplink">
             <span>
-              WISP<span className="text-[#04704a]">LINK</span>
+              WISP<span className="text-leaf">LINK</span>
             </span>
           </Link>
           <div className="pointer-events-auto flex items-center gap-2">
@@ -89,9 +89,9 @@ export default function Nav() {
                 ))}
               </ul>
               <div className="flex flex-wrap gap-x-7 gap-y-2 text-sm text-muted">
-                <a href={`mailto:${email}`} className="hover:text-wisp">{email}</a>
+                <a href={`mailto:${email}`} className="hover:text-leaf">{email}</a>
                 {social.map((item) => (
-                  <a key={item.label} href={item.href} target="_blank" rel="noreferrer noopener" className="hover:text-wisp">
+                  <a key={item.label} href={item.href} target="_blank" rel="noreferrer noopener" className="hover:text-leaf">
                     {item.label} ↗
                   </a>
                 ))}

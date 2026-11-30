@@ -3,14 +3,19 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import ProjectGallery from "./ProjectGallery";
-import RenderPlaceholder from "./RenderPlaceholder";
 import Reveal from "./Reveal";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { CtaBlock, HalfSection, NextLink, PageHero } from "./PageBlocks";
+import CaseCover from "./case/CaseCover";
+import CaseBlockView from "./case/CaseBlockView";
+import { HalfSection, NextLink, NumberedRows, PageHero } from "./PageBlocks";
 import type { Project, ProjectWithContent } from "@/lib/projects";
 import { useLocale } from "./LocaleProvider";
 
 export type CaseSection = { title: string; body: ReactNode };
+
+type Block =
+  | { kind: "half"; label: string; body: ReactNode }
+  | { kind: "full"; label: string; body: ReactNode };
 
 export default function ProjectPageContent({
   project,
@@ -27,51 +32,109 @@ export default function ProjectPageContent({
 }) {
   const { t } = useLocale();
   const pad = (n: number) => String(n).padStart(2, "0");
+  const w = t.work;
 
-  const meta = [
-    { label: t.work.client, value: project.client },
-    { label: t.work.services, value: project.services.join(", ") },
-    { label: t.work.software, value: project.software.join(", ") },
-    { label: t.work.year, value: project.year },
-  ].filter((item) => item.value);
+  const stageLabel = { soon: w.soonCase, concept: w.concept, demo: w.demo, done: w.caseLabel }[project.stage ?? "done"];
+  const note =
+    project.note ??
+    (project.stage === "concept" ? w.conceptNote : project.stage === "soon" ? w.soonNote : project.stage === "demo" ? w.demoNote : "");
 
-  // Порядок как в кейсе: две текстовые секции, кадры, остальной текст, процесс.
-  const text = (section: CaseSection, key: string) => ({
-    key,
-    label: section.title || t.work.aboutCase,
-    body: section.body,
-    media: null as ReactNode,
+  // у кейсов с новой структурой мета как в макете, у остальных прежняя
+  const meta = (
+    project.work
+      ? [
+          { label: w.niche, value: project.category },
+          { label: w.what, value: project.work },
+          { label: w.city, value: project.city },
+          { label: w.status, value: project.status },
+        ]
+      : [
+          { label: w.client, value: project.client },
+          { label: w.services, value: project.services.join(", ") },
+          { label: w.software, value: project.software.join(", ") },
+          { label: w.year, value: project.year },
+        ]
+  ).filter((item) => item.value);
+
+  // Порядок: две текстовые секции, медиа, остальной текст, было → стало, что это даёт.
+  const textBlock = (section: CaseSection, withChips: boolean): Block => ({
+    kind: "half",
+    label: section.title || w.aboutCase,
+    body: (
+      <>
+        {section.body}
+        {withChips && project.chips && (
+          <ul className="case-chips">
+            {project.chips.map((chip) => <li key={chip}>{chip}</li>)}
+          </ul>
+        )}
+      </>
+    ),
   });
-  const media = (key: "render" | "process", label: string, images: Project["renders"]) =>
+
+  const media: Block[] = (project.blocks ?? []).map((block) => ({
+    kind: "full",
+    label: block.title,
+    body: <CaseBlockView block={block} project={project} />,
+  }));
+  const gallery = (kind: "render" | "process", label: string, images: Project["renders"]): Block[] =>
     images.length
-      ? [{ key, label, body: null as ReactNode, media: <ProjectGallery title={project.title} images={images} kind={key} /> }]
+      ? [{ kind: "full", label, body: <ProjectGallery title={project.title} images={images} kind={kind} /> }]
       : [];
-  const blocks = [
-    ...sections.slice(0, 2).map((s, i) => text(s, `a${i}`)),
-    ...media("render", t.work.renders, project.renders),
-    ...sections.slice(2).map((s, i) => text(s, `b${i}`)),
-    ...media("process", t.work.processHeading, project.process),
+
+  const blocks: Block[] = [
+    ...sections.slice(0, 2).map((s, i) => textBlock(s, i === 1)),
+    ...media,
+    ...gallery("render", w.renders, project.renders),
+    ...sections.slice(2).map((s) => textBlock(s, false)),
+    ...gallery("process", w.processHeading, project.process),
   ];
+  if (project.was && project.now) {
+    blocks.push({
+      kind: "half",
+      label: w.wasNow,
+      body: (
+        <div className="was-now">
+          <p><b>({w.was})</b>{project.was}</p>
+          <p><b>({w.now})</b>{project.now}</p>
+        </div>
+      ),
+    });
+  }
+  if (project.gives?.length) {
+    blocks.push({
+      kind: "full",
+      label: w.gives,
+      body: <NumberedRows rows={project.gives} />,
+    });
+  }
+
+  const isSite = project.coverType === "browser";
+  const question =
+    project.stage === "soon" || project.stage === "concept" || project.stage === "demo"
+      ? w.ctaDemo
+      : isSite ? w.ctaSite : w.ctaQuestion;
 
   return (
     <article>
       <div className="case-bar">
         <div className="container-studio flex items-center justify-between gap-3 py-3">
-          <Link href="/work" className="pill pill-solid">{t.work.allWork}</Link>
+          <Link href="/work" className="pill pill-solid">{w.allWork}</Link>
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="pill">
-              <span className="mr-1 max-[400px]:hidden">{t.work.caseLabel}</span> {pad(position)} / {pad(total)}
+              <span className="mr-1 max-[400px]:hidden">{w.caseLabel}</span> {pad(position)} / {pad(total)}
             </span>
             <span className="pill"><LanguageSwitcher /></span>
           </div>
         </div>
       </div>
 
-      <PageHero
-        label={`(${t.work.caseLabel} · ${project.category})`}
-        title={project.title}
-        lead={project.summary}
-      />
+      <PageHero label={`(${stageLabel} · ${project.category})`} title={project.title} lead={project.summary} />
+      {note && (
+        <p className="container-studio mt-4">
+          <span className="case-note">{note}</span>
+        </p>
+      )}
 
       <div className="container-studio mt-10 md:mt-14">
         <dl className="meta-grid">
@@ -85,35 +148,34 @@ export default function ProjectPageContent({
       </div>
 
       <Reveal className="container-studio mt-8 md:mt-10" y={28}>
-        <div className="case-cover">
-          {project.hero ? (
-            <RenderPlaceholder
-              src={project.hero}
-              alt={`${project.title} — ${t.gallery.renderAlt}`}
-              aspect="landscape"
-              natural
-            />
-          ) : (
-            <RenderPlaceholder label={`${project.title} — ${t.gallery.fullscreenRender}`} aspect="wide" />
-          )}
-        </div>
+        <CaseCover project={project} />
       </Reveal>
 
+      {/* номер идёт по порядку; повторные медиаблоки одного кейса тоже нумеруются */}
       {blocks.map((block, i) =>
-        block.media ? (
-          <section key={block.key} className="container-studio sec">
+        block.kind === "full" ? (
+          <section key={`${i}-${block.label}`} className="container-studio sec">
             <h2 className="paren mb-5">({pad(i + 1)}) {block.label}</h2>
-            {block.media}
+            {block.body}
           </section>
         ) : (
-          <HalfSection key={block.key} num={i + 1} label={block.label}>
+          <HalfSection key={`${i}-${block.label}`} num={i + 1} label={block.label}>
             {block.body}
           </HalfSection>
         )
       )}
 
-      <CtaBlock question={t.work.ctaQuestion} />
-      <NextLink label={`(${t.work.nextProject})`} name={next.title} href={`/work/${next.slug}`} />
+      <section className="container-studio sec">
+        <h2 className="cta-title">{question}</h2>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link href="/contact" className="btn btn-go">{t.wisp.discuss}</Link>
+          {project.url && (
+            <a href={project.url} target="_blank" rel="noreferrer noopener" className="btn">{w.openSite}</a>
+          )}
+        </div>
+      </section>
+
+      <NextLink label={`(${w.nextProject})`} name={next.title} href={`/work/${next.slug}`} />
     </article>
   );
 }

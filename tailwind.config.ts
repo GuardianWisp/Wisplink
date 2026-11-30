@@ -18,6 +18,7 @@ const config: Config = {
         panel: "rgb(var(--color-panel) / <alpha-value>)",
         wisp: "rgb(var(--color-wisp) / <alpha-value>)",
         chrome: "rgb(var(--color-chrome) / <alpha-value>)",
+        leaf: "rgb(var(--color-leaf) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],

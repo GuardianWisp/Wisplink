@@ -78,7 +78,7 @@ export default function AssetVault({ num }: { num?: number }) {
             onPointerUp={() => { drag.current = null; }}
             onPointerCancel={() => { drag.current = null; }}
           />
-          <span className="pointer-events-none absolute left-3.5 top-3 text-[13px] font-medium text-chrome">
+          <span className="pointer-events-none absolute left-3.5 top-3 text-[13px] font-medium text-ink">
             {a.placeholder} · {a.shapes[id]} · {mesh.F.length} {a.faces}
           </span>
           <div className="absolute bottom-3 left-3 flex flex-wrap gap-2">

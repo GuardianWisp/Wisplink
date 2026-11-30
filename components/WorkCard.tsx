@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, type PointerEvent } from "react";
+import WorkThumb from "./WorkThumb";
 import type { Project } from "@/lib/projects";
 import { useLocale } from "./LocaleProvider";
 
@@ -45,24 +45,18 @@ export default function WorkCard({ project }: { project: Project }) {
         <span>{project.slug}.wisp</span>
       </div>
       <Link href={`/work/${project.slug}`} className="block">
-        <div className="shot">
-          <div className="relative aspect-[4/3] overflow-hidden bg-panel">
-            {project.cover ? (
-              <Image src={project.cover} alt={`${project.title} — ${t.work.coverAlt}`} fill sizes="(max-width: 760px) 100vw, 700px" className="object-cover" />
-            ) : (
-              <span className="label absolute inset-0 flex items-center justify-center">{t.renderPlaceholder.comingSoon}</span>
-            )}
-          </div>
-          <em>{t.work.viewCursor}</em>
-        </div>
-        <div className="px-3.5 pb-4 pt-3">
-          <h3 className="flex items-baseline justify-between gap-3 font-display text-2xl font-semibold leading-snug">
+        <span className="relative block aspect-[4/3] border-b border-ink">
+          <WorkThumb project={project} soonLabel={t.renderPlaceholder.comingSoon} />
+        </span>
+        <span className="block px-4 pb-4 pt-3">
+          <span className="work-name">
             {project.title}
-            <i aria-hidden="true" className="not-italic text-wisp">→</i>
-          </h3>
-          <p className="mt-1.5 text-[15px] text-muted">{project.summary}</p>
-          <span className="mt-2 block text-[13px] font-medium text-wisp">{project.year} · {project.services.join(" / ")}</span>
-        </div>
+            <i aria-hidden="true">→</i>
+          </span>
+          <span className="mt-1.5 block text-[14px] text-muted">
+            {[project.category, project.work].filter(Boolean).join(" · ")}
+          </span>
+        </span>
       </Link>
     </article>
   );

@@ -21,7 +21,7 @@ export default function AboutContent() {
       <div className="container-studio sec">
         <div className="half !border-t-0 !pt-0">
           <Reveal>
-            <div className="duotone relative mx-auto max-w-[480px] overflow-hidden md:mx-0">
+            <div className="relative mx-auto max-w-[480px] overflow-hidden md:mx-0">
               <RenderPlaceholder src="/images/portrait.webp" alt={about.portraitAlt} aspect="portrait" priority />
             </div>
           </Reveal>

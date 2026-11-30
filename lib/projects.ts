@@ -23,7 +23,75 @@ export type GalleryImage =
       aspect?: "portrait" | "landscape" | "square" | "wide";
     };
 
-export type Project = {
+/** Кадр внутри блока кейса. */
+export type BlockItem = {
+  caption?: string;
+  src?: string;
+  /** Постер для видео. */
+  poster?: string;
+  /** Запасной файл видео для Safari (HEVC с прозрачностью). */
+  srcAlt?: string;
+  /** Короткая подпись под компонентом на обложке. */
+  label?: string;
+  /** Номер ряда в галерее. */
+  row?: number;
+  /** Свои пропорции кадра, например «1/1». */
+  ratio?: string;
+  /** Широкая карточка в каталоге. */
+  wide?: boolean;
+  /** Экран телефона в блоке экранов сайта. */
+  phone?: boolean;
+  /** Текст отзыва. */
+  text?: string;
+};
+
+export type BlockLayout =
+  | "rows" | "rows-light" | "sequence" | "sequence-wide" | "wide" | "catalog"
+  | "objects" | "film" | "screens" | "phones" | "reviews" | "mock";
+
+export type CaseBlock = { title: string; layout: BlockLayout; items?: BlockItem[] };
+
+export type SiteMockData = {
+  brand?: string;
+  nav?: string;
+  head?: string;
+  sub?: string;
+  button?: string;
+  galleryTitle?: string;
+  listTitle?: string;
+  rows?: { name: string; value: string }[];
+  formTitle?: string;
+};
+
+/** Поля структуры кейса: задаются в /admin, все необязательные. */
+export type CaseFields = {
+  work?: string;
+  city?: string;
+  status?: string;
+  stage?: "done" | "demo" | "concept" | "soon";
+  url?: string;
+  note?: string;
+  domain?: string;
+  coverType?: "image" | "video" | "film" | "browser" | "objects" | "mock";
+  heroPoster?: string;
+  heroSmall?: string;
+  heroPhone?: string;
+  coverColor?: string;
+  thumbFit?: "cover" | "contain" | "top";
+  mock?: SiteMockData;
+  chips?: string[];
+  was?: string;
+  now?: string;
+  gives?: { title: string; text: string }[];
+  blocks?: CaseBlock[];
+};
+
+const caseKeys: (keyof CaseFields)[] = [
+  "work", "city", "status", "stage", "url", "note", "domain", "coverType", "heroPoster", "heroSmall",
+  "heroPhone", "coverColor", "thumbFit", "mock", "chips", "was", "now", "gives", "blocks",
+];
+
+export type Project = CaseFields & {
   slug: string;
   title: string;
   category: string;
@@ -94,7 +162,12 @@ export function getProject(slug: string): ProjectWithContent | null {
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
 
+  const caseData = Object.fromEntries(
+    caseKeys.filter((key) => data[key] !== undefined && data[key] !== "").map((key) => [key, data[key]])
+  ) as CaseFields;
+
   return {
+    ...caseData,
     slug,
     title: data.title ?? slug,
     category: data.category ?? "",
@@ -128,13 +201,4 @@ export function splitSections(content: string): { title: string; body: string }[
         : { title: "", body: chunk.trim() };
     })
     .filter((section) => section.body);
-}
-
-/** «2022–2026» по годам всех проектов. */
-export function getYearRange(projects: Project[]): string {
-  const years = projects.flatMap((p) => (String(p.year).match(/\d{4}/g) ?? []).map(Number));
-  if (!years.length) return "";
-  const min = Math.min(...years);
-  const max = Math.max(...years);
-  return min === max ? `${min}` : `${min}–${max}`;
 }

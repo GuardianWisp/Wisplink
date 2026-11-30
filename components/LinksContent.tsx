@@ -20,7 +20,7 @@ export default function LinksContent() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm">
-        <div className="duotone relative mx-auto w-24 overflow-hidden">
+        <div className="relative mx-auto w-24 overflow-hidden">
           <RenderPlaceholder
             src="/images/portrait.webp"
             alt={t.about.portraitAlt}

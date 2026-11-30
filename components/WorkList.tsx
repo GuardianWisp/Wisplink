@@ -1,82 +1,68 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import WorkCard from "./WorkCard";
+import WorkThumb from "./WorkThumb";
 import type { Project } from "@/lib/projects";
 import { useLocale } from "./LocaleProvider";
 
-type View = "grid" | "list";
-
-export default function WorkList({
-  projects,
-  initialView = "grid",
-}: {
-  projects: Project[];
-  initialView?: View;
-}) {
+export function WorkRows({ projects }: { projects: Project[] }) {
   const { t } = useLocale();
-  const tags = useMemo(() => {
-    const all = new Set<string>();
-    projects.forEach((p) => p.services.forEach((s) => all.add(s)));
-    return Array.from(all).sort((a, b) => (a === "AI" ? -1 : b === "AI" ? 1 : 0));
-  }, [projects]);
+  return (
+    <ul className="border-t border-line-strong">
+      {projects.map((project) => (
+        <li key={project.slug} className="border-b border-line-strong">
+          <Link href={`/work/${project.slug}`} className={`work-row ${project.stage === "soon" ? "is-soon" : ""}`}>
+            <h3>{project.title}</h3>
+            <p>{[project.category, project.work].filter(Boolean).join(" · ")}</p>
+            <span className="label">{project.status || project.year ? `(${project.status || project.year})` : ""}</span>
+            <span className="work-peek" aria-hidden="true">
+              <WorkThumb project={project} soonLabel={t.renderPlaceholder.comingSoon} />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
+/** Готовые работы с фильтром: строками (главная) или окнами в две колонки (страница проектов). */
+export default function WorkList({ projects, view }: { projects: Project[]; view: "rows" | "grid" }) {
+  const { t } = useLocale();
+  const tags = useMemo(
+    () => Array.from(new Set(projects.flatMap((p) => p.services))),
+    [projects]
+  );
   const [active, setActive] = useState<string | null>(null);
-  const [view, setView] = useState<View>(initialView);
   const [layout, setLayout] = useState(0);
   const filtered = active ? projects.filter((p) => p.services.includes(active)) : projects;
 
   return (
     <>
-      <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
-          {tags.length > 1 && (
-            <>
-              <button type="button" className="chip" aria-pressed={active === null} onClick={() => setActive(null)}>
-                {t.blog.all}
+      <div className="mb-7 flex flex-wrap gap-2">
+        {tags.length > 1 && (
+          <>
+            <button type="button" className="chip" aria-pressed={active === null} onClick={() => setActive(null)}>
+              {t.blog.all}
+            </button>
+            {tags.map((tag) => (
+              <button key={tag} type="button" className="chip" aria-pressed={active === tag} onClick={() => setActive(tag)}>
+                {tag}
               </button>
-              {tags.map((tag) => (
-                <button key={tag} type="button" className="chip" aria-pressed={active === tag} onClick={() => setActive(tag)}>
-                  {tag}
-                </button>
-              ))}
-            </>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {(["list", "grid"] as const).map((option) => (
-            <button key={option} type="button" className="chip" aria-pressed={view === option} onClick={() => setView(option)}>
-              {option === "list" ? t.page.viewList : t.page.viewGrid}
-            </button>
-          ))}
-          {view === "grid" && (
-            // смена ключа пересоздаёт окна и возвращает их на места
-            <button type="button" className="chip hidden md:inline-block" onClick={() => setLayout((v) => v + 1)}>
-              {t.wisp.resetWindows}
-            </button>
-          )}
-        </div>
+            ))}
+          </>
+        )}
+        {view === "grid" && (
+          // смена ключа пересоздаёт окна и возвращает их на места
+          <button type="button" className="chip ml-auto hidden md:inline-block" onClick={() => setLayout((v) => v + 1)}>
+            {t.wisp.resetWindows}
+          </button>
+        )}
       </div>
 
-      {view === "list" ? (
-        <ul className="border-t border-line-strong">
-          {filtered.map((project) => (
-            <li key={project.slug} className="border-b border-line-strong">
-              <Link href={`/work/${project.slug}`} className="work-row">
-                <h3>{project.title}</h3>
-                <p>{project.category}</p>
-                <span className="label">({project.year})</span>
-                {project.cover && (
-                  <span className="work-peek" aria-hidden="true">
-                    <Image src={project.cover} alt="" fill sizes="260px" className="object-cover" />
-                  </span>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
+      {view === "rows" ? (
+        <WorkRows projects={filtered} />
       ) : (
         <div className="desk">
           {filtered.map((project) => (

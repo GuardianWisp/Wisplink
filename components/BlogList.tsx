@@ -82,7 +82,7 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
                 {formatDate(post.date)}
               </span>
               <div className="md:col-span-8">
-                <h2 className="font-display text-lg font-semibold leading-snug group-hover:text-wisp md:text-xl">
+                <h2 className="font-display text-lg font-semibold leading-snug group-hover:text-leaf md:text-xl">
                   {post.title}
                 </h2>
                 <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">

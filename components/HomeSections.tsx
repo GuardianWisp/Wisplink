@@ -54,13 +54,18 @@ export function Statement() {
   );
 }
 
-export function HomeWorkHead({ count, yearRange }: { count: number; yearRange: string }) {
+export function HomeWorkHead({ count }: { count: number }) {
   const { t } = useLocale();
   return (
     <SectionHead
       num={1}
       title={t.page.worksTitle}
-      note={`${count.toString().padStart(2, "0")} ${t.home.projectsSuffix} — ${yearRange}. ${t.wisp.dragHint}`}
+      note={`${count.toString().padStart(2, "0")} ${t.home.projectsSuffix}. ${t.page.worksLead}`}
     />
   );
+}
+
+export function AllWorksLink() {
+  const { t } = useLocale();
+  return <Link href="/work" className="btn mt-7">{t.page.allWorks}</Link>;
 }

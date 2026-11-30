@@ -30,8 +30,8 @@ collections:
       - { label: "URL проекта (латиницей, без пробелов)", name: "slug", widget: "string", hint: "Например: novyi-proekt — станет адресом /work/novyi-proekt", required: false }
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Категория", name: "category", widget: "string" }
-      - { label: "Год", name: "year", widget: "string" }
-      - { label: "Клиент", name: "client", widget: "string" }
+      - { label: "Год", name: "year", widget: "string", required: false }
+      - { label: "Клиент", name: "client", widget: "string", required: false }
       - { label: "Порядок (01, 02, 03…)", name: "index", widget: "string", hint: "Управляет сортировкой по всему сайту" }
       - { label: "Краткое описание", name: "summary", widget: "text" }
       - { label: "Софт", name: "software", widget: "list", required: false }
@@ -55,6 +55,73 @@ collections:
           - { label: "Изображение", name: "src", widget: "image" }
           - { label: "Размер в сетке", name: "size", widget: "select", options: ["sm", "md", "lg", "xl"], required: false }
           - { label: "Пропорции (опционально)", name: "aspect", widget: "select", options: ["portrait", "landscape", "square", "wide"], required: false }
+      # ---------- структура кейса (все поля необязательные) ----------
+      - { label: "Что сделали", name: "work", widget: "string", required: false }
+      - { label: "Город", name: "city", widget: "string", required: false }
+      - { label: "Статус (подпись)", name: "status", widget: "string", required: false }
+      - { label: "Этап", name: "stage", widget: "select", required: false, options: ["done", "demo", "concept", "soon"] }
+      - { label: "Ссылка на сайт", name: "url", widget: "string", required: false }
+      - { label: "Пометка под описанием", name: "note", widget: "text", required: false }
+      - { label: "Домен для рамки браузера", name: "domain", widget: "string", required: false }
+      - { label: "Тип обложки", name: "coverType", widget: "select", required: false, options: ["image", "video", "film", "browser", "objects", "mock"] }
+      - { label: "Постер видео на обложке", name: "heroPoster", widget: "image", required: false }
+      - { label: "Ролик для небольших экранов", name: "heroSmall", widget: "file", required: false }
+      - { label: "Ролик для телефона", name: "heroPhone", widget: "file", required: false }
+      - { label: "Цвет подложки обложки", name: "coverColor", widget: "string", required: false }
+      - { label: "Как вписывать картинку в карточку", name: "thumbFit", widget: "select", required: false, options: ["cover", "contain", "top"] }
+      - label: "Макет сайта (если нет скриншотов)"
+        name: "mock"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Название", name: "brand", widget: "string", required: false }
+          - { label: "Меню", name: "nav", widget: "string", required: false }
+          - { label: "Заголовок", name: "head", widget: "string", required: false }
+          - { label: "Подзаголовок", name: "sub", widget: "string", required: false }
+          - { label: "Кнопка", name: "button", widget: "string", required: false }
+          - { label: "Заголовок картинок", name: "galleryTitle", widget: "string", required: false }
+          - { label: "Заголовок списка", name: "listTitle", widget: "string", required: false }
+          - label: "Строки списка"
+            name: "rows"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Название", name: "name", widget: "string" }
+              - { label: "Значение", name: "value", widget: "string" }
+          - { label: "Заголовок формы", name: "formTitle", widget: "string", required: false }
+      - { label: "Что входило (список под решением)", name: "chips", widget: "list", required: false }
+      - { label: "Было", name: "was", widget: "text", required: false }
+      - { label: "Стало", name: "now", widget: "text", required: false }
+      - label: "Что это даёт"
+        name: "gives"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Заголовок", name: "title", widget: "string" }
+          - { label: "Пояснение", name: "text", widget: "text" }
+      - label: "Блоки с медиа"
+        name: "blocks"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Название блока", name: "title", widget: "string" }
+          - { label: "Раскладка", name: "layout", widget: "select", options: ["rows", "rows-light", "sequence", "sequence-wide", "wide", "catalog", "objects", "film", "screens", "phones", "reviews", "mock"] }
+          - label: "Кадры"
+            name: "items"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Подпись", name: "caption", widget: "string", required: false }
+              - { label: "Файл (картинка или видео)", name: "src", widget: "file", required: false }
+              - { label: "Постер видео", name: "poster", widget: "image", required: false }
+              - { label: "Видео для Safari", name: "srcAlt", widget: "file", required: false }
+              - { label: "Короткая подпись на обложке", name: "label", widget: "string", required: false }
+              - { label: "Номер ряда", name: "row", widget: "number", value_type: "int", required: false }
+              - { label: "Пропорции, например 1/1", name: "ratio", widget: "string", required: false }
+              - { label: "Широкая карточка", name: "wide", widget: "boolean", required: false }
+              - { label: "Экран телефона", name: "phone", widget: "boolean", required: false }
+              - { label: "Текст отзыва", name: "text", widget: "text", required: false }
       - { label: "Описание проекта", name: "body", widget: "markdown" }
 
   - name: "posts"

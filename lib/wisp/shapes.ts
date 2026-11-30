@@ -36,7 +36,7 @@ export function renderMesh(
   });
 
   if (mode === 1) {
-    ctx.fillStyle = "#1fe08c";
+    ctx.fillStyle = "#00764a";
     for (const p of points) {
       ctx.globalAlpha = Math.max(0.1, Math.min(1, 0.35 + 0.3 * (p.v[2] + 1)));
       ctx.fillRect(p.sx, p.sy, 2.4, 2.4);
@@ -62,10 +62,10 @@ export function renderMesh(
       const at = (n: 0 | 1 | 2 | 3) => points[face[n]]!.v;
       const n = norm(cross(sub(at(2), at(0)), sub(at(3), at(1))));
       const light = Math.abs(n[0] * -0.4 + n[1] * 0.55 + n[2] * 0.73);
-      ctx.fillStyle = ctx.strokeStyle = `rgb(${8 + light ** 3 * 170},${24 + light * 200},${18 + light * 130})`;
+      ctx.fillStyle = ctx.strokeStyle = `rgb(${6 + light ** 3 * 150},${70 + light * 170},${48 + light * 110})`;
       ctx.fill();
     } else {
-      ctx.strokeStyle = "rgba(31,224,140,.55)";
+      ctx.strokeStyle = "rgba(0,110,70,.7)";
     }
     ctx.stroke();
   }

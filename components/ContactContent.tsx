@@ -29,7 +29,7 @@ export default function ContactContent() {
           <div className="p-6 md:p-10">
             <a
               href={`mailto:${email}`}
-              className="block break-all font-display text-[clamp(1.25rem,4.5vw,3rem)] font-semibold leading-tight hover:text-wisp"
+              className="block break-all font-display text-[clamp(1.25rem,4.5vw,3rem)] font-semibold leading-tight hover:text-leaf"
             >
               {email}
             </a>
@@ -46,7 +46,7 @@ export default function ContactContent() {
                 href={item.href}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="line-item text-2xl hover:text-wisp md:text-4xl"
+                className="line-item text-2xl hover:text-leaf md:text-4xl"
               >
                 {item.label}
                 <span aria-hidden="true">↗</span>

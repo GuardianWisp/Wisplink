@@ -47,7 +47,7 @@ export function OgCard({
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#0a0a0b",
+        backgroundColor: "#e8e9ec",
         padding: "76px",
         fontFamily: "Inter",
       }}
@@ -59,7 +59,7 @@ export function OgCard({
           fontWeight: 500,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#1fe08c",
+          color: "#006e46",
         }}
       >
         Wisplink
@@ -72,7 +72,7 @@ export function OgCard({
             fontWeight: 500,
             letterSpacing: 4,
             textTransform: "uppercase",
-            color: "#a5a6aa",
+            color: "#4a4d53",
           }}
         >
           {eyebrow}
@@ -84,7 +84,7 @@ export function OgCard({
             fontWeight: 700,
             letterSpacing: -2,
             lineHeight: 1.05,
-            color: "#ededee",
+            color: "#111214",
             maxWidth: 1000,
           }}
         >
@@ -96,7 +96,7 @@ export function OgCard({
               display: "flex",
               fontSize: 24,
               fontWeight: 500,
-              color: "#a5a6aa",
+              color: "#4a4d53",
             }}
           >
             {meta}

@@ -41,6 +41,8 @@ components/
   Hero.tsx, Process.tsx
   WorkCard.tsx           Large project card used in the work grid
   PageBlocks.tsx         Shared page structure: hero, half sections, rows, CTA, next link
+  case/                  Case cover, media block layouts, browser / phone frames
+  LazyVideo.tsx          Loops only while on screen
   ProjectGallery.tsx     Uncropped justified rows + fullscreen lightbox
   RenderPlaceholder.tsx  Placeholder for every future 3D render
   MdxContent.tsx         Styled MDX renderer for blog posts
@@ -155,18 +157,30 @@ not-yet-shot images with zero extra markup.
 
 ## Case page
 
-`/work/[slug]` is assembled from the project file, top to bottom: back bar
-with the case number, category + title + `summary`, a meta row (client,
-services, software, year), the `hero` image, the text sections, `renders`
-("Кадры"), `process` ("Процесс"), a call to action and the next case.
+`/work/[slug]` is assembled top to bottom: back bar with the case number,
+title + `summary`, a meta row (field, scope, city, status), the cover, the
+first two text sections (`chips` go under the second one), the media
+`blocks`, `renders` / `process` galleries if present, "Было → стало"
+(`was` / `now`), "Что это даёт" (`gives`), a call to action and the next
+case. All of these are optional fields in `/admin`.
 
-Text sections come from `## Heading` lines in the project body (the
-"Описание проекта" field in `/admin`). The first two sections are shown
-before the renders, the rest after them. Without headings the whole text
-is one section. `heroCount` is no longer used.
+- Text sections come from `## Heading` lines in the project body.
+- `coverType`: `image`, `video`, `film` (background video with the `mock`
+  texts on top), `browser` (screenshot in a frame), `objects` (components
+  from the `objects` block), `mock` (drawn site mock-up).
+- `blocks[].layout`: `rows`, `rows-light`, `sequence`, `sequence-wide`,
+  `wide`, `catalog`, `objects`, `film`, `screens`, `phones`, `reviews`, `mock`.
+- `stage`: `done`, `demo`, `concept`, `soon`. `soon` projects are listed only
+  under "В разработке" on `/work`.
+- `services` are the filter tags in the project lists.
 
-Gallery images keep their own proportions and are laid out in rows
-(`components/ProjectGallery.tsx`); `size: "xl"` gives an image a full row.
+Case media lives in `public/images/cases/<slug>/`. The case structure and
+texts come from the `tetsab` design file. "Твердь" has no media yet: its
+video and stills were not in that repository.
+
+The `archive` project uses `renders` / `process`: uncropped justified rows
+with a lightbox (`components/ProjectGallery.tsx`); `size: "xl"` gives an
+image a full row.
 
 ## Link-in-bio page (`/links`)
 

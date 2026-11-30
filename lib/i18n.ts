@@ -62,6 +62,24 @@ export type Dictionary = {
     renders: string;
     processHeading: string;
     ctaQuestion: string;
+    ctaSite: string;
+    ctaDemo: string;
+    openSite: string;
+    niche: string;
+    what: string;
+    city: string;
+    status: string;
+    soonCase: string;
+    concept: string;
+    demo: string;
+    conceptNote: string;
+    soonNote: string;
+    demoNote: string;
+    inDev: string;
+    wasNow: string;
+    was: string;
+    now: string;
+    gives: string;
   };
   page: {
     next: string;
@@ -71,6 +89,7 @@ export type Dictionary = {
     viewGrid: string;
     viewList: string;
     experienceAndSkills: string;
+    allWorks: string;
   };
   gallery: {
     render: string;
@@ -258,15 +277,34 @@ const ru: Dictionary = {
     renders: "Кадры",
     processHeading: "Процесс",
     ctaQuestion: "Нужен похожий визуал?",
+    ctaSite: "Нужен похожий сайт?",
+    ctaDemo: "Хотите такой же для своего бизнеса?",
+    openSite: "Открыть сайт ↗",
+    niche: "Ниша",
+    what: "Что сделали",
+    city: "Город",
+    status: "Статус",
+    soonCase: "Кейс в разработке",
+    concept: "Концепт",
+    demo: "Демо-кейс",
+    conceptNote: "Это концепт: бренд придуман, а сайт настоящий — его можно открыть и собрать заказ.",
+    soonNote: "Кейс ещё в работе: показываем идею и первые экраны, финальная версия появится позже.",
+    demoNote: "Это демо: пример того, как мы сделали бы сайт для такого бизнеса.",
+    inDev: "В разработке",
+    wasNow: "Было → стало",
+    was: "Было",
+    now: "Стало",
+    gives: "Что это даёт",
   },
   page: {
     next: "Дальше",
     approach: "Подход",
     worksTitle: "Проекты",
-    worksLead: "Коммерческие и личные проекты.",
+    worksLead: "Коммерческие проекты, личные работы и концепты.",
     viewGrid: "сетка",
     viewList: "список",
     experienceAndSkills: "Навыки и софт",
+    allWorks: "Все проекты →",
   },
   gallery: {
     render: "Рендер",
@@ -503,15 +541,34 @@ const en: Dictionary = {
     renders: "Shots",
     processHeading: "Process",
     ctaQuestion: "Need visuals like these?",
+    ctaSite: "Need a site like this?",
+    ctaDemo: "Want one like this for your business?",
+    openSite: "Open the site ↗",
+    niche: "Field",
+    what: "Scope",
+    city: "City",
+    status: "Status",
+    soonCase: "Case in progress",
+    concept: "Concept",
+    demo: "Demo case",
+    conceptNote: "This is a concept: the brand is invented, but the site is real — you can open it and place an order.",
+    soonNote: "This case is still in progress: here is the idea and the first screens.",
+    demoNote: "This is a demo of how a site for such a business could look.",
+    inDev: "In progress",
+    wasNow: "Before → after",
+    was: "Before",
+    now: "After",
+    gives: "What it gives",
   },
   page: {
     next: "Next",
     approach: "Approach",
     worksTitle: "Projects",
-    worksLead: "Client and personal projects.",
+    worksLead: "Client work, personal projects and concepts.",
     viewGrid: "grid",
     viewList: "list",
     experienceAndSkills: "Skills & software",
+    allWorks: "All projects →",
   },
   gallery: {
     render: "Render",

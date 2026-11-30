@@ -31,7 +31,7 @@ export default function Process({ image, imageAlt }: { image?: string; imageAlt?
         </div>
         {/* картинка задаётся в /admin → «Главная страница»; без неё — номер этапа */}
         {image ? (
-          <div className="pane duotone relative aspect-square">
+          <div className="pane relative aspect-square">
             <Image src={image} alt={imageAlt || t.about.portraitAlt} fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
           </div>
         ) : (
