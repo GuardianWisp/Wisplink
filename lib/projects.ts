@@ -61,6 +61,8 @@ export type SiteMockData = {
   listTitle?: string;
   rows?: { name: string; value: string }[];
   formTitle?: string;
+  /** Цвета нарисованного макета: sa, sb, ink, soft, t1–t3. */
+  palette?: Partial<Record<"sa" | "sb" | "ink" | "soft" | "t1" | "t2" | "t3", string>>;
 };
 
 /** Поля структуры кейса: задаются в /admin, все необязательные. */

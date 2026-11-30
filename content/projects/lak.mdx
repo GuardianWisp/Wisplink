@@ -28,6 +28,14 @@ mock:
     - name: "Дизайн"
       value: "от 100 ₽"
   formTitle: "Или запишитесь через бота"
+  palette:
+    sa: "#efe9f6"
+    sb: "#cdbde6"
+    ink: "#3b2a55"
+    soft: "#f4f0f8"
+    t1: "linear-gradient(160deg,#ece3f5,#b8a0d8)"
+    t2: "linear-gradient(160deg,#f5e3ea,#d7a0b5)"
+    t3: "linear-gradient(160deg,#e6e6ee,#a7a7c0)"
 coverType: "mock"
 coverColor: "linear-gradient(160deg,#e8e0f3,#7e5fb8)"
 chips:
@@ -47,9 +55,21 @@ gives:
   - title: "Запись в любое время"
     text: "Клиент записывается ночью или в выходной, без администратора."
 blocks:
-  - title: "Экраны"
+  - title: "Студия «Лак» · бот"
     layout: "mock"
-    items: []
+    items:
+      - label: "bot"
+        text: "Здравствуйте! Что делаем?"
+      - label: "kb"
+        text: "*Маникюр | Педикюр | Дизайн"
+      - label: "me"
+        text: "Маникюр"
+      - label: "bot"
+        text: "Свободно в пятницу: 11:00 · 14:00 · 17:30"
+      - label: "me"
+        text: "14:00"
+      - label: "bot"
+        text: "Готово! Ждём вас в пятницу в 14:00. Напомню за день."
 ---
 
 ## Задача

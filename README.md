@@ -1,275 +1,72 @@
 # Wisplink — Personal Portfolio
 
-A premium, minimalist portfolio for a freelance 3D generalist. Built with
-Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion.
-
-Тёмный дизайн с зелёным акцентом: окна в духе старой ОС, нейтрально-серая палитра и
-интерактивный огонёк на первом экране.
+Портфолио Никиты Исаева: 3D, UX/UI и AI-дизайн. Next.js (App Router) и TypeScript; интерфейс написан
+на обычных CSS и JavaScript. Дизайн и структура перенесены из макета `tetsab`.
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # включает проверку типов
 ```
 
-Open http://localhost:3000.
+## Как устроен сайт
 
-```bash
-npm run build   # production build
-npm run start   # serve the production build
-npm run lint    # lint
-```
-
-## Folder structure
+Публичные страницы — это одна HTML-страница, которая собирается статически во время `next build`.
+Внутренние страницы и кейсы открываются «листом» поверх главной, без перезагрузки, но у каждой
+есть свой адрес: `/work`, `/work/<slug>`, `/assets`, `/about`, `/contact`. Отдельно стоит `/links`.
 
 ```
-app/
-  layout.tsx          Root layout — fonts, metadata, Nav/Footer
-  page.tsx             Home — Hero + Selected Work + Process + CTA
-  about/page.tsx        About — bio, skills, software, services, CV download
-  contact/page.tsx      Contact — email + details
-  work/page.tsx          All work — filter, list / grid
-  work/[slug]/page.tsx   Case study — see "Case page" below
-  blog/page.tsx          Blog archive
-  blog/[slug]/page.tsx    Blog post
-  admin/page.tsx          Decap CMS editor — see "Decap CMS" below
-  api/auth, api/callback   GitHub OAuth for the admin editor
-  sitemap.ts / robots.ts SEO
-components/
-  Nav.tsx, Footer.tsx
-  Hero.tsx, Process.tsx
-  WorkCard.tsx           Large project card used in the work grid
-  PageBlocks.tsx         Shared page structure: hero, half sections, rows, CTA, next link
-  case/                  Case cover, media block layouts, browser / phone frames
-  LazyVideo.tsx          Loops only while on screen
-  ProjectGallery.tsx     Uncropped justified rows + fullscreen lightbox
-  RenderPlaceholder.tsx  Placeholder for every future 3D render
-  MdxContent.tsx         Styled MDX renderer for blog posts
-  WispHero.tsx, AssetVault.tsx  Новый дизайн
-  Reveal.tsx             Shared scroll-fade animation wrapper
-data/
-  social.ts               Social links + email — shared by Footer, Contact, /links
-content/
-  projects/*.mdx           Project case studies — see "Adding or editing projects" below
-  posts/*.mdx              Blog posts — see "Blog / Журнал" below
-lib/
-  projects.ts              Reads + parses content/projects at build time
-  posts.ts                 Reads + parses content/posts at build time
-  site.ts                   Canonical site URL, configurable via env var
+site/
+  style.css      стили макета
+  wisplink.css   дополнения Wisplink
+  app.js         меню, листы, демо, фильтры, форма, лента работ
+  faq.js         вопросы
+  hero3d.js      стеклянные объекты на первом экране (three.js)
+lib/web/
+  copy.ts        все тексты о Никите: услуги, процесс, опыт, вопросы
+  home.ts        главная
+  sheets.ts      «Работы», «Обо мне», «Контакты», «Ассеты»
+  case.ts        страница кейса
+  media.ts       обложки и медиаблоки
+  links.ts       /links
+  page.ts        <head>, сборка страницы, аналитика Vercel
+app/             route handlers, /admin, api/auth, api/callback, sitemap, robots, OG-картинки
+public/          fonts, vendor (three.js), hero (3D-модели), reel (ролики ленты), images, CV
 ```
 
-## Tag filters
+Шрифт — Golos Text, лежит в `public/fonts`. Тема одна, светлая; акцент `#B8E23A` задан в `:root`
+в `site/style.css`. Буквы крупной надписи WISPLINK встроены в `style.css` отдельным маленьким
+шрифтом: если менять надпись, этот набор букв нужно пересобрать.
 
-Both the homepage project list and the blog archive have a tag filter
-row above the list — built automatically from whatever tags exist in
-the data, no separate list to maintain:
+3D-сцена отключается сама на слабой видеокарте, без неё и без WebGL: остаётся обычная надпись.
 
-- **Projects** — filters by each project's `services` array (already
-  used for the "Услуги" field on the project page, doing double duty).
-  Add a new value to any project's `services` and it shows up as a
-  filter automatically.
-- **Blog posts** — filters by the `tags` field in each post's
-  frontmatter. Same idea — add a tag to a post's frontmatter and it
-  appears as a filter button on `/blog`.
+Форма заявки не имеет сервера: она открывает готовое письмо в почтовой программе посетителя.
 
-The filter row only renders when there's more than one distinct tag —
-a single-tag site just shows the plain list, no empty "Все" button.
+Английская версия и журнал убраны из интерфейса. Файлы в `content/posts` сохранены, но
+не публикуются. Тексты обеих версий есть в истории git.
 
-## Adding or editing projects
+## Тексты и проекты
 
-Each project is its own file — **`content/projects/<slug>.mdx`** — same
-pattern as blog posts. Add a new file and a project page is generated
-automatically at `/work/<slug>`, including static params for the build.
-No central list to edit, no risk of breaking a different project's
-object while editing one.
+- О себе, услуги, процесс, вопросы — `lib/web/copy.ts` и `lib/web/home.ts`.
+- Соцсети и почта — `data/social.ts`.
+- Фото на «Обо мне» — раздел «Обо мне: фото» в `/admin` (`content/home.json`).
+- Проекты — `content/projects/<slug>.mdx`, редактируются в `/admin`. Адрес берётся из имени файла.
 
-Naming the file *is* what sets the URL — a `slug` field in frontmatter
-is optional and only there for the Decap CMS editor's convenience (see
-"Decap CMS" below); the site itself always reads the slug from the
-filename.
+Страница кейса сверху вниз: номер кейса, название и `summary`, строка с нишей, задачей, городом
+и статусом, обложка, два текстовых раздела (`## Задача`, `## Решение`; `chips` под вторым),
+блоки `blocks`, галереи `renders` / `process`, «Было → стало» (`was` / `now`), «Что это даёт»
+(`gives`), кнопка и следующий кейс. Все эти поля необязательные.
 
-```mdx
----
-title: "Название проекта"
-category: "3D Design — Product Visualization"
-year: "2025"
-client: "Имя клиента"
-index: "05"                # controls sort order across the site
-summary: "Одно-два предложения для карточки в списке проектов."
-software: ["Cinema 4D", "Redshift"]
-services: ["3D Design", "Creative Direction"]   # also powers the tag filter
-aspect: "landscape"          # "portrait" | "landscape" | "square" — homepage card shape
-cover: "/images/projects/slug/cover.webp"
-hero: "/images/projects/slug/hero.webp"
-renders: []
-process: []
----
+- `coverType`: `image`, `video`, `film`, `browser`, `objects`, `mock`.
+- `blocks[].layout`: `rows`, `rows-light`, `sequence`, `sequence-wide`, `wide`, `catalog`,
+  `objects`, `film`, `screens`, `phones`, `reviews`, `mock`.
+- `stage`: `done`, `demo`, `concept`, `soon`. Проекты `soon` видны только в «В разработке» на `/work`.
+- `services` задают фильтры в списках работ.
 
-Описание проекта — обычный Markdown/MDX. Поддерживает `##` заголовки,
-**жирный текст**, ссылки, `> цитаты`, списки и `![картинки](/images/...)`,
-не только голый текст абзацами.
-```
-
-Each project has:
-
-```ts
-cover: string;             // thumbnail shown on the homepage work list
-hero: string;               // fullscreen image at the top of the project page
-renders: GalleryImage[];    // gallery — final render images, in order
-process: GalleryImage[];    // gallery — process/behind-the-scenes images, in order
-```
-
-Drop the actual image files under `public/images/projects/<slug>/` and
-point these fields at them (e.g. `/images/projects/silt/cover.webp`).
-`renders` and `process` can hold any number of images — the gallery on
-the project page builds itself from however many you provide, in an
-interleaved, asymmetric grid (see `components/ProjectGallery.tsx`).
-
-Leave `renders`/`process` empty (`[]`) and that project's Gallery section
-simply won't render. Leave `cover` or `hero` as an empty string and that
-specific spot falls back to a placeholder box automatically — no other
-code changes needed.
-
-### Controlling how much space an image gets
-
-By default images are placed in rows without cropping (see "Case page"
-below). To give one a full row, use the object form with `size: "xl"`:
-
-```yaml
-renders:
-  - src: "/images/projects/silt/render-01.webp"
-    size: xl
-  - "/images/projects/silt/render-02.webp"
-```
-
-Other `size` values and `aspect` are still accepted but have no effect.
-
-## How images render
-
-`components/RenderPlaceholder.tsx` is the one component every image in
-the site goes through — homepage cards, the project hero, and every
-gallery/lightbox image. Pass it a `src` and it renders the real image
-(via `next/image`, object-cover, with the site's hover-zoom and hairline
-border already applied); omit `src` and it shows a "Render pending"
-placeholder box instead. This means a project can mix real and
-not-yet-shot images with zero extra markup.
-
-## Case page
-
-`/work/[slug]` is assembled top to bottom: back bar with the case number,
-title + `summary`, a meta row (field, scope, city, status), the cover, the
-first two text sections (`chips` go under the second one), the media
-`blocks`, `renders` / `process` galleries if present, "Было → стало"
-(`was` / `now`), "Что это даёт" (`gives`), a call to action and the next
-case. All of these are optional fields in `/admin`.
-
-- Text sections come from `## Heading` lines in the project body.
-- `coverType`: `image`, `video`, `film` (background video with the `mock`
-  texts on top), `browser` (screenshot in a frame), `objects` (components
-  from the `objects` block), `mock` (drawn site mock-up).
-- `blocks[].layout`: `rows`, `rows-light`, `sequence`, `sequence-wide`,
-  `wide`, `catalog`, `objects`, `film`, `screens`, `phones`, `reviews`, `mock`.
-- `stage`: `done`, `demo`, `concept`, `soon`. `soon` projects are listed only
-  under "В разработке" on `/work`.
-- `services` are the filter tags in the project lists.
-
-Case media lives in `public/images/cases/<slug>/`. The case structure and
-texts come from the `tetsab` design file. "Твердь" has no media yet: its
-video and stills were not in that repository.
-
-The `archive` project uses `renders` / `process`: uncropped justified rows
-with a lightbox (`components/ProjectGallery.tsx`); `size: "xl"` gives an
-image a full row.
-
-## Link-in-bio page (`/links`)
-
-A standalone, mobile-first page for pasting into an Instagram/Telegram
-bio — avatar, name, and a stack of full-width buttons (portfolio,
-projects, blog, email, CV, social). It deliberately has **no site
-Nav/Footer** — both components check `usePathname()` and render nothing
-on `/links`, so the page is just itself with no extra chrome to scroll
-past on a phone.
-
-Social links and the contact email live in one place —
-**`data/social.ts`** — shared by the Footer, Contact page and this page.
-Edit there once; it updates everywhere.
-
-## Blog / Журнал
-
-Real content, written as `.mdx` files — supports headings, paragraphs,
-links, blockquotes, lists and images, styled to match the site's own
-type system (not generic Tailwind Typography defaults).
-
-**Add a post:** create `content/posts/<slug>.mdx` with frontmatter:
-
-```mdx
----
-title: "Заголовок поста"
-date: "2025-08-12"        # ISO date — controls sort order on /blog
-excerpt: "Одно-два предложения для карточки в архиве."
-tags: ["процесс", "AI"]    # optional
----
-
-Текст поста — обычный Markdown/MDX. Поддерживаются `##` заголовки,
-**жирный текст**, [ссылки](/), `> цитаты`, списки и `![картинки](/images/...)`.
-```
-
-That's it — no other file needs editing. `/blog` (archive) and
-`/blog/<slug>` (post page) are generated automatically from whatever's
-in `content/posts/`, the same static-generation pattern as `/work/<slug>`.
-Delete the two example posts in that folder whenever you're ready to
-publish your own.
-
-Under the hood: `lib/posts.ts` reads the folder + parses frontmatter
-(`gray-matter`) at build time; `next-mdx-remote/rsc` renders the MDX
-body as a Server Component — both are static-export-safe, nothing here
-needs a runtime server.
-
-## "How I work" section + CV download
-
-`components/Process.tsx` is a 4-step section on the homepage, between
-Selected Work and the closing CTA — edit the `steps` array directly in
-that file to change the copy.
-
-The About page has a "Скачать CV →" button linking to `public/cv.pdf`.
-**A placeholder PDF is already there** so the link isn't broken by
-default — replace `public/cv.pdf` with your real resume, same filename,
-nothing else to change.
-
-## Первый экран: огонёк и HTML-in-Canvas
-
-`components/WispHero.tsx` + `lib/wisp/` — WebGL-шейдер огонька. В браузерах с
-HTML-in-Canvas (Chrome 157+) текст и кнопки первого экрана рисуются внутрь
-canvas и преломляются в пламени. Это улучшающий слой: без поддержки API или
-при ошибке загрузки текстуры остаётся обычный HTML поверх огня, а без WebGL —
-статичный градиент. API новый и менялся между версиями Chrome, поэтому после
-крупных обновлений браузера первый экран стоит проверять.
-
-Где лежит блок с текстом (внутри `<canvas>` или рядом), решает React через
-состояние. Не переносите его вручную через `appendChild`.
-
-Картинка из CMS «Главная страница» показывается в правой колонке первого экрана.
-
-## Хранилище ассетов
-
-`/assets` и блок на главной (`components/AssetVault.tsx`). Сейчас там
-процедурные формы-заглушки из `lib/wisp/shapes.ts`, а не настоящие ассеты.
-
-## Design tokens
-
-Цвета заданы в `app/globals.css`, шрифты — в `tailwind.config.ts`. Тема одна, тёмная.
-
-| Token | Value     | Use                    |
-| ----- | --------- | ---------------------- |
-| paper | `#0A0A0B` | Фон                    |
-| ink   | `#EDEDEE` | Основной текст         |
-| wisp  | `#1FE08C` | Акцент                 |
-| chrome | `#CDCFD2` | Рамки и заголовки окон |
-| panel | `#111113` | Панели                 |
-
-Шрифты: Tektur (логотип, заголовки, названия окон), Inter (всё остальное).
-Подключены локально через пакеты `@fontsource`.
+Медиа кейсов лежат в `public/images/cases/<slug>/`.
 
 ## Decap CMS (`/admin`)
 
@@ -330,7 +127,7 @@ updated `.mdx` file straight to `main`. No database, nothing else to
 host, and the login flow never leaves GitHub + your own Vercel domain.
 
 The site keeps reading content exactly the same way it already does
-(`lib/projects.ts` / `lib/posts.ts`, plain `fs` reads at build time) —
+(`lib/projects.ts`, plain `fs` reads at build time) —
 Decap only ever touches the files, nothing about how pages render
 changes. New entries need a unique `slug` field (Latin letters, no
 spaces) — that becomes the filename, and therefore the URL.
@@ -370,18 +167,10 @@ npm run build   # production build
 npm run start   # serve the production build locally
 ```
 
-## Accessibility & performance notes
-
-- Visible focus states on every interactive element (`:focus-visible`).
-- `prefers-reduced-motion` disables all animation/scroll-smoothing.
-- Semantic headings, labelled form fields, skip-to-content link.
-- Static generation for all project pages; no client-side data fetching
-  on first paint.
-
 <!-- BEGIN: как вернуться к проекту -->
 ## Как вернуться к проекту
 
-**Что это:** личное портфолио 3D-генералиста (кейсы, блог, страница ссылок `/links`) с редактором Decap CMS
+**Что это:** личное портфолио 3D-генералиста (кейсы, страница ссылок `/links`) с редактором Decap CMS
 на `/admin`. Контент хранится в `content/` как MDX/JSON.
 
 **Склонировать:**

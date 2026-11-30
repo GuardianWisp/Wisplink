@@ -4,17 +4,17 @@
 в `main`, поэтому локальная копия часто отстаёт.
 
 ## Стек
-Next.js 14.2 (App Router), TypeScript, Tailwind CSS v3, Framer Motion, Embla Carousel, next-mdx-remote + gray-matter,
-Decap CMS, `@vercel/analytics` и `@vercel/speed-insights`. Менеджер пакетов — npm.
+Next.js 14.2 (App Router), TypeScript, gray-matter + marked, Decap CMS. Интерфейс — обычные CSS и JavaScript,
+3D — three.js из `public/vendor`. Менеджер пакетов — npm.
 
 ## Структура
-- `app/` — страницы: главная, `about`, `contact`, `work/[slug]`, `blog`, `links`, `admin` (Decap),
-  `api/auth` и `api/callback` (GitHub OAuth для Decap), `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`.
-- `components/` — UI: Hero, ProjectGallery (masonry), ProjectCarousel, Nav, WispHero, AssetVault, LanguageSwitcher и др.
-- `content/` — контент: `projects/*.mdx`, `posts/*.mdx`, `home.json`. Это источник данных и для Decap.
-- `lib/` — чтение контента (`projects.ts`, `posts.ts`, `home.ts`), i18n RU/EN, `site.ts` (siteUrl), OG и JSON-LD.
+- `site/` — стили и скрипты интерфейса (перенесены из макета tetsab).
+- `lib/web/` — сборка HTML страниц и тексты о Никите (`copy.ts`).
+- `app/` — route handlers, `admin` (Decap), `api/auth` и `api/callback` (GitHub OAuth), `sitemap.ts`, `robots.ts`, OG.
+- `content/` — контент: `projects/*.mdx`, `home.json`; `posts/*.mdx` сохранены, но не публикуются.
+- `lib/` — чтение контента (`projects.ts`, `home.ts`), `site.ts` (siteUrl), OG и JSON-LD.
 - `public/admin/config.yml` — схема полей Decap CMS (единственный источник правды); `public/images/uploads` — загрузки из CMS.
-- `data/social.ts` — ссылки на соцсети.
+- `data/social.ts` — почта и ссылки на соцсети.
 
 ## Что сделано (по git log)
 С 27.07.2026: портфолио с кейсами и галереями, блог, страница ссылок, Decap CMS с GitHub OAuth, RU/EN, тёмная

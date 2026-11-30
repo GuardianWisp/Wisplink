@@ -10,7 +10,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
   const title = project?.title ?? "Wisplink";
   const eyebrow = project?.category ?? "Проект";
   const meta = project
-    ? [project.client, project.year].filter(Boolean).join(" · ")
+    ? project.work || [project.client, project.year].filter(Boolean).join(" · ")
     : undefined;
 
   const fonts = await loadOgFonts(`Wisplink${eyebrow}${title}${meta ?? ""}`);

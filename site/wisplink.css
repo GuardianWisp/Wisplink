@@ -1,0 +1,45 @@
+
+/* ---- Wisplink: дополнения к макету ---- */
+/* проект без стекла: ролик занимает всю сцену */
+.film-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-stage .cap{color:var(--blk);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.75);left:14px}
+.film-stage .stage-link{right:14px;color:var(--blk);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.75)}
+@media (max-width:520px){.film-stage .stage-link{top:auto;bottom:14px}}
+#process .steps{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){#process .steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#process .steps{grid-template-columns:1fr}}
+.pl span:last-child{white-space:normal;text-align:right}
+.ct-cols a{overflow-wrap:anywhere}
+.cn-row a,.cn-row span{overflow-wrap:anywhere}
+
+/* текст кейса приходит из Markdown */
+.cs-md>*{margin:0 0 .8em}
+.cs-md>*:last-child{margin-bottom:0}
+.cs-md p,.cs-md li{font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.3;letter-spacing:-.015em;color:var(--tx);max-width:32ch}
+.cs-md ul,.cs-md ol{padding-left:1.1em}
+.cs-md h3,.cs-md h4{font-weight:400;color:var(--blk)}
+.cs-md a{text-decoration:underline;text-underline-offset:.15em}
+.cs-md img{max-width:100%;height:auto;border-radius:16px}
+.cs-wide{display:grid;gap:10px}
+.cs-film.nophone{grid-template-columns:1fr}
+.stage.dk>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-masonry{columns:2;column-gap:10px}
+.cs-masonry .stage{display:block;min-height:0;padding:0;margin-bottom:10px;break-inside:avoid}
+.cs-masonry img,.cs-masonry video{display:block;width:100%;height:auto}
+@media (max-width:700px){.cs-masonry{columns:1}}
+.wk-ph{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:clamp(1.2rem,2vw,1.7rem);color:#fff;mix-blend-mode:difference}
+
+/* обо мне и ассеты */
+.ab-photo{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gut);margin:40px var(--gut) 0}
+.ab-photo img{grid-column:2;width:100%;max-width:560px;height:auto;border-radius:16px}
+@media (max-width:860px){.ab-photo{grid-template-columns:1fr}.ab-photo img{grid-column:1}}
+.ab-text{display:grid;gap:24px}
+.st-who span{padding:12px 18px;border-radius:999px;background:#fff;font-size:15px;color:var(--blk)}
+.as-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.as-slot{display:grid;align-content:space-between;gap:24px;aspect-ratio:1;padding:20px;border-radius:16px;background:var(--card)}
+.as-slot .lab{color:var(--mute)}
+.as-slot b{font-weight:400;font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.03em;color:var(--mute)}
+@media (max-width:860px){.as-grid{grid-template-columns:1fr 1fr}}
+
+/* демо 03 на узком экране: четыре этапа в одну строку, чтобы не налезать на чат */
+@media (max-width:560px){.flow{left:8px;right:8px;gap:4px;font-size:11px;flex-wrap:nowrap}.flow span{padding:4px 7px}.flow em{display:none}}

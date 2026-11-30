@@ -10,13 +10,13 @@ public_folder: "/images/uploads"
 
 collections:
   - name: "home"
-    label: "Главная страница"
+    label: "Обо мне: фото"
     files:
       - name: "hero"
-        label: "Hero-блок"
+        label: "Фото на странице «Обо мне»"
         file: "content/home.json"
         fields:
-          - { label: "Рендер / фото на главной", name: "image", widget: "image", required: false, hint: "Показывается на главной вместо плейсхолдера «Рендер скоро появится». Оставьте пустым, чтобы вернуть плейсхолдер." }
+          - { label: "Фото", name: "image", widget: "image", required: false, hint: "Показывается на странице «Обо мне». Если поле пустое, используется стандартный портрет." }
           - { label: "Alt-текст изображения", name: "alt", widget: "string", required: false }
 
   - name: "projects"
@@ -90,6 +90,19 @@ collections:
               - { label: "Название", name: "name", widget: "string" }
               - { label: "Значение", name: "value", widget: "string" }
           - { label: "Заголовок формы", name: "formTitle", widget: "string", required: false }
+          - label: "Цвета макета (необязательно)"
+            name: "palette"
+            widget: "object"
+            required: false
+            collapsed: true
+            fields:
+              - { label: "Фон обложки, начало", name: "sa", widget: "string", required: false }
+              - { label: "Фон обложки, конец", name: "sb", widget: "string", required: false }
+              - { label: "Цвет текста и кнопок", name: "ink", widget: "string", required: false }
+              - { label: "Фон формы", name: "soft", widget: "string", required: false }
+              - { label: "Плитка 1", name: "t1", widget: "string", required: false }
+              - { label: "Плитка 2", name: "t2", widget: "string", required: false }
+              - { label: "Плитка 3", name: "t3", widget: "string", required: false }
       - { label: "Что входило (список под решением)", name: "chips", widget: "list", required: false }
       - { label: "Было", name: "was", widget: "text", required: false }
       - { label: "Стало", name: "now", widget: "text", required: false }
@@ -116,7 +129,7 @@ collections:
               - { label: "Файл (картинка или видео)", name: "src", widget: "file", required: false }
               - { label: "Постер видео", name: "poster", widget: "image", required: false }
               - { label: "Видео для Safari", name: "srcAlt", widget: "file", required: false }
-              - { label: "Короткая подпись на обложке", name: "label", widget: "string", required: false }
+              - { label: "Короткая подпись на обложке", name: "label", widget: "string", required: false, hint: "Для раскладки mock: bot, me, kb (кнопки через |, * у выбранной) или dish" }
               - { label: "Номер ряда", name: "row", widget: "number", value_type: "int", required: false }
               - { label: "Пропорции, например 1/1", name: "ratio", widget: "string", required: false }
               - { label: "Широкая карточка", name: "wide", widget: "boolean", required: false }

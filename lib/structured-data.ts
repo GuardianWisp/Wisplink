@@ -1,7 +1,6 @@
 import { siteUrl } from "./site";
 import { social, email } from "@/data/social";
 import type { Project } from "./projects";
-import type { PostMeta } from "./posts";
 
 const personName = "Никита Исаев";
 
@@ -36,18 +35,5 @@ export function projectJsonLd(project: Project) {
     creator: { "@type": "Person", name: personName },
     ...(project.cover ? { image: `${siteUrl}${project.cover}` } : {}),
     ...(project.year ? { datePublished: project.year } : {}),
-  };
-}
-
-export function blogPostingJsonLd(post: PostMeta) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    url: `${siteUrl}/blog/${post.slug}`,
-    author: { "@type": "Person", name: personName },
-    ...(post.date ? { datePublished: post.date } : {}),
-    ...(post.cover ? { image: `${siteUrl}${post.cover}` } : {}),
   };
 }
