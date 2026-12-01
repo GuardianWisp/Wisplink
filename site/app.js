@@ -66,16 +66,17 @@ if(document.fonts){ document.fonts.load('400 1em "Golos Text"').then(fitMark,()=
       if(p<1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick); });
   setTimeout(()=>pre.classList.add('in'),60);
-  const dots=$$('#preDots i'), n=$('#preN'), t0=performance.now(); let loaded=false, shown=0, fin=false; fontsReady.then(()=>loaded=true);
-  const iv=setInterval(()=>{ const el=performance.now()-t0, cap=loaded?100:90, target=Math.min(cap,el/1600*100);
+  const dots=$$('#preDots i'), n=$('#preN'), t0=performance.now(), city=pre.classList.contains('has-map'), MIN=city?2200:1600; let loaded=false, shown=0, fin=false; fontsReady.then(()=>loaded=true);
+  const iv=setInterval(()=>{ const el=performance.now()-t0, cap=loaded?100:90, target=Math.min(cap,el/MIN*100);
     shown+=(target-shown)*.18; const v=Math.min(99,Math.floor(shown)); n.textContent=String(v).padStart(3,'0');
     dots.forEach((d,i)=>d.classList.toggle('on',v>=(i+1)*13));
-    if((loaded&&el>1600&&shown>99.3)||el>4500) done(); },30);
+    if((loaded&&el>MIN&&shown>99.3)||el>4500) done(); },30);
   function done(){ if(fin) return; fin=true; clearInterval(iv); n.textContent='100'; dots.forEach(d=>d.classList.add('on'));
-    setTimeout(()=>pre.classList.add('p-cl'),250);
-    setTimeout(()=>pre.classList.add('p-lg'),1900);
-    setTimeout(()=>{ pre.classList.add('out'); lock(caseEl.classList.contains('open')); setTimeout(reveal,200); },3000);
-    setTimeout(()=>pre.classList.add('gone'),3800);
+    const hold=city?600:0;   /* the finished map stays on screen for a moment */
+    setTimeout(()=>pre.classList.add('p-cl'),250+hold);
+    setTimeout(()=>pre.classList.add('p-lg'),1900+hold);
+    setTimeout(()=>{ pre.classList.add('out'); lock(caseEl.classList.contains('open')); setTimeout(reveal,200); },3000+hold);
+    setTimeout(()=>pre.classList.add('gone'),3800+hold);
   }
 })();
 

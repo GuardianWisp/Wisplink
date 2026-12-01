@@ -143,9 +143,15 @@ function layout(){
   od=Math.min(2,devicePixelRatio||1); ov.width=Math.round(W*od); ov.height=Math.round(H*od); ox.setTransform(od,0,0,od,0,0);
   const S=narrow?W*.47:Math.min(W*.23,H*.44);
   /* phones: bigger objects stacked on a diagonal, one above the wordmark and one below, in the taller wordmark area */
+  /* where the right object goes so that its lower edge reaches just past the top of the buttons: they sit in front of it.
+     Measured on the page, so it holds on any screen; without buttons it stays beside the name */
+  const under=(size,z)=>{ const cta=hero.querySelector('.cta'), r=hero.getBoundingClientRect(), k=D/(D-z);
+    if(!cta) return [.2*W,cy-.05*H];
+    const c=cta.getBoundingClientRect(), bottom=c.top-r.top+c.height*.3, x=Math.max(W*.68,c.left-r.left+c.width*.4);
+    return [(x-W/2)/k,Math.min(cy-.05*H,(H/2-bottom)/k+size*.52)]; };
   const spots=narrow
-    ? [[-.17*W,cy+S*.6,90,.95],[.18*W,cy-S*.58,150,1]]
-    : [[-.22*W,cy+.02*H,140,1],[.2*W,cy-.05*H,230,1.05]];
+    ? [[-.17*W,cy+S*.45,90,.95],[.18*W,cy-S*.78,150,1]]
+    : [[-.22*W,cy-.07*H,140,1],[...under(S*1.05,230),230,1.05]];
   mat.attenuationDistance=S*.9;   /* world units: the light path through the glass is measured after scaling */
   objs.forEach((b,i)=>{ const [x,y,z,s]=spots[i]; b.home.set(x,y,z); b.size=S*s; b.m.scale.setScalar(b.size/2);
     if(b.born===Infinity) b.p.set(x,y-H*.7,z); });

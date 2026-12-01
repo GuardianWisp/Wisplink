@@ -121,6 +121,7 @@ ${homeMain(all)}
 </div>
 ${homeFooter()}
 ${templates}
+<script>${read("pmap.js")}</script>
 <script>${read("app.js")}</script>
 <script type="module">${read("hero3d.js")}</script>
 </body>
