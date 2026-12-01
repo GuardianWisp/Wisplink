@@ -17,29 +17,42 @@ const query = `[out:json][timeout:120][bbox:${box.s},${box.w},${box.n},${box.e}]
 (way["natural"="water"];relation["natural"="water"];way["waterway"="riverbank"];way["waterway"="river"];
 way["highway"~"^(motorway|trunk|primary|secondary|tertiary)$"];);out geom;`;
 
-const servers = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+/* публичные серверы из списка https://wiki.openstreetmap.org/wiki/Overpass_API; любой из них бывает перегружен */
+const servers = [
+  "https://overpass-api.de/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
+const ROUNDS = 2;
 
 async function load() {
   const input = arg("--input");
   if (input) return JSON.parse(fs.readFileSync(input, "utf8"));
-  for (const url of servers) {
-    try {
-      console.log(`Запрашиваю ${new URL(url).host}, это может занять пару минут…`);
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "User-Agent": "wisplink-preloader-map/1.0 (https://github.com/GuardianWisp/Wisplink)" },
-        body: new URLSearchParams({ data: query }),
-        signal: AbortSignal.timeout(180_000),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (data.remark) throw new Error(data.remark); // сервер оборвал запрос и вернул только часть данных
-      return data;
-    } catch (error) {
-      console.warn(`Не получилось: ${error.message}`);
+  for (let round = 1; round <= ROUNDS; round++) {
+    if (round > 1) {
+      console.log("Жду минуту и пробую ещё раз…");
+      await new Promise((resolve) => setTimeout(resolve, 60_000));
+    }
+    for (const url of servers) {
+      try {
+        console.log(`Запрашиваю ${new URL(url).host}, это может занять пару минут…`);
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "User-Agent": "wisplink-preloader-map/1.0 (https://github.com/GuardianWisp/Wisplink)" },
+          body: new URLSearchParams({ data: query }),
+          signal: AbortSignal.timeout(180_000),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.remark) throw new Error(data.remark); // сервер оборвал запрос и вернул только часть данных
+        return data;
+      } catch (error) {
+        console.warn(`Не получилось: ${error.message}${error.cause ? ` (${error.cause.code ?? error.cause.message})` : ""}`);
+      }
     }
   }
-  throw new Error("Серверы OpenStreetMap не ответили. Попробуйте ещё раз через несколько минут.");
+  throw new Error("Серверы OpenStreetMap не ответили. Попробуйте позже.");
 }
 
 /* равнопромежуточная проекция: на такой площади искажения незаметны */
