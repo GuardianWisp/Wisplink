@@ -31,9 +31,9 @@
   const pts=[];   /* never closer than 22 map units to each other */
   for(let i=0;i<600&&pts.length<44;i++){ const q=from(i%3&&wet.length?wet:pool); if(pts.every(p=>Math.hypot(p.x-q.x,p.y-q.y)>22)) pts.push(q); }
 
-  let W=0,H=0,k=1,drawn=0,t0=0,next=0,links=[],polys=[],boxes=[],anchors=[];
+  let W=0,H=0,k=1,drawn=0,t0=0,next=0,painted=0,links=[],polys=[],boxes=[],anchors=[];
   const rnd=n=>(Math.random()*n)|0;
-  function size(){ const d=Math.min(2,devicePixelRatio||1); W=art.clientWidth; H=W*VH/VW; k=W/VW;
+  function size(){ const d=Math.min(1.5,devicePixelRatio||1); W=art.clientWidth; H=W*VH/VW; k=W/VW;
     for(const c of [base,over]){ c.width=Math.round(W*d); c.height=Math.round(H*d); c.getContext('2d').setTransform(d,0,0,d,0,0); }
     drawn=0; }
 
@@ -78,7 +78,8 @@
     if(pre.classList.contains('gone')||pre.classList.contains('p-lg')) return;   /* the map has left the screen */
     if(art.clientWidth!==W) size();
     const p=Math.min(1,(now-t0)/1700), upto=1-Math.pow(1-p,2);
-    grow(upto); if(drawn) track(now,upto);
+    /* 30 frames a second look the same for a tracker and cost half as much */
+    if(now-painted>30){ painted=now; grow(upto); if(drawn) track(now,upto); }
     requestAnimationFrame(frame);
   }
   const start=()=>{ if(t0||!pre.classList.contains('in')) return false; t0=performance.now(); requestAnimationFrame(frame); return true; };

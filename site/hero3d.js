@@ -136,11 +136,11 @@ function drawMark(){
 }
 function layout(){
   W=hero.clientWidth; H=hero.clientHeight; const narrow=W<700;
-  if(!ratio) ratio=Math.min(devicePixelRatio||1,narrow?1.5:2);   /* a starting point; the benchmark below picks the real value */
+  if(!ratio) ratio=Math.min(devicePixelRatio||1,1.5);   /* a starting point; the benchmark below picks the real value */
   renderer.setPixelRatio(ratio); renderer.setSize(W,H,false);
   cam.aspect=W/H; cam.fov=30; D=(H/2)/Math.tan(THREE.MathUtils.degToRad(15)); cam.position.set(0,0,D); cam.lookAt(0,0,0); cam.far=D*4; cam.updateProjectionMatrix();
   plane.scale.set(W,H,1); ghost.scale.set(W,H,1); drawMark();
-  od=Math.min(2,devicePixelRatio||1); ov.width=Math.round(W*od); ov.height=Math.round(H*od); ox.setTransform(od,0,0,od,0,0);
+  od=Math.min(1.5,devicePixelRatio||1); ov.width=Math.round(W*od); ov.height=Math.round(H*od); ox.setTransform(od,0,0,od,0,0);
   const S=narrow?W*.47:Math.min(W*.23,H*.44);
   /* phones: bigger objects stacked on a diagonal, one above the wordmark and one below, in the taller wordmark area */
   /* where the right object goes so that its lower edge reaches just past the top of the buttons: they sit in front of it.
@@ -260,10 +260,16 @@ const menuOpen=()=>document.documentElement.classList.contains('m-open');
    which made opening and closing stutter. It picks up again once the menu has finished closing. */
 new MutationObserver(()=>{ if(!menuOpen()) setTimeout(()=>{ if(!menuOpen()) wake(); },450); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 function frame(now){ raf=0; window.__glFrames=(window.__glFrames||0)+1; if(dead) return; if(menuOpen()) return; const raw=Math.max(0,(now-last)/1000); govern(raw); step(Math.min(.05,raw)); last=now; renderer.render(scene,cam); drawOverlay(now); if(vis) raf=requestAnimationFrame(frame); }
-function wake(){ if(!raf&&vis&&!dead){ last=performance.now(); raf=requestAnimationFrame(frame); } }
+/* nothing is drawn while the preloader covers the hero: its own animation gets the whole frame */
+const covered=()=>{ const p=document.getElementById('pre'); return !!p&&!p.matches('.gone,.out'); };
+function wake(){ if(!raf&&vis&&!dead&&!covered()){ last=performance.now(); raf=requestAnimationFrame(frame); } }
 
 await Promise.race([document.fonts?document.fonts.load('400 1em "Golos Text"').catch(()=>{}):0,new Promise(r=>setTimeout(r,3000))]);
 await new Promise(r=>{ requestAnimationFrame(()=>requestAnimationFrame(r)); setTimeout(r,120); });   // after the page has fitted the wordmark (rAF alone stalls in a background tab)
+/* the quality test below blocks the page for a moment, so with a preloader it waits for the still screen with the name:
+   run any earlier it made the preloader's animation stutter */
+{ const p=document.getElementById('pre'), still=()=>p.matches('.p-lg,.out,.gone');
+  if(p&&!still()) await new Promise(r=>{ const mo=new MutationObserver(()=>{ if(still()){ mo.disconnect(); r(); } }); mo.observe(p,{attributes:true,attributeFilter:['class']}); }); }
 layout();
 /* fit the scene to this GPU before anyone sees it: compile off the main thread where the browser can, time a few
    frames at 1x, then pick the densest pixel ratio that stays within budget. A GPU that can't manage even the lightest
@@ -278,8 +284,10 @@ layout();
     return best; };
   await compile(); let c1=touch?0:cost(1);
   if(!touch&&c1>9){ mat.dispersion=0; mat.needsUpdate=true; await compile(); c1=cost(1); }
-  const cap=Math.min(devicePixelRatio||1,W<700?1.75:2), budget=W<700?9:10;
-  ratio=touch?Math.min(devicePixelRatio||1,1.5):[2,1.75,1.5,1.25,1,.75].find(q=>q<=cap&&c1*q*q<=budget)||(c1<40?.75:0);
+  /* never denser than 1.5, nor more than ~3 million pixels a frame: on Retina laptops 2x cost far more than it showed (the
+     wordmark is HTML and stays sharp either way). The budget leaves room for the rest of the page */
+  const cap=Math.min(devicePixelRatio||1,1.5,Math.max(1,Math.sqrt(3e6/(W*H)))), budget=W<700?9:7;
+  ratio=touch?Math.min(devicePixelRatio||1,1.5):[1.5,1.25,1,.75].find(q=>q<=cap&&c1*q*q<=budget)||(c1<40?.75:0);
   if(!ratio){ quit('weak-gpu'); renderer.dispose(); return; }
   renderer.setPixelRatio(ratio); renderer.setSize(W,H,false); hero.dataset.gl=(reduce?'calm ':'run ')+'x'+ratio+(mat.dispersion?'':' no-dispersion');
   objs.forEach(b=>{ b.m.visible=false; b.sh.visible=false; b.p.set(b.home.x,b.home.y-H*.7,b.home.z); }); }
