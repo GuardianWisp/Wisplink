@@ -1,5 +1,5 @@
 /**
- * Собирает карту Красноярска для прелоадера из данных OpenStreetMap: Енисей и другие водоёмы, реки, главные улицы.
+ * Собирает карту Красноярска для прелоадера из данных OpenStreetMap: Енисей, крупные водоёмы, реки и несколько главных проспектов.
  *
  *   node scripts/krasnoyarsk-map.mjs                     скачать данные и записать site/krasnoyarsk.svg
  *   node scripts/krasnoyarsk-map.mjs --input data.json   взять уже скачанный ответ Overpass
@@ -15,7 +15,7 @@ const out = arg("--out") ?? "site/krasnoyarsk.svg";
 const box = { s: 55.95, w: 92.68, n: 56.11, e: 93.12 };
 const query = `[out:json][timeout:120][bbox:${box.s},${box.w},${box.n},${box.e}];
 (way["natural"="water"];relation["natural"="water"];way["waterway"="riverbank"];way["waterway"="river"];
-way["highway"~"^(motorway|trunk|primary|secondary|tertiary)$"];);out geom;`;
+way["highway"~"^(motorway|trunk|primary)$"];);out geom;`;
 
 /* публичные серверы из списка https://wiki.openstreetmap.org/wiki/Overpass_API; любой из них бывает перегружен */
 const servers = [
@@ -109,25 +109,34 @@ function layer(tags = {}) {
   if (tags.natural === "water" || tags.waterway === "riverbank") return "water";
   if (tags.waterway === "river") return "river";
   if (/^(motorway|trunk|primary)$/.test(tags.highway)) return "road";
-  if (/^(secondary|tertiary)$/.test(tags.highway)) return "street";
+}
+
+/* больший из размеров рамки вокруг линии */
+function size(points) {
+  const xs = points.map(([x]) => x), ys = points.map(([, y]) => y);
+  return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
 }
 
 const data = await load();
-const layers = { street: [], road: [], river: [], water: [] };
+const layers = { road: [], river: [], water: [] };
 for (const element of data.elements ?? []) {
   const name = layer(element.tags);
   if (!name) continue;
   const shapes = element.type === "relation" ? (element.members ?? []).map((m) => m.geometry) : [element.geometry];
   for (const shape of shapes) {
-    if (shape) layers[name].push(...visible(shape.filter(Boolean).map(project)));
+    if (!shape) continue;
+    const parts = visible(shape.filter(Boolean).map(project));
+    // пруды и прочая мелочь на такой карте выглядят мусором
+    const small = element.type === "way" && name === "water" && parts.every((part) => size(part) < 24);
+    if (!small) layers[name].push(...parts);
   }
 }
 if (!layers.water.length) throw new Error("В ответе нет водоёмов, без Енисея карту не сохраняю.");
 
 /* чем грубее упрощение, тем легче главная страница */
-const LIMIT = 150 * 1024;
+const LIMIT = 40 * 1024;
 let svg;
-for (let tolerance = 0.8; tolerance <= 4; tolerance += 0.4) {
+for (let tolerance = 2; tolerance <= 6; tolerance += 0.5) {
   const paths = Object.entries(layers)
     .map(([name, lines]) => `<path class="${name}" d="${path(lines, tolerance)}"/>`)
     .join("\n");

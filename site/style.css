@@ -121,15 +121,19 @@ a:hover .roll>span,a:focus-visible .roll>span{transform:translateY(-50%)}
 .pre-close i{flex:1 1 0;width:0;background:var(--bg);transition:width 1.1s cubic-bezier(.76,0,.24,1),transform .9s cubic-bezier(.76,0,.24,1)}
 .pre.p-cl .pre-close i{width:100%;transition-delay:.25s,1.2s}
 .pre.p-cl .pre-close i.x{transform:scaleY(1.3)}
-/* the map of Krasnoyarsk (site/krasnoyarsk.svg): opens from the centre while the counter runs, leaves with the rings */
+/* the map of Krasnoyarsk (site/krasnoyarsk.svg): fades in while the counter runs, leaves with the rings.
+   Only opacity and transform are animated: masking or clipping the drawing on every frame made the preloader stutter.
+   The soft edges are a still gradient laid over it. */
 .pmap{position:absolute;left:50%;top:50%;z-index:1;width:min(80vw,92vh,1000px);margin:0;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .5s}
-.pmap-svg{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent);mask-image:radial-gradient(closest-side,#000 68%,transparent);clip-path:circle(0 at 50% 50%);transition:clip-path 1.6s var(--ease)}
-.pre.in .pmap-svg{clip-path:circle(75% at 50% 50%)}
-.pmap path{fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.pmap .street{stroke:#303030}
-.pmap .road{stroke:#5E5E5E}
-.pmap .river{stroke:var(--lime);opacity:.4}
+.pmap-art{position:relative;opacity:0;transform:scale(.96);transition:opacity 1.2s var(--ease),transform 1.6s var(--ease)}
+.pre.in .pmap-art{opacity:1;transform:none}
+.pmap-art::after{content:'';position:absolute;inset:0;background:radial-gradient(closest-side,rgba(17,17,17,0) 62%,#111)}
+.pmap-svg{display:block;width:100%;height:auto}
+.pmap path{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pmap .road{stroke:#3a3a3a}
+.pmap .river{stroke:var(--lime);opacity:.35}
 .pmap .water{stroke:var(--lime);opacity:.85}
+@media (max-width:860px){.pmap path{stroke-width:2.6}}
 .pmap figcaption{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;padding:0 16px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;opacity:0;transition:opacity .8s .6s}
 .pre.in .pmap figcaption{opacity:1}
 .pre.p-cl .pmap{opacity:0}
@@ -144,24 +148,24 @@ a:hover .roll>span,a:focus-visible .roll>span{transform:translateY(-50%)}
 /* hero */
 .hero{min-height:100svh;display:grid;grid-template-rows:1fr auto auto;padding-block:calc(84px + env(safe-area-inset-top,0px)) 32px}
 .mark{align-self:center;position:relative;user-select:none}
-/* the wordmark's letters (НИКИТА ИСАЕВ, Golos 400 with its kerning, ~1 KB) ship inside the page: the largest thing on the first screen
+/* the wordmark's letters (NIKITA ISAEV, Golos 400 with its kerning, ~1 KB) ship inside the page: the largest thing on the first screen
    draws in its real font on the first frame instead of waiting for the font files */
-@font-face{font-family:'Golos Mark';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAARoABEAAAAACOgAAAQKAAIBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgVYcKgZgP1NUQVQuAHQRCAqETINvATYCJANCCyQABCAFg2oHIBckGEIbOgcongPu7BCbyPCPXZZyYymTOSyi1Xj4/7ne3+cmQ8mblFIGSegAFZBCUKzQEsga0VVHtpXEHtxHyMW42hPwEDCdUahSl0P7JOaAnadht1t/0nrByDMNMkjwJcBM2m2tVi8HN/+X05sNGvv5osQT34C/31gTD1s2p8oNrA20NJKwF0hgEDClbY1V9ko4ujoZK0REgvr8+rECA4AkdFRCoDCNJeRK3+BooB7PqC4FqhyaCMSxnMpSwCMQcklXUpgPoZIjGUEMIemrhKoRMp2m6TdCZRakxdBYLRZGDo0iaARq0FgBTYcK07gRWjq6ekr97mGNzkxCCCGbsReFJFCYQT8anz+E3Xk6gxjXIl1OOwBsOLHHTrD0RSpbWYLdnJSBP3n+G8OuSbmynGcG2Vt8RUAaOmxiErQQugI1BMZBns3Lr0YAkgwpIm6SnoCEDDWUQA1tN1CjQ8lNMpMPJpMc8imkhMoEhig+s/khq/9w9+fXj28LAc8I0cQghCEAU4ASl/EQ04D5ACSZSMEGw+d7oJsNHgkzKrlb9MtjpAJiLDk6jpRIwpRX3sHFt/ZPve+cgbD+A+LSe2IR2ffmiLym9gxeXkbyfTCHDhCbXISx4vLkcyn/7uTdUlOVM2+trWz1DXCgcEaZ+lmZF9lA6reKGKTISTw/tiRahxX68hApO4eYS0TW08bOnfqg55L+Ghn/17YCsp98nTuRH2nrFLz64LfF28EivsQqcSViNdHD3dYuXSNpJXQi+mH2nLst92BvL7QnIHKimZ1o1rExqlDv6JAq8bMzDm6bTfFK8PKzSLCwq0xnByvzprxFitC4oKHsBrMof+tkPmQ/2Y/cf7N6k+/T/k0RlWpUbZTqWd2q3QB39HnTysjno0ysrdJAwOgik3CGcblFiFNJPcs93AOwbQF4wnO8hWedbeI5qD9x/on9mTxOzkDvti5vegp5LCM7bnfeHCCQor1kX6FKozn/Xdl34Mv/5wL4Nn/kifoyOjdtCQSv/gVIf6qx05SAUYPjxVwKBXr706zlKROy0wdXLQb25CHhzdkhQ2mrLxAYQgvl9AHB2CQ9J3oj7+EBBW2orWuTyjNtZrFzbW5akLUtY8Jc0zYlAg2CgTgejGqPXqFMuQaVCuTJV03OkjkLDuSi5csh56dMsTJVpJijXs6Hq0SsUBHP4vJQo1q+MpV6UF8VgLtcFUdmzOQp0LhqZDKVpUwJy5cp89zFcuQqU6paVfa0Vpio3mzQ0TdGypGnRrEMlSyZMmfOmpNwHiJ5cLrtWdeZYPKo48RirJwRgwXdZuUaztqkGifnqZMoZrI5zPWmGAzEr/9X33k/qn+neATBegeDeAsxyqEVb5QRV2FRBPBVAIBfPlHeAgAA) format('woff2')}
+@font-face{font-family:'Golos Mark';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAQQABEAAAAACEQAAAOxAAIBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgiIcKgZgP1NUQVQuAHQRCAqDLIJVATYCJAMqCxgABCAFg2oHIBckGBgbqgYIngV2w3URQmSijXEBjOdDi+FmPMTf+3lm3v2l0t1eqBVstitSuXIaUQQiEJF4ArSa//N52fuTDDOzZEVmiDYlfOptAd5LHBcAD/9/6n2vcyBXONjt1XKRcyqUpCTTfv8DpNMdOCcvHhqJiU124AbOxigdPaKNrqeiLp/Iga4HGpjctiV+kuXnIEQOGRLR2j6//SmBISCF0BUCfZsc0HYhUQLYc9UWZMEeBSb/Q4gLlZcFLARCkbpS3xfINBxt2+x4CBJDA2kLqWjr6EqdcrFumS119HX1pQ6dWL7FlY+AC97SdpOZdrEsB8As8BFYPqyiuYTjlgJDQc01hVG1vAmUaQekDo6cN72RihYhHQCGTcluMyMcM8EZSlpFjxb5SAmAu3F2VODgF0DO6BgNNOJAQ/svaBTgIayawRYnRqBp/AUCcpt3sQo/3WYqhEW0W3JKAYKJi8lAqIckQhI66jLYrHD3QLUPpljlL1i4SDEERGb+/w8E5v+me+ie22654YrL0iCA1RDlf3sRBmAa6OEF+AlAOYjJ3oRuj4tzOTZdJpFOpHJEXIGYkBF0HgwpazAg8AJaMpFIcWQC35J63cFJw7Vty8sGxGRLtL9Q7XNZtLy8jGpfK31yu6TPmeo4bQ38WBK2/eeW4MfiIo/OQXuh3+elEUo1kXKIuFMhcx9wzmx/7f9XC4TE+jGZuBZChrxNJCGrVt2FZ12QG5ZTiJ2dGS/YlVe0LASIolhPX2H3ge9EkOXoKRlUnYv2IwUiX1tTH1IvZG/0vgRrW/lsJw8y0z4qMsHelaxXjfp5hIbFeFi4xjtID/rxFIYzJwJtXXwkhY7APH8mg8jPaWC8vpO0HjgfqGPcAd/vEMhgLH8O5Kr3en12MewF/Pn3LBSAf056EXCofKMN5HO0JQhe19j5d8ihHHjC5/vxhUNOqamDxPCQlZc95w+JWeM8M+AQs8MvAAQG9iqawKaeD5jos4FfwOOH6jI/jf3mNy4s8ovN4PJb5sOO17YeEQIIDCPDhu579Ea2HKXypEqWooAeB3bsudMjCACqOFS2DNny1U8p4efFyZMtDSXBj/dXqECK2PKUbSZFgSXHLfZgy1ayVHJeIR0bCbJlhpdky5YsAyVJtiwF8lVfTrNWMNx8JlRIlGSFMmjlcWDDjh0nnuL4I/nzlDe1QdbSfNlGrF+EWrIqVbYseirbrQmLUdv2YUDu5FpHvh9r6P2fi70gln/Wm+1vkx1EE8fMswcNsWaxWQQAAAA=) format('woff2')}
 .mark b{display:inline-block;vertical-align:top;font:400 clamp(2rem,8.2vw,7.8rem)/.78 'Golos Mark',var(--f);letter-spacing:-.065em;color:var(--blk);white-space:nowrap;font-style:normal;margin-left:-.04em}
 /* hero: glass objects over the full-width wordmark; the wordmark is redrawn inside the 3D scene so the glass refracts it */
 .hero{position:relative}
 .hero>*{position:relative;z-index:2}
 .hero>.mark{z-index:0}
-/* the wordmark fills the row: in Golos it is about 7.03 times as wide as its size, so 99.5% of the row is 14.15cqw; set by CSS it is right
+/* the wordmark fills the row: in Golos it is about 5.66 times as wide as its size, so 99.5% of the row is 17.55cqw; set by CSS it is right
    on the first frame with no measuring (browsers without container units keep the script fit) */
-@supports (container-type:inline-size){.hero>.mark{container-type:inline-size}.mark b{font-size:14.15cqw}}
+@supports (container-type:inline-size){.hero>.mark{container-type:inline-size}.mark b{font-size:17.55cqw}}
 .hero>.glass{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
 .hero>.glass.on{opacity:1}
 .hero>.glass-ov{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
 .hero>.glass-ov.on{opacity:1}
-/* phones: the name takes two lines; the longer one is about 3.8 times as wide as the size */
-@media (max-width:700px){.mark b{font-size:15vw;line-height:.84}.mark b span{display:block}}
-@supports (container-type:inline-size){@media (max-width:700px){.mark b{font-size:26.1cqw}}}
+/* phones: the name takes two lines; the longer one is about 2.9 times as wide as the size */
+@media (max-width:700px){.mark b{font-size:20vw;line-height:.84}.mark b span{display:block}}
+@supports (container-type:inline-size){@media (max-width:700px){.mark b{font-size:34.2cqw}}}
 @media (max-width:700px){.hero>.mark{min-height:50svh;display:flex;align-items:center}}   /* flex, not grid: a grid item would stretch and the wordmark fit would see no room to grow */
 .gl-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;padding:8px 13px;border-radius:99px;background:var(--blk);color:#fff;font-size:13px;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .25s}
 .gl-tag.on{opacity:1}

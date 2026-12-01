@@ -18,8 +18,8 @@ const read = (name: string) => fs.readFileSync(path.join(process.cwd(), "site", 
 
 /* пока шрифт не пришёл, первый экран скрыт не дольше трёх секунд: иначе текст перескакивает */
 const fontWait = `(()=>{const r=document.documentElement,done=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.remove('fwait')));
-if(!document.fonts||document.fonts.check('400 16px "Golos Text"','Никита Сайт'))return;r.classList.add('fwait');setTimeout(done,3000);
-Promise.all(['400','500'].map(w=>document.fonts.load(w+' 16px "Golos Text"','Никита Сайт'))).then(done,done);})();`;
+if(!document.fonts||document.fonts.check('400 16px "Golos Text"','Nikita Сайт'))return;r.classList.add('fwait');setTimeout(done,3000);
+Promise.all(['400','500'].map(w=>document.fonts.load(w+' 16px "Golos Text"','Nikita Сайт'))).then(done,done);})();`;
 
 /* Vercel Analytics и Speed Insights для обычной HTML-страницы; локально этих адресов нет */
 export const analytics = () =>
@@ -42,7 +42,7 @@ export function headTags({ path: pathname, title, description, image = "/opengra
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="${article ? "article" : "website"}">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:site_name" content="Никита Исаев">
+<meta property="og:site_name" content="Nikita Isaev">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -59,15 +59,15 @@ type Sheet = HeadOptions & { cnt: string; back: string; body: string; jsonLd?: u
 function sheets(all: Project[]): Sheet[] {
   const home = "← На главную";
   return [
-    { path: "/work", title: "Работы — Никита Исаев", description: "Мои заказы, личные работы и концепты: 3D, визуал и сайты.", cnt: "Все работы", back: home, body: worksSheet(all) },
-    { path: "/about", title: "Обо мне — Никита Исаев", description: meta.description, cnt: "Обо мне", back: home, body: aboutSheet(all) },
-    { path: "/contact", title: "Контакты — Никита Исаев", description: "Мой Telegram, почта и соцсети. Работаю удалённо из России.", cnt: "Контакты", back: home, body: contactSheet() },
-    { path: "/assets", title: "Ассеты — Никита Исаев", description: "Моя будущая библиотека бесплатных 3D-ассетов.", cnt: "Ассеты", back: home, body: assetsSheet() },
+    { path: "/work", title: "Работы — Nikita Isaev", description: "Мои заказы, личные работы и концепты: 3D, визуал и сайты.", cnt: "Все работы", back: home, body: worksSheet(all) },
+    { path: "/about", title: "Обо мне — Nikita Isaev", description: meta.description, cnt: "Обо мне", back: home, body: aboutSheet(all) },
+    { path: "/contact", title: "Контакты — Nikita Isaev", description: "Мой Telegram, почта и соцсети. Работаю удалённо из России.", cnt: "Контакты", back: home, body: contactSheet() },
+    { path: "/assets", title: "Ассеты — Nikita Isaev", description: "Моя будущая библиотека бесплатных 3D-ассетов.", cnt: "Ассеты", back: home, body: assetsSheet() },
     ...all.map((p): Sheet => {
       const project = getProject(p.slug)!;
       return {
         path: `/work/${p.slug}`,
-        title: `${p.title} — Никита Исаев`,
+        title: `${p.title} — Nikita Isaev`,
         description: p.summary || meta.description,
         image: `/work/${p.slug}/opengraph-image`,
         article: true,

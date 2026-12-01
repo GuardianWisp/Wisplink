@@ -2,13 +2,14 @@ import { siteUrl } from "./site";
 import { social, email } from "@/data/social";
 import type { Project } from "./projects";
 
-const personName = "Никита Исаев";
+const personName = "Nikita Isaev";
 
 export function personJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: personName,
+    alternateName: "Никита Исаев",
     url: siteUrl,
     email: `mailto:${email}`,
     jobTitle: "AI-дизайнер",
@@ -20,7 +21,7 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Никита Исаев",
+    name: "Nikita Isaev",
     alternateName: "Wisplink",
     url: siteUrl,
   };

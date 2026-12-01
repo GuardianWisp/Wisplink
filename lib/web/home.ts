@@ -26,7 +26,9 @@ const rings = (right = false) => {
 function cityMap() {
   const file = path.join(process.cwd(), "site", "krasnoyarsk.svg");
   if (!fs.existsSync(file)) return "";
-  return `<figure class="pmap">${fs.readFileSync(file, "utf8")}<figcaption><span>Красноярск · 56.01° N, 92.87° E</span><span>© участники OpenStreetMap</span></figcaption></figure>`;
+  // мелкие улицы из первой версии файла не показываем: из-за них анимация тормозила
+  const svg = fs.readFileSync(file, "utf8").replace(/<path class="street"[^>]*\/>/, "");
+  return `<figure class="pmap"><div class="pmap-art">${svg}</div><figcaption><span>Красноярск · 56.01° N, 92.87° E</span><span>© участники OpenStreetMap</span></figcaption></figure>`;
 }
 
 const preloader = () => {
@@ -34,10 +36,10 @@ const preloader = () => {
   const dots = ["01 UX/UI / ГОТОВ", "02 3D / ГОТОВ", "03 AI-ДИЗАЙН / ГОТОВ", "04 КОНЦЕПТ / ГОТОВ", "05 МОУШН / ГОТОВ", "06 КЕЙСЫ / ЗАГРУЖЕНЫ", "07 САЙТ / АКТИВЕН"];
   return `<div class="pre${map ? " has-map" : ""}" id="pre" aria-hidden="true">
   <div class="pre-grid">
-    <div class="pb w2 hm"><div class="pc"><p data-s>НИКИТА ИСАЕВ<br>РОССИЯ / УДАЛЁННО</p><p data-s>UX/UI / 3D / AI-ДИЗАЙН<br>ИНТЕРФЕЙСЫ / РЕНДЕРЫ / КОНЦЕПТЫ</p></div><div class="pc m"><p>Н И К И Т А&nbsp;&nbsp;И С А Е В</p><p>Привет! Это моё портфолио: интерфейсы, 3D и AI-дизайн.</p><p>НИКИТА ИСАЕВ<br>WISPLINK</p></div></div>
+    <div class="pb w2 hm"><div class="pc"><p data-s>NIKITA ISAEV<br>РОССИЯ / УДАЛЁННО</p><p data-s>UX/UI / 3D / AI-ДИЗАЙН<br>ИНТЕРФЕЙСЫ / РЕНДЕРЫ / КОНЦЕПТЫ</p></div><div class="pc m"><p>N I K I T A&nbsp;&nbsp;I S A E V</p><p>Привет! Это моё портфолио: интерфейсы, 3D и AI-дизайн.</p><p>NIKITA ISAEV<br>WISPLINK</p></div></div>
     <div class="pb"><div class="pc"><p data-s>МОДУЛЬ 01 / ПОРТФОЛИО<br>НИК: WISPLINK</p><p data-s>Интерфейсы,<br>3D и AI —<br>всё делаю сам.</p></div><div class="pst" id="preDots">${dots.map((d) => `<div><span data-s>${d}</span><i></i></div>`).join("")}</div></div>
     <div class="pb hm"><div class="pc"><p data-s>В ДИЗАЙНЕ<br>С ${person.since} ГОДА</p><p data-s>ФРИЛАНС<br>ПРОЕКТНАЯ ЗАНЯТОСТЬ</p></div><div class="pc"><p>ОТВЕЧАЮ<br>ЗА НЕСКОЛЬКО ЧАСОВ</p></div></div>
-    <div class="pb w2"><div class="pc"><p data-s>(ЗАГРУЗКА)<br>НИКИТА ИСАЕВ</p><p data-s>ПОРТФОЛИО<br>UX/UI, 3D И AI-ДИЗАЙН</p></div><b class="pn" id="preN">000</b></div>
+    <div class="pb w2"><div class="pc"><p data-s>(ЗАГРУЗКА)<br>NIKITA ISAEV</p><p data-s>ПОРТФОЛИО<br>UX/UI, 3D И AI-ДИЗАЙН</p></div><b class="pn" id="preN">000</b></div>
   </div>
   ${map || rings()}${map ? "" : rings(true)}
   <div class="pre-close"><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></div>
@@ -166,7 +168,7 @@ export function homeMain(all: Project[]) {
   return `<main id="top">
   <section class="hero wrap" aria-labelledby="h1">
     <canvas class="glass" id="glass" aria-hidden="true"></canvas>
-    <div class="mark" aria-hidden="true"><b id="markT"><span>НИКИТА</span> <span>ИСАЕВ</span></b></div>
+    <div class="mark" aria-hidden="true"><b id="markT"><span>NIKITA</span> <span>ISAEV</span></b></div>
     <div class="half hero-say" id="heroSay">
       <div><span class="lab lab-b">(${person.role} · ${person.nick})</span>
       <h1 class="big-say" id="h1">Привет, я Никита. Делаю интерфейсы, сайты и 3D. <span>А рутину отдаю AI, чтобы оставалось время на детали.</span></h1></div>

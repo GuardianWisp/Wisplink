@@ -38,11 +38,11 @@ public/          fonts, vendor (three.js), hero (3D-модели), reel (рол�
 ```
 
 Шрифт — Golos Text, лежит в `public/fonts`. Тема одна, светлая; акцент `#B8E23A` задан в `:root`
-в `site/style.css`. Буквы крупной надписи «НИКИТА ИСАЕВ» встроены в `style.css` отдельным маленьким
+в `site/style.css`. Буквы крупной надписи «NIKITA ISAEV» встроены в `style.css` отдельным маленьким
 шрифтом: если менять надпись, нужно пересобрать этот набор букв и подогнать ширину
 (`font-size` в `cqw` у `.mark b`).
 
-Главное имя на сайте — Никита Исаев; wisplink остаётся ником и адресом.
+Главное имя на сайте — Nikita Isaev (латиницей), тексты остаются на русском; wisplink остаётся ником и адресом.
 
 Карта Красноярска в прелоадере лежит в `site/krasnoyarsk.svg`. Её собирает команда
 `node scripts/krasnoyarsk-map.mjs` из данных OpenStreetMap (© участники OpenStreetMap, ODbL);

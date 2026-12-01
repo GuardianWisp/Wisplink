@@ -17,7 +17,7 @@ export function linksPage() {
   return `<!doctype html>
 <html lang="ru">
 <head>
-${headTags({ path: "/links", title: "Все ссылки — Никита Исаев", description: "Моё портфолио, CV и соцсети." })}
+${headTags({ path: "/links", title: "Все ссылки — Nikita Isaev", description: "Моё портфолио, CV и соцсети." })}
 <style>
 :root{color-scheme:light}
 body{margin:0;background:#F5F5F5;color:#434343;font:400 16px/1.5 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;display:grid;place-items:center;padding:48px 16px}

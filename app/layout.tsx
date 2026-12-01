@@ -8,7 +8,7 @@ import { siteUrl } from "@/lib/site";
  */
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Никита Исаев", template: "%s — Никита Исаев" },
+  title: { default: "Nikita Isaev", template: "%s — Nikita Isaev" },
   icons: { icon: "/favicon.svg" },
 };
 

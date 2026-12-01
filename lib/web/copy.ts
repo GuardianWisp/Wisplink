@@ -3,7 +3,8 @@
  * Проекты сюда не входят: они лежат в content/projects и редактируются в /admin.
  */
 export const person = {
-  name: "Никита Исаев",
+  name: "Nikita Isaev",
+  nameRu: "Никита Исаев",
   nick: "wisplink",
   role: "AI-дизайнер и 3D-дженералист",
   location: "Россия",
@@ -12,7 +13,7 @@ export const person = {
 };
 
 export const meta = {
-  title: "Никита Исаев — AI-дизайнер и 3D-дженералист",
+  title: "Nikita Isaev — AI-дизайнер и 3D-дженералист",
   description:
     "Привет, я Никита Исаев. Делаю интерфейсы, сайты и 3D, а рутину отдаю AI. Работаю удалённо из России.",
 };
