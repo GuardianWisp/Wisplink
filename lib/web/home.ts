@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { email } from "@/data/social";
 import type { Project } from "@/lib/projects";
 import { bio, faq, person, services, software, steps, terms } from "./copy";
@@ -6,7 +8,7 @@ import { esc, exists, roll } from "./html";
 import { cover, loopVideo } from "./media";
 import { telegram } from "./sheets";
 
-/** Знак Wisplink: огонёк с глазами, моргает при наведении. */
+/** Личный знак: огонёк с глазами, моргает при наведении. */
 export const mark =
   '<svg class="cat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.2c.3 3.9 6.9 6.6 6.9 13a7.5 7.5 0 0 1-15 0c0-3.2 1.5-5.2 3.1-6.8.1 1.8.9 2.9 2 3.4-.4-4 .7-7.2 3-9.6z" fill="currentColor"/><g class="cat-eyes"><ellipse cx="9.4" cy="14.8" rx="1.5" ry="1.9"/><ellipse cx="14.6" cy="14.8" rx="1.5" ry="1.9"/></g></svg>';
 
@@ -17,23 +19,34 @@ const rings = (right = false) => {
   return `<svg class="prad${right ? " r" : ""}" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99"/><circle r="80"/><circle class="rot" r="62"/><circle r="44"/><circle r="22"/><line x1="${100 * s}" y1="0" x2="0" y2="0"/><line x1="${100 * s}" y1="-34" x2="0" y2="0"/><line x1="${100 * s}" y1="34" x2="0" y2="0"/></svg>`;
 };
 
+/**
+ * Карта Красноярска в прелоадере. Файл собирает scripts/krasnoyarsk-map.mjs из OpenStreetMap;
+ * пока его нет, на этом месте остаются прежние круги.
+ */
+function cityMap() {
+  const file = path.join(process.cwd(), "site", "krasnoyarsk.svg");
+  if (!fs.existsSync(file)) return "";
+  return `<figure class="pmap">${fs.readFileSync(file, "utf8")}<figcaption><span>Красноярск · 56.01° N, 92.87° E</span><span>© участники OpenStreetMap</span></figcaption></figure>`;
+}
+
 const preloader = () => {
+  const map = cityMap();
   const dots = ["01 UX/UI / ГОТОВ", "02 3D / ГОТОВ", "03 AI-ДИЗАЙН / ГОТОВ", "04 КОНЦЕПТ / ГОТОВ", "05 МОУШН / ГОТОВ", "06 КЕЙСЫ / ЗАГРУЖЕНЫ", "07 САЙТ / АКТИВЕН"];
-  return `<div class="pre" id="pre" aria-hidden="true">
+  return `<div class="pre${map ? " has-map" : ""}" id="pre" aria-hidden="true">
   <div class="pre-grid">
-    <div class="pb w2 hm"><div class="pc"><p data-s>НИКИТА ИСАЕВ<br>РОССИЯ / УДАЛЁННО</p><p data-s>UX/UI / 3D / AI-ДИЗАЙН<br>ИНТЕРФЕЙСЫ / РЕНДЕРЫ / КОНЦЕПТЫ</p></div><div class="pc m"><p>W I S P L I N K</p><p>Привет! Это моё портфолио: интерфейсы, 3D и AI-дизайн.</p><p>WISP LINK WIS PLINK<br>Схема WISPLINK</p></div></div>
-    <div class="pb"><div class="pc"><p data-s>МОДУЛЬ 01 / ПОРТФОЛИО<br>ID: WISPLINK–01</p><p data-s>Интерфейсы,<br>3D и AI —<br>всё делаю сам.</p></div><div class="pst" id="preDots">${dots.map((d) => `<div><span data-s>${d}</span><i></i></div>`).join("")}</div></div>
+    <div class="pb w2 hm"><div class="pc"><p data-s>НИКИТА ИСАЕВ<br>РОССИЯ / УДАЛЁННО</p><p data-s>UX/UI / 3D / AI-ДИЗАЙН<br>ИНТЕРФЕЙСЫ / РЕНДЕРЫ / КОНЦЕПТЫ</p></div><div class="pc m"><p>Н И К И Т А&nbsp;&nbsp;И С А Е В</p><p>Привет! Это моё портфолио: интерфейсы, 3D и AI-дизайн.</p><p>НИКИТА ИСАЕВ<br>WISPLINK</p></div></div>
+    <div class="pb"><div class="pc"><p data-s>МОДУЛЬ 01 / ПОРТФОЛИО<br>НИК: WISPLINK</p><p data-s>Интерфейсы,<br>3D и AI —<br>всё делаю сам.</p></div><div class="pst" id="preDots">${dots.map((d) => `<div><span data-s>${d}</span><i></i></div>`).join("")}</div></div>
     <div class="pb hm"><div class="pc"><p data-s>В ДИЗАЙНЕ<br>С ${person.since} ГОДА</p><p data-s>ФРИЛАНС<br>ПРОЕКТНАЯ ЗАНЯТОСТЬ</p></div><div class="pc"><p>ОТВЕЧАЮ<br>ЗА НЕСКОЛЬКО ЧАСОВ</p></div></div>
-    <div class="pb w2"><div class="pc"><p data-s>(ЗАГРУЗКА)<br>WISP → LINK</p><p data-s>ПОРТФОЛИО<br>UX/UI, 3D И AI-ДИЗАЙН</p></div><b class="pn" id="preN">000</b></div>
+    <div class="pb w2"><div class="pc"><p data-s>(ЗАГРУЗКА)<br>НИКИТА ИСАЕВ</p><p data-s>ПОРТФОЛИО<br>UX/UI, 3D И AI-ДИЗАЙН</p></div><b class="pn" id="preN">000</b></div>
   </div>
-  ${rings()}${rings(true)}
+  ${map || rings()}${map ? "" : rings(true)}
   <div class="pre-close"><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></div>
-  <div class="pre-logo"><b>${person.brand}</b></div>
+  <div class="pre-logo"><b>${person.name}</b></div>
 </div>`;
 };
 
 const chrome = () => `<header class="top">
-  <a class="logo" href="/" aria-label="${person.brand} — на главную">${mark}${person.brand}</a>
+  <a class="logo" href="/" aria-label="${person.name} — на главную">${mark}${person.name}</a>
 </header>
 <button class="mbtn" id="mbtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <div class="scrim" id="scrim"></div>
@@ -41,7 +54,7 @@ const chrome = () => `<header class="top">
   <div class="m-top"><span>(Меню)</span><span>${person.location} · ${person.remote}</span></div>
   <nav class="m-nav" aria-label="Разделы">${menuItems.map(([href, label], i) => `<a class="mi" href="${href}"><span class="mi-n">0${i + 1}</span><span class="mi-t">${label}</span><span class="mi-a" aria-hidden="true">→</span></a>`).join("")}</nav>
   <a class="pill m-cta" href="#contact"><span class="t">Написать мне</span><span class="a" aria-hidden="true">→</span><small>Расскажите, что нужно и куда вам ответить</small></a>
-  <div class="m-foot"><a href="${esc(telegram)}" target="_blank" rel="noopener">${roll("Telegram ↗")}</a><span class="m-egg">WISP ↔ LINK</span></div>
+  <div class="m-foot"><a href="${esc(telegram)}" target="_blank" rel="noopener">${roll("Telegram ↗")}</a><span class="m-egg">${person.nick}</span></div>
 </aside>`;
 
 const chips = (items: string[]) => `<ul class="chips">${items.map((c) => `<li>${c}</li>`).join("")}</ul>`;
@@ -153,9 +166,9 @@ export function homeMain(all: Project[]) {
   return `<main id="top">
   <section class="hero wrap" aria-labelledby="h1">
     <canvas class="glass" id="glass" aria-hidden="true"></canvas>
-    <div class="mark" aria-hidden="true"><b id="markT">${person.brand}</b></div>
+    <div class="mark" aria-hidden="true"><b id="markT"><span>НИКИТА</span> <span>ИСАЕВ</span></b></div>
     <div class="half hero-say" id="heroSay">
-      <div><span class="lab lab-b">(${person.name} · ${person.role})</span>
+      <div><span class="lab lab-b">(${person.role} · ${person.nick})</span>
       <h1 class="big-say" id="h1">Привет, я Никита. Делаю интерфейсы, сайты и 3D. <span>А рутину отдаю AI, чтобы оставалось время на детали.</span></h1></div>
       <div class="r cta"><a class="pill" href="#contact">Написать мне</a><a class="pill ghost" href="#works">Посмотреть работы</a></div>
     </div>
@@ -220,7 +233,7 @@ export function homeMain(all: Project[]) {
     <div class="half"><span class="lab" id="fqT">(Часто спрашивают)</span><div class="r faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div>
   </section>
 
-  <section class="fin wrap" aria-label="${person.brand}">
+  <section class="fin wrap" aria-label="${person.name}">
     <p id="fin">Есть идея? <span class="dim">Напишите мне.</span></p>
   </section>
 
@@ -254,4 +267,4 @@ export function homeMain(all: Project[]) {
 export const homeTop = () => `${preloader()}\n<div id="pv" aria-hidden="true"></div>\n\n${chrome()}`;
 
 export const homeFooter = () =>
-  `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${person.brand}</span><span class="sec">Сделано Никитой · <a href="/links">Все мои ссылки</a></span><a href="#top">${roll("(Наверх)")}</a></footer>`;
+  `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${person.name}</span><span class="sec">Сделано Никитой · <a href="/links">Все мои ссылки</a></span><a href="#top">${roll("(Наверх)")}</a></footer>`;

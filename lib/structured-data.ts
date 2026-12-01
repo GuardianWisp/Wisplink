@@ -20,7 +20,8 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Wisplink",
+    name: "Никита Исаев",
+    alternateName: "Wisplink",
     url: siteUrl,
   };
 }

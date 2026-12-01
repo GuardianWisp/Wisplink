@@ -7,13 +7,13 @@ export const contentType = "image/png";
 
 export default async function Image({ params }: { params: { slug: string } }) {
   const project = getProject(params.slug);
-  const title = project?.title ?? "Wisplink";
+  const title = project?.title ?? "Никита Исаев";
   const eyebrow = project?.category ?? "Проект";
   const meta = project
     ? project.work || [project.client, project.year].filter(Boolean).join(" · ")
     : undefined;
 
-  const fonts = await loadOgFonts(`Wisplink${eyebrow}${title}${meta ?? ""}`);
+  const fonts = await loadOgFonts(`Никита Исаев${eyebrow}${title}${meta ?? ""}`);
 
   return new ImageResponse(
     <OgCard eyebrow={eyebrow} title={title} meta={meta} />,

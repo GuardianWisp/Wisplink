@@ -4,7 +4,7 @@
  */
 export const person = {
   name: "Никита Исаев",
-  brand: "WISPLINK",
+  nick: "wisplink",
   role: "AI-дизайнер и 3D-дженералист",
   location: "Россия",
   remote: "удалённо",
@@ -12,7 +12,7 @@ export const person = {
 };
 
 export const meta = {
-  title: "Wisplink — Никита Исаев, AI-дизайнер и 3D-дженералист",
+  title: "Никита Исаев — AI-дизайнер и 3D-дженералист",
   description:
     "Привет, я Никита Исаев. Делаю интерфейсы, сайты и 3D, а рутину отдаю AI. Работаю удалённо из России.",
 };

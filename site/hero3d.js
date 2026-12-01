@@ -114,19 +114,23 @@ function drawMark(){
   mark.appendChild(probe); const base=probe.getBoundingClientRect().top; probe.remove();
   const b=mark.getBoundingClientRect(), fs=parseFloat(cs.fontSize), ls=parseFloat(cs.letterSpacing)||0;
   tx.fillStyle=cs.color; tx.font=cs.fontWeight+' '+fs*k+'px '+cs.fontFamily; tx.textBaseline='alphabetic';
-  let x=(b.left-r.left)*k; const y=(base-r.top)*k;
-  /* each letter where the page put it (kerning and spacing included), so the copy lands exactly on the HTML wordmark
-     in every browser; canvas letterSpacing and its own kerning differ between engines and made the letters jump */
-  const tn=mark.firstChild, rg=document.createRange();
-  if(tn&&tn.nodeType===3){ if('letterSpacing' in tx) tx.letterSpacing='0px';
-    for(let i=0;i<tn.length;i++){ rg.setStart(tn,i); rg.setEnd(tn,i+1); tx.fillText(tn.data[i],(rg.getBoundingClientRect().left-r.left)*k,y); } }
-  else tx.fillText(mark.textContent,x,y);
+  /* each letter where the page put it (kerning, spacing and line breaks included), so the copy lands exactly on the HTML
+     wordmark in every browser; canvas letterSpacing and its own kerning differ between engines and made the letters jump */
+  const rg=document.createRange(), walk=document.createTreeWalker(mark,NodeFilter.SHOW_TEXT), chars=[];
+  for(let tn;(tn=walk.nextNode());) for(let i=0;i<tn.length;i++){ if(!tn.data[i].trim()) continue; rg.setStart(tn,i); rg.setEnd(tn,i+1);
+    const q=rg.getBoundingClientRect(); if(q.width) chars.push({c:tn.data[i],x:q.left,top:q.top}); }
+  if(!chars.length) return;
+  const drop=base-chars[chars.length-1].top;   /* from the top of a letter's box to its baseline */
+  const lines=new Set(chars.map(q=>Math.round(q.top))).size;
+  const draw=(g,dy)=>chars.forEach(q=>g.fillText(q.c,(q.x-r.left)*k,(q.top+drop-r.top)*k+dy));
+  if('letterSpacing' in tx) tx.letterSpacing='0px';
+  draw(tx,0);
   tex.needsUpdate=true;
   ghost.visible=W<700;
   if(ghost.visible){ if(gc.width!==tc.width||gc.height!==tc.height){ gc.width=tc.width; gc.height=tc.height; gtex.dispose(); }
     gx.clearRect(0,0,gc.width,gc.height); gx.fillStyle=cs.color; gx.font=tx.font; gx.textBaseline='alphabetic'; if('letterSpacing' in gx) gx.letterSpacing='0px';
-    const lh=fs*.8*k, xs=[]; if(tn&&tn.nodeType===3) for(let i=0;i<tn.length;i++){ rg.setStart(tn,i); rg.setEnd(tn,i+1); xs.push((rg.getBoundingClientRect().left-r.left)*k); }
-    for(const n of [-3,-2,-1,1,2,3]) xs.forEach((cx,i)=>gx.fillText(tn.data[i],cx,y+n*lh));
+    const lh=fs*.8*k*lines;
+    for(const n of (lines>1?[-2,-1,1,2]:[-3,-2,-1,1,2,3])) draw(gx,n*lh);
     gtex.needsUpdate=true; }
   cy=H/2-((b.top+b.bottom)/2-r.top);
 }

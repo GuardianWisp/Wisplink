@@ -17,7 +17,7 @@ export function linksPage() {
   return `<!doctype html>
 <html lang="ru">
 <head>
-${headTags({ path: "/links", title: "Все ссылки — Wisplink", description: "Моё портфолио, CV и соцсети." })}
+${headTags({ path: "/links", title: "Все ссылки — Никита Исаев", description: "Моё портфолио, CV и соцсети." })}
 <style>
 :root{color-scheme:light}
 body{margin:0;background:#F5F5F5;color:#434343;font:400 16px/1.5 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;display:grid;place-items:center;padding:48px 16px}
@@ -34,7 +34,7 @@ ${analytics()}
 </head>
 <body>
 <main>
-<a class="logo" href="/">${mark}${person.brand}</a>
+<a class="logo" href="/">${mark}${person.name}</a>
 <img src="/images/portrait.webp" alt="${esc(person.name)}" width="112" height="112">
 <h1>${esc(person.name)}</h1>
 <p>${esc(person.role)}</p>
