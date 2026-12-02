@@ -196,8 +196,17 @@ npm run dev
 ```
 
 **Переменные окружения** (только имена, шаблон — `.env.example`): `NEXT_PUBLIC_SITE_URL`,
-`OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`. Значения лежат в Vercel → Project → Settings →
+`OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Значения лежат в Vercel → Project → Settings →
 Environment Variables. Для локального запуска их можно не задавать: без них не работает только вход в `/admin`.
+
+**Заявки в Telegram.** Форма отправляет данные на `app/api/lead`, а тот передаёт их боту. Нужны две переменные в Vercel
+(после добавления сделайте Redeploy): `TELEGRAM_BOT_TOKEN` (выдаёт @BotFather) и `TELEGRAM_CHAT_ID` (номер вашего чата
+с ботом: напишите боту любое сообщение и откройте `https://api.telegram.org/bot<токен>/getUpdates`, нужное число лежит в
+`message.chat.id`). Пока переменных нет или Telegram не отвечает, форма открывает посетителю готовое письмо. Не больше
+5 заявок за 10 минут с одного адреса.
+
+**Блок «Сейчас»** на странице «Обо мне» редактируется в админке: «Обо мне: фото и «Сейчас»». Лежит в `content/home.json`
+(поля `now` и `nowDate`); пока он пуст, показывается текст из `nowDefaults` в `lib/web/copy.ts`.
 
 **Деплой:** Vercel, автоматически при каждом `git push` в `main` (https://wisplink.vercel.app;
 TODO: уточнить у Никиты, подключён ли свой домен). Каждый pull request получает свой preview-адрес.

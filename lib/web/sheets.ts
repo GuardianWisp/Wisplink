@@ -1,7 +1,7 @@
 import { social, email } from "@/data/social";
 import type { Project } from "@/lib/projects";
 import { getHomeSettings } from "@/lib/home";
-import { assetItems, assets, type Asset, bio, experience, services, skills, software, terms, person } from "./copy";
+import { assetItems, assets, nowDefaults, type Asset, bio, experience, services, skills, software, terms, person } from "./copy";
 import { filterLabels, isSoon, kind, statusOf, tags } from "./case";
 import { esc, exists, two } from "./html";
 import { thumb } from "./media";
@@ -49,9 +49,14 @@ export function aboutSheet(all: Project[]) {
     settings.image && exists(settings.image)
       ? { src: settings.image, alt: settings.alt || person.name }
       : { src: "/images/portrait.webp", alt: person.name };
+  const items = (settings.now ?? []).filter((n) => n.label?.trim() && n.text?.trim());
+  const now = items.length ? items.map((n) => ({ label: n.label!, text: n.text! })) : nowDefaults;
+  const date = settings.nowDate && /^\d{4}-\d{2}-\d{2}/.test(settings.nowDate) ? new Date(settings.nowDate.slice(0, 10) + "T12:00:00") : null;
+  const when = date && !Number.isNaN(date.getTime()) ? ` · ${date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}` : "";
   return (
     hero("Обо мне", esc(person.name), bio[0]!) +
     `<div class="ab-photo"><img src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"></div>` +
+    `<section class="st-sec"><span class="lab"><i class="now-dot" aria-hidden="true"></i>(Сейчас${when})</span><div class="cn-list">${now.map((n) => `<div class="cn-row"><small>(${esc(n.label)})</small><span>${esc(n.text)}</span></div>`).join("")}</div></section>` +
     `<section class="st-sec"><span class="lab">(В цифрах)</span><div class="st-nums"><div><b>${person.since}</b><small>с этого года занимаюсь дизайном и 3D</small></div><div><b>${all.filter((p) => !isSoon(p)).length}</b><small>работ в портфолио, все можно открыть</small></div><div><b>${services.length}</b><small>направления: 3D, UX/UI, AI-дизайн и концепты</small></div></div></section>` +
     `<section class="st-sec"><span class="lab">(Мой путь)</span><div class="ab-text">${bio.slice(1).map((t) => `<p class="cs-txt">${t}</p>`).join("")}</div></section>` +
     `<section class="st-sec"><span class="lab">(Что я делаю)</span><div class="st-do">${services.map((s) => `<a href="/work"><span class="nm">${s.title}</span><span class="ar" aria-hidden="true">→</span><small>${s.description}</small></a>`).join("")}</div></section>` +

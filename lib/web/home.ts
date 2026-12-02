@@ -258,7 +258,8 @@ export function homeMain(all: Project[]) {
           .map((o, i) => `<label class="opt"><input type="checkbox" id="o${i + 1}"><span>${o}</span></label>`)
           .join("")}</fieldset>
         <div class="f"><label for="fMsg">Расскажите о задаче</label><textarea id="fMsg" rows="3"></textarea></div>
-        <div class="sendrow"><button class="pill" type="submit">Отправить письмом</button><a class="pill ghost" href="${esc(telegram)}" target="_blank" rel="noopener">Telegram ↗</a></div>
+        <input class="hp" id="fSite" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="sendrow"><button class="pill" type="submit">Отправить</button><a class="pill ghost" href="${esc(telegram)}" target="_blank" rel="noopener">Telegram ↗</a></div>
         <p class="fst" id="fst" role="status"></p>
       </form>
     </div>

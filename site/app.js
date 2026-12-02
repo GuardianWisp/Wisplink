@@ -386,15 +386,23 @@ io.observe(sec);
 if(still){ run=true; requestAnimationFrame(frame); tabs.forEach((t,i)=>t.addEventListener('click',()=>{ run=true; requestAnimationFrame(frame); })); }
 })();
 
-/* form: there is no mail server behind the site, so the form opens a ready letter in the visitor's mail app */
+/* form: the request goes to /api/lead, which passes it to my Telegram. Where that isn't set up, or fails, the form
+   falls back to opening a ready letter in the visitor's mail app, so a request is never lost */
 $('#fVia').addEventListener('change',e=>{ $('#fContact').placeholder=e.target.value==='Почта'?'name@mail.ru':'@username'; });
-$('#form').addEventListener('submit',e=>{ e.preventDefault(); const f=e.target, st=$('#fst');
+$('#form').addEventListener('submit',e=>{ e.preventDefault(); const f=e.target, st=$('#fst'), btn=$('button[type=submit]',f);
   const name=$('#fName').value.trim(), contact=$('#fContact').value.trim();
   if(!name||!contact){ st.className='fst err'; st.textContent='Напишите, как вас зовут и куда ответить.'; return; }
-  const needs=$$('.opts input:checked',f).map(i=>i.nextElementSibling.textContent).join(', '), link=$('#fLink').value.trim(), msg=$('#fMsg').value.trim();
-  const body=['Имя: '+name,$('#fVia').value+': '+contact,needs&&'Нужно: '+needs,link&&'Ссылка: '+link,msg&&'\n'+msg].filter(Boolean).join('\n');
-  location.href='mailto:'+f.dataset.email+'?subject='+encodeURIComponent('Проект: '+(needs||'новая задача'))+'&body='+encodeURIComponent(body);
-  st.className='fst'; st.textContent='Откроется ваша почта с готовым письмом. Если не открылась, напишите в Telegram.'; });
+  const needs=$$('.opts input:checked',f).map(i=>i.nextElementSibling.textContent).join(', '), link=$('#fLink').value.trim(), msg=$('#fMsg').value.trim(), via=$('#fVia').value;
+  const letter=()=>{ const body=['Имя: '+name,via+': '+contact,needs&&'Нужно: '+needs,link&&'Ссылка: '+link,msg&&'\n'+msg].filter(Boolean).join('\n');
+    location.href='mailto:'+f.dataset.email+'?subject='+encodeURIComponent('Проект: '+(needs||'новая задача'))+'&body='+encodeURIComponent(body);
+    st.className='fst'; st.textContent='Откроется ваша почта с готовым письмом. Если не открылась, напишите в Telegram.'; };
+  if(btn.disabled) return; btn.disabled=true; st.className='fst'; st.textContent='Отправляю…';
+  fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,via,contact,link,needs,msg,site:$('#fSite').value})})
+    .then(r=>r.json().catch(()=>({})).then(j=>({r,j})))
+    .then(({r,j})=>{ if(r.ok&&j.ok){ st.className='fst'; st.textContent='Заявка отправлена. Отвечу в течение нескольких часов.'; f.reset(); return; }
+      if(r.status===400||r.status===429){ st.className='fst err'; st.textContent=j.error||'Не получилось отправить.'; return; }
+      letter(); })
+    .catch(letter).finally(()=>{ btn.disabled=false; }); });
 
 /* reel: portfolio visuals, two rows drifting apart with the scroll */
 const REEL=[

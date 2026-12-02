@@ -6,6 +6,10 @@ const filePath = path.join(process.cwd(), "content/home.json");
 export type HomeSettings = {
   image?: string;
   alt?: string;
+  /** Блок «Сейчас» на странице «Обо мне»: пары «подпись и текст». Пустой список — стандартный текст. */
+  now?: { label?: string; text?: string }[];
+  /** Дата последнего обновления блока «Сейчас», ГГГГ-ММ-ДД. */
+  nowDate?: string;
 };
 
 /** Homepage hero image, set via the CMS "Главная страница" singleton — empty until uploaded. */

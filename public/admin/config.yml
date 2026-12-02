@@ -10,7 +10,7 @@ public_folder: "/images/uploads"
 
 collections:
   - name: "home"
-    label: "Обо мне: фото"
+    label: "Обо мне: фото и «Сейчас»"
     files:
       - name: "hero"
         label: "Фото на странице «Обо мне»"
@@ -18,6 +18,15 @@ collections:
         fields:
           - { label: "Фото", name: "image", widget: "image", required: false, hint: "Показывается на странице «Обо мне». Если поле пустое, используется стандартный портрет." }
           - { label: "Alt-текст изображения", name: "alt", widget: "string", required: false }
+          - label: "Сейчас"
+            name: "now"
+            widget: "list"
+            required: false
+            hint: "Строки блока «Сейчас» на странице «Обо мне». Пусто — показывается стандартный текст."
+            fields:
+              - { label: "Подпись", name: "label", widget: "string", hint: "Например: Делаю, Изучаю, Слушаю" }
+              - { label: "Текст", name: "text", widget: "string" }
+          - { label: "Дата обновления «Сейчас»", name: "nowDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Показывается рядом с заголовком блока. Обновляйте вместе с текстом." }
 
   - name: "projects"
     label: "Проекты"
