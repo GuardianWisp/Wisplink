@@ -42,7 +42,7 @@ const preloader = () => {
     <div class="pb w2"><div class="pc"><p data-s>(ЗАГРУЗКА)<br>NIKITA ISAEV</p><p data-s>ПОРТФОЛИО<br>UX/UI, 3D И AI-ДИЗАЙН</p></div><b class="pn" id="preN">000</b></div>
   </div>
   ${map || rings()}${map ? "" : rings(true)}
-  <div class="pre-close"><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></div>
+  <canvas class="pre-mesh"></canvas>
   <div class="pre-logo"><b>${person.name}</b></div>
 </div>`;
 };

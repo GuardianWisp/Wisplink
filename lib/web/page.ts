@@ -122,6 +122,7 @@ ${homeMain(all)}
 ${homeFooter()}
 ${templates}
 <script>${read("pmap.js")}</script>
+<script>${read("pmesh.js")}</script>
 <script>${read("app.js")}</script>
 <script type="module">${read("hero3d.js")}</script>
 </body>
