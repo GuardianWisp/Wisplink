@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllProjects } from "@/lib/projects";
+import { assetItems } from "@/lib/web/copy";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,5 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const assetRoutes = assetItems.map((asset) => ({
+    url: `${siteUrl}/assets/${asset.slug}`,
+    lastModified: new Date(),
+  }));
+
+  return [...staticRoutes, ...assetRoutes, ...projectRoutes];
 }

@@ -3,11 +3,11 @@ import path from "path";
 import { getAllProjects, getProject, type Project } from "@/lib/projects";
 import { siteUrl } from "@/lib/site";
 import { personJsonLd, projectJsonLd, websiteJsonLd } from "@/lib/structured-data";
-import { meta } from "./copy";
+import { assetItems, meta } from "./copy";
 import { caseCount, caseSheet } from "./case";
-import { esc, exists } from "./html";
+import { esc, exists, two } from "./html";
 import { homeFooter, homeMain, homeTop } from "./home";
-import { aboutSheet, assetsSheet, contactSheet, worksSheet } from "./sheets";
+import { aboutSheet, assetSheet, assetsSheet, contactSheet, worksSheet } from "./sheets";
 
 /*
  * Сайт — одна HTML-страница: макет лежит в /site (стили и скрипты), разметка собирается здесь.
@@ -63,6 +63,14 @@ function sheets(all: Project[]): Sheet[] {
     { path: "/about", title: "Обо мне — Nikita Isaev", description: meta.description, cnt: "Обо мне", back: home, body: aboutSheet(all) },
     { path: "/contact", title: "Контакты — Nikita Isaev", description: "Мой Telegram, почта и соцсети. Работаю удалённо из России.", cnt: "Контакты", back: home, body: contactSheet() },
     { path: "/assets", title: "Ассеты — Nikita Isaev", description: "Моя будущая библиотека бесплатных 3D-ассетов.", cnt: "Ассеты", back: home, body: assetsSheet() },
+    ...assetItems.map((a, i): Sheet => ({
+      path: `/assets/${a.slug}`,
+      title: `${a.title} — Nikita Isaev`,
+      description: a.lead,
+      cnt: `Ассет ${two(i + 1)} / ${two(assetItems.length)}`,
+      back: "← Все ассеты",
+      body: assetSheet(a, i, assetItems.length),
+    })),
     ...all.map((p): Sheet => {
       const project = getProject(p.slug)!;
       return {

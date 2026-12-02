@@ -4,6 +4,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SHEETS=new Map($$('template[data-path]').map(t=>[t.dataset.path,t]));
+/* a case or an asset: one step deeper than its list page */
+const isItem=p=>/^\/(work|assets)\//.test(p);
 const pathOf=h=>String(h).split(/[?#]/)[0].replace(/(.)\/$/,'$1');
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -24,10 +26,10 @@ $('#scrim').addEventListener('click',()=>setMenu(false));
 addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(root.classList.contains('m-open')){ setMenu(false); mbtn.focus(); } else if(caseEl.classList.contains('open')) toList(true); });
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"],a[href^="/"]'); if(!a||a.target||a.hasAttribute('download')||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; const h=a.getAttribute('href');
   if(h.startsWith('/')){ const p=pathOf(h); if(p!=='/'&&!SHEETS.has(p)) return;   /* a real page (links, CV): let the browser go there */
-    e.preventDefault(); if(a.closest('.wrow,.wk')) caseFrom=a; if(root.classList.contains('m-open')) setMenu(false);
+    e.preventDefault(); if(a.closest('.wrow,.wk,.as-item')) caseFrom=a; if(root.classList.contains('m-open')) setMenu(false);
     if(p==='/'){ if(caseEl.classList.contains('open')) toList(); else scrollTo({top:0,behavior:reduce?'auto':'smooth'}); return; }
     /* a case opened from the works page is a new step, so «back» returns to the works page; other sheet-to-sheet moves replace */
-    const open=caseEl.classList.contains('open')&&!(sheetPage&&p.startsWith('/work/'));
+    const open=caseEl.classList.contains('open')&&!(sheetPage&&isItem(p));
     /* same page, no reload: the sheet slides over the site while the address changes */
     if(open) history.replaceState(history.state,'',h); else history.pushState({wlSheet:1},'',h);
     route(); return; }
@@ -202,7 +204,7 @@ function showSheet(){ pv.classList.remove('on'); pvOn=false;
   setTimeout(()=>$('#caseBack').focus({preventScroll:true}),60); }
 const markMenu=p=>$$('.mi').forEach(m=>m.classList.toggle('cur',m.getAttribute('href')===p));
 function openSheet(p){ const t=SHEETS.get(p); if(!t) return false;
-  caseBody.innerHTML=t.innerHTML; $('#caseCnt').textContent=t.dataset.cnt; $('#caseBack').textContent=t.dataset.back; sheetPage=!p.startsWith('/work/');
+  caseBody.innerHTML=t.innerHTML; $('#caseCnt').textContent=t.dataset.cnt; $('#caseBack').textContent=t.dataset.back; sheetPage=!isItem(p);
   wireSheet(); markMenu(p); document.title=t.dataset.title; showSheet(); return true; }
 function closeCase(){ if(!caseEl.classList.contains('open')) return; caseEl.classList.remove('open'); sheetPage=false; $$('.mi').forEach(m=>m.classList.remove('cur')); caseBody.querySelectorAll('video').forEach(v=>v.pause()); setTimeout(wake,0); caseEl.setAttribute('inert',''); lock(false); document.title=baseTitle; if(caseFrom){ caseFrom.focus({preventScroll:true}); caseFrom=null; } }
 /* back = the browser's back when we opened the sheet ourselves, so the history stays clean */
@@ -211,7 +213,7 @@ function toList(back){ if(back&&history.state&&history.state.wlSheet){ history.b
 function route(){ if(!openSheet(pathOf(location.pathname))) closeCase(); }
 /* back: from a page to the homepage; from a case to wherever it was opened from, or to the works page */
 $('#caseBack').addEventListener('click',()=>{ if(sheetPage||(history.state&&history.state.wlSheet)){ toList(true); return; }
-  history.replaceState(null,'','/work'); openSheet('/work'); });
+  const up=/^\/assets\//.test(location.pathname)?'/assets':'/work'; history.replaceState(null,'',up); openSheet(up); });
 /* works page: filters, and the sequences play while the pointer is on their card */
 caseBody.addEventListener('click',e=>{ const b=e.target.closest('.wk-f button'); if(!b) return; pressGroup(b.parentElement,b); const t=b.dataset.t;
   $$('.wk',caseBody).forEach(c=>c.hidden=!(t==='all'||c.dataset.t.split(' ').includes(t))); });
@@ -220,7 +222,7 @@ if(fine&&!reduce){ caseBody.addEventListener('pointerover',e=>{ const c=e.target
   caseBody.addEventListener('pointerout',e=>{ const c=e.target.closest('.wk'); if(!c||c.contains(e.relatedTarget)) return; const v=c.querySelector('video[data-src]'); if(v){ v.pause(); c.classList.remove('play'); } }); }
 addEventListener('popstate',route);
 /* a page opened directly arrives with its sheet already in the HTML: only wire it up */
-{ const p=pathOf(location.pathname); if(caseEl.classList.contains('open')){ sheetPage=!p.startsWith('/work/'); lock(true); markMenu(p); wireSheet(); } }
+{ const p=pathOf(location.pathname); if(caseEl.classList.contains('open')){ sheetPage=!isItem(p); lock(true); markMenu(p); wireSheet(); } }
 
 /* chapter titles drift with scroll; widths measured once, visibility from an observer */
 const ticks=$$('.tick'); let lastY=scrollY, vel=0;

@@ -1,7 +1,7 @@
 import { social, email } from "@/data/social";
 import type { Project } from "@/lib/projects";
 import { getHomeSettings } from "@/lib/home";
-import { assets, bio, experience, services, skills, software, terms, person } from "./copy";
+import { assetItems, assets, type Asset, bio, experience, services, skills, software, terms, person } from "./copy";
 import { filterLabels, isSoon, kind, statusOf, tags } from "./case";
 import { esc, exists, two } from "./html";
 import { thumb } from "./media";
@@ -82,11 +82,33 @@ export function contactSheet() {
   );
 }
 
+/** Заглушка вместо превью модели: рисунок из граней, пока нет настоящих рендеров. */
+export const assetArt = `<svg class="as-art" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="asg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient></defs><g stroke="#111" stroke-width=".8" stroke-linejoin="round"><path d="M100 22 164 58 164 134 100 170 36 134 36 58Z" fill="url(#asg)"/><path d="M100 22 164 58 100 94 36 58Z" fill="#f2f2f2"/><path d="M36 58 100 94 100 170 36 134Z" fill="#d9d9d9"/><path d="M164 58 164 134 100 170 100 94Z" fill="#bdbdbd"/><path d="M100 94 132 76 132 112 100 130Z" fill="#B8E23A" opacity=".9"/></g></svg>`;
+
 export function assetsSheet() {
+  const slots = Math.max(0, 4 - assetItems.length);
   return (
-    hero("Скоро", "Ассеты", assets.note, assets.soon) +
-    `<section class="cs-sec"><div class="as-grid">${[1, 2, 3, 4].map((n) => `<div class="as-slot"><span class="lab">(Слот ${two(n)})</span><b>Скоро</b></div>`).join("")}</div></section>` +
+    hero("Библиотека", "Ассеты", assets.note, assets.soon) +
+    `<section class="cs-sec"><div class="as-grid">${assetItems
+      .map(
+        (a, i) =>
+          `<a class="as-slot as-item" href="/assets/${esc(a.slug)}"><span class="lab">(${two(i + 1)} · ${a.demo ? "Демо" : esc(a.kind)})</span>${assetArt}<b>${esc(a.title)}<i aria-hidden="true">→</i></b></a>`
+      )
+      .join("")}${Array.from({ length: slots }, (_, n) => `<div class="as-slot"><span class="lab">(Слот ${two(assetItems.length + n + 1)})</span><b>Скоро</b></div>`).join("")}</div></section>` +
     `<section class="cs-cta"><p class="big-say">А пока посмотрите мои работы.</p><div class="cta"><a class="pill" href="/work">Все работы</a></div></section>` +
     nextLink("Дальше", "/about", "Обо мне")
+  );
+}
+
+export function assetSheet(a: Asset, index: number, total: number) {
+  return (
+    hero(`${a.kind} · ${two(index + 1)} из ${two(total)}`, esc(a.title), esc(a.lead), a.demo ? "Это демо-страница: так будет выглядеть ассет, когда он выйдет." : "") +
+    `<section class="cs-sec"><div class="stage sq wide as-stage"><span class="cap">(${a.demo ? "Заглушка вместо рендера" : "Превью"})</span>${assetArt}</div></section>` +
+    `<section class="cs-sec"><span class="lab lab-b">(Что внутри)</span><ul class="chips">${a.includes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` +
+    `<section class="cs-sec"><span class="lab lab-b">(Характеристики)</span><dl class="as-specs">${a.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>` +
+    `<section class="cs-cta"><p class="big-say">${a.demo ? "Файлов пока нет. Хотите узнать, когда они появятся?" : "Хотите использовать ассет в проекте?"}</p><div class="cta">${
+      a.demo ? `<span class="pill ghost as-off" aria-disabled="true">Скачать · скоро</span>` : ""
+    }<a class="pill" href="#contact">Написать мне</a></div></section>` +
+    nextLink("Назад", "/assets", "Все ассеты")
   );
 }

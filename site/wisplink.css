@@ -35,11 +35,23 @@
 @media (max-width:860px){.ab-photo{grid-template-columns:1fr}.ab-photo img{grid-column:1}}
 .ab-text{display:grid;gap:24px}
 .st-who span{padding:12px 18px;border-radius:999px;background:#fff;font-size:15px;color:var(--blk)}
-.as-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.as-slot{display:grid;align-content:space-between;gap:24px;aspect-ratio:1;padding:20px;border-radius:16px;background:var(--card)}
+.as-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.as-slot{display:grid;min-width:0;overflow:hidden;align-content:space-between;gap:24px;aspect-ratio:1;padding:20px;border-radius:16px;background:var(--card)}
 .as-slot .lab{color:var(--mute)}
+.as-item{position:relative;transition:background .3s}
+.as-item:hover,.as-item:focus-visible{background:#e4e4e4}
+.as-slot.as-item b{display:flex;justify-content:space-between;gap:12px;color:var(--blk)}
+.as-item b i{font-style:normal;transition:transform .4s var(--ease)}
+.as-item:hover b i{transform:translateX(6px)}
+.as-item .as-art{position:absolute;left:50%;top:50%;width:min(46%,130px);height:auto;aspect-ratio:1;transform:translate(-50%,-56%);transition:transform .5s var(--ease,ease)}
+.as-item:hover .as-art{transform:translate(-50%,-60%) rotate(-4deg)}
+.as-stage .as-art{position:absolute;inset:0;margin:auto;width:min(46%,420px);height:auto}
+.as-specs{display:grid;margin-top:28px;border-top:1px solid var(--line)}
+.as-specs div{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.as-specs dt{color:var(--mute)}.as-specs dd{margin:0;color:var(--blk)}
+.as-off{opacity:.55;cursor:default;pointer-events:none}
 .as-slot b{font-weight:400;font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.03em;color:var(--mute)}
-@media (max-width:860px){.as-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.as-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.as-specs div{grid-template-columns:1fr}.as-item .as-art,.as-item:hover .as-art{left:auto;right:12px;top:38px;width:34%;transform:none}.as-stage .as-art{width:62%}}
 
 /* демо 03 на узком экране: четыре этапа в одну строку, чтобы не налезать на чат */
 @media (max-width:560px){.flow{left:8px;right:8px;gap:4px;font-size:11px;flex-wrap:nowrap}.flow span{padding:4px 7px}.flow em{display:none}}
