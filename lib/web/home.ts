@@ -28,7 +28,7 @@ function cityMap() {
   if (!fs.existsSync(file)) return "";
   // мелкие улицы из первой версии файла не показываем: из-за них анимация тормозила
   const svg = fs.readFileSync(file, "utf8").replace(/<path class="street"[^>]*\/>/, "");
-  return `<figure class="pmap"><div class="pmap-art">${svg}</div><figcaption><span>Красноярск · 56.01° N, 92.87° E</span><span>© участники OpenStreetMap</span></figcaption></figure>`;
+  return `<figure class="pmap"><div class="pmap-art">${svg}</div><figcaption><span>Красноярск · 56.01° N, 92.87° E</span></figcaption></figure>`;
 }
 
 const preloader = () => {
@@ -269,4 +269,4 @@ export function homeMain(all: Project[]) {
 export const homeTop = () => `${preloader()}\n<div id="pv" aria-hidden="true"></div>\n\n${chrome()}`;
 
 export const homeFooter = () =>
-  `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${person.name}</span><span class="sec">Сделано Никитой · <a href="/links">Все мои ссылки</a></span><a href="#top">${roll("(Наверх)")}</a></footer>`;
+  `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${person.name}</span><span class="sec">Сделано Никитой · <a href="/links">Все мои ссылки</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Карта © участники OpenStreetMap</a></span><a href="#top">${roll("(Наверх)")}</a></footer>`;
