@@ -435,4 +435,15 @@ function frame(now){ raf=0; const dt=Math.min(.05,(now-last)/1000); last=now; ti
   if(pvOn){ px+=(tx-px)*(1-Math.exp(-dt*16)); py+=(ty-py)*(1-Math.exp(-dt*16)); pv.style.translate=px.toFixed(1)+'px '+py.toFixed(1)+'px'; }
   if(busy()) raf=requestAnimationFrame(frame); }
 wake();
+/* отсылки */
+try{ console.log('%cNΛ  wisp','font:600 18px/1.4 system-ui;letter-spacing:.2em','\nЕсли читаешь консоль, привет. Набери на странице «wisp».'); }catch(e){}
+const eggTitle=document.title; let away=null;
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ away=document.title; document.title='wisp · вернись, я тут'; } else if(away!==null){ document.title=away||eggTitle; away=null; } });
+let typed='';
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable) return;
+  if(e.key.length!==1) return;
+  typed=(typed+e.key.toLowerCase()).slice(-4);
+  if(typed==='wisp'){ typed=''; const t=document.createElement('div'); t.className='wisp-toast'; t.setAttribute('role','status'); t.innerHTML='<i></i>wisp на месте · NΛ'; document.body.appendChild(t); requestAnimationFrame(()=>t.classList.add('on')); setTimeout(()=>{ t.classList.remove('on'); setTimeout(()=>t.remove(),400); },2600); }
+});
 })();

@@ -10,6 +10,8 @@ export type HomeSettings = {
   now?: { label?: string; text?: string }[];
   /** Дата последнего обновления блока «Сейчас», ГГГГ-ММ-ДД. */
   nowDate?: string;
+  /** Блок «Мой стол»: предметы с подписью, названием, заметкой и фото. Пусто — блок скрыт. */
+  desk?: { label?: string; name?: string; note?: string; image?: string }[];
 };
 
 /** Homepage hero image, set via the CMS "Главная страница" singleton — empty until uploaded. */

@@ -104,6 +104,7 @@ export function sitePage(open?: string): string | null {
     .join("\n");
 
   return `<!doctype html>
+<!-- NΛ · wisp · если читаешь исходники, привет. Напиши мне. -->
 <html lang="ru"${current ? ` class="lock" data-title="${esc(meta.title)}"` : ""}>
 <head>
 ${headTags(headOptions)}

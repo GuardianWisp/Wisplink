@@ -42,6 +42,17 @@ export function worksSheet(all: Project[]) {
   );
 }
 
+/** «Мой стол»: показывается только если в CMS заполнен хотя бы один предмет. */
+function deskSection(settings: ReturnType<typeof getHomeSettings>): string {
+  const items = (settings.desk ?? []).filter((d) => d.name?.trim());
+  if (!items.length) return "";
+  const tile = (d: (typeof items)[number]) => {
+    const img = d.image && exists(d.image) ? `<img src="${esc(d.image)}" alt="" loading="lazy" decoding="async">` : "";
+    return `<div class="dk-item${img ? " has-img" : ""}">${img}<small>${d.label?.trim() ? `(${esc(d.label)})` : ""}</small><b>${esc(d.name!)}</b>${d.note?.trim() ? `<span>${esc(d.note)}</span>` : ""}</div>`;
+  };
+  return `<section class="st-sec"><span class="lab">(Мой стол)</span><div class="dk-grid">${items.map(tile).join("")}</div></section>`;
+}
+
 export function aboutSheet(all: Project[]) {
   const settings = getHomeSettings();
   /* фото из CMS заменяет стандартный портрет */
@@ -57,6 +68,7 @@ export function aboutSheet(all: Project[]) {
     hero("Обо мне", esc(person.name), bio[0]!) +
     `<div class="ab-photo"><img src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"></div>` +
     `<section class="st-sec"><span class="lab"><i class="now-dot" aria-hidden="true"></i>(Сейчас${when})</span><div class="cn-list">${now.map((n) => `<div class="cn-row"><small>(${esc(n.label)})</small><span>${esc(n.text)}</span></div>`).join("")}</div></section>` +
+    deskSection(settings) +
     `<section class="st-sec"><span class="lab">(В цифрах)</span><div class="st-nums"><div><b>${person.since}</b><small>с этого года занимаюсь дизайном и 3D</small></div><div><b>${all.filter((p) => !isSoon(p)).length}</b><small>работ в портфолио, все можно открыть</small></div><div><b>${services.length}</b><small>направления: 3D, UX/UI, AI-дизайн и концепты</small></div></div></section>` +
     `<section class="st-sec"><span class="lab">(Мой путь)</span><div class="ab-text">${bio.slice(1).map((t) => `<p class="cs-txt">${t}</p>`).join("")}</div></section>` +
     `<section class="st-sec"><span class="lab">(Что я делаю)</span><div class="st-do">${services.map((s) => `<a href="/work"><span class="nm">${s.title}</span><span class="ar" aria-hidden="true">→</span><small>${s.description}</small></a>`).join("")}</div></section>` +

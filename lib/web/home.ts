@@ -270,4 +270,4 @@ export function homeMain(all: Project[]) {
 export const homeTop = () => `${preloader()}\n<div id="pv" aria-hidden="true"></div>\n\n${chrome()}`;
 
 export const homeFooter = () =>
-  `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${person.name}</span><span class="sec">Сделано Никитой · <a href="/links">Все мои ссылки</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Карта © участники OpenStreetMap</a></span><a href="#top">${roll("(Наверх)")}</a></footer>`;
+  `<footer class="foot wrap"><span>© ${new Date().getFullYear()} ${person.name}</span><span class="sec">Сделано Никитой · <i class="sig" title="WISP">NΛ</i> · <a href="/links">Все мои ссылки</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Карта © участники OpenStreetMap</a></span><a href="#top">${roll("(Наверх)")}</a></footer>`;

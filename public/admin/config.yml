@@ -26,6 +26,16 @@ collections:
             fields:
               - { label: "Подпись", name: "label", widget: "string", hint: "Например: Делаю, Изучаю, Слушаю" }
               - { label: "Текст", name: "text", widget: "string" }
+          - label: "Мой стол"
+            name: "desk"
+            widget: "list"
+            required: false
+            hint: "Предметы блока «Мой стол» на странице «Обо мне». Пусто — блок не показывается."
+            fields:
+              - { label: "Категория", name: "label", widget: "string", required: false, hint: "Например: Монитор, Клавиатура, Мышь, Музыка" }
+              - { label: "Название", name: "name", widget: "string" }
+              - { label: "Заметка", name: "note", widget: "string", required: false, hint: "Одна короткая фраза: чем нравится или как используете" }
+              - { label: "Фото", name: "image", widget: "image", required: false }
           - { label: "Дата обновления «Сейчас»", name: "nowDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Показывается рядом с заголовком блока. Обновляйте вместе с текстом." }
 
   - name: "projects"

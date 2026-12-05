@@ -58,3 +58,5 @@ Next.js 14.2 (App Router), TypeScript, gray-matter + marked, Decap CMS. Инте
   маршруты `api/auth` и `api/callback`, уникальность `slug`.
 - Деплой: Vercel, автоматически при push в `main`.
 - Значения из `.env*` не читать и не выводить.
+
+- Ветка `personal/desk-and-eggs` (05.12.2026): блок «Мой стол» (`desk` в `content/home.json`, правится в CMS, пустой скрыт) и отсылки WISP / NΛ. Расшифровку NΛ Никита не давал, это только подпись. Остальные тексты (`lib/web/copy.ts`) в CMS пока не вынесены.
