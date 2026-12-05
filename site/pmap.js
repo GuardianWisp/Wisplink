@@ -33,7 +33,7 @@
 
   let W=0,H=0,k=1,drawn=0,t0=0,next=0,painted=0,links=[],polys=[],boxes=[],anchors=[];
   const rnd=n=>(Math.random()*n)|0;
-  function size(){ const d=Math.min(1.5,devicePixelRatio||1); W=art.clientWidth; H=W*VH/VW; k=W/VW;
+  function size(){ const d=Math.min(2,devicePixelRatio||1); W=art.clientWidth; H=W*VH/VW; k=W/VW;
     for(const c of [base,over]){ c.width=Math.round(W*d); c.height=Math.round(H*d); c.getContext('2d').setTransform(d,0,0,d,0,0); }
     drawn=0; }
 
