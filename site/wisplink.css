@@ -74,7 +74,7 @@
 .dk-item span{font-size:15px;line-height:1.4;color:var(--sec)}
 @media (max-width:860px){.dk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.dk-grid{grid-template-columns:minmax(0,1fr)}}
-.sig{font-style:normal;letter-spacing:.12em}
+.egg-sig{font-style:normal;letter-spacing:.12em}
 .wisp-toast{position:fixed;left:50%;bottom:28px;z-index:99;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:#1c1c1c;color:#fff;font-size:14px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
 .wisp-toast.on{opacity:1;transform:translate(-50%,0)}
 .wisp-toast i{width:8px;height:8px;border-radius:50%;background:var(--lime)}

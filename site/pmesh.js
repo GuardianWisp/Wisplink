@@ -4,7 +4,7 @@
 (()=>{
   const pre=document.getElementById('pre'), cv=pre&&pre.querySelector('.pre-mesh'), g=cv&&cv.getContext('2d');
   if(!g) return;
-  const BG='#F5F5F5', LIME=[184,226,58], END=1500;   /* ms; .p-lg comes 1650 ms after .p-cl */
+  const BG='#F5F5F5', LIME=[14,14,14], END=1500;   /* ms; .p-lg comes 1650 ms after .p-cl */
   const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-v,3);
   const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
   let W=0,H=0,nodes=[],tris=[],edges=[],marks=[],t0=0;
